@@ -1,0 +1,183 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064815"></script><script src="assets/hijri-core.js?v=1797064815"></script><script src="assets/mood.js?v=1797064815"></script><script src="assets/live-update.js?v=1797064815"></script><script src="assets/notices.js?v=1797064815"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الزيارات والأدعية</title>
+<script>(function(d){d.classList.add("tl-page");var t="day";try{t=localStorage.getItem("theme2")||"day"}catch(e){}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="_ext/f-d77238c128.css">
+<link rel="stylesheet" href="assets/tools.css?v=1797064815">
+<style>
+.note{margin-top:12px;padding:11px 13px;border-radius:16px;background:rgba(224,168,90,.10);border:1px solid rgba(224,168,90,.3);font:500 .8rem/1.8 var(--head)}
+.feat{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;margin-top:12px;padding:18px;border-radius:28px;overflow:hidden;isolation:isolate;color:#fff;text-align:start;width:100%}
+.feat>i{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.feat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,20,28,.05),rgba(6,20,28,.92))}
+.feat small{font:700 .76rem var(--head);color:#ffe2b0}
+.feat b{font:800 1.35rem/1.35 var(--head)}
+.feat span{font:500 .8rem var(--head);color:rgba(255,255,255,.85)}
+.search{width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--cell);border:1px solid var(--edge);outline:0;color:var(--text);font:500 .9rem var(--body)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:none;padding:7px 13px;border-radius:99px;background:var(--cell);border:1px solid var(--edge);font:700 .78rem var(--head)}
+.chips button.on{background:var(--teal);color:var(--onTeal);border-color:var(--teal)}
+.rowx{display:grid;grid-auto-flow:column;grid-auto-columns:min(46%,190px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.it{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;padding:10px;border-radius:20px;overflow:hidden;isolation:isolate;color:#fff;text-align:start}
+.it>i{position:absolute;inset:0;z-index:-2;background-size:135%;background-position:50% 30%;background-repeat:no-repeat;background-color:#dfe8e8;transition:transform 1s}
+.it:hover>i{transform:scale(1.08)}
+.it::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(6,20,28,.9))}
+.it b{font:800 .92rem/1.35 var(--head)}
+.it small{font:500 .7rem/1.4 var(--head);color:rgba(255,255,255,.82)}
+.it .fav{position:absolute;top:8px;left:8px;font-size:15px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,12,18,.6)}
+.sheet[hidden]{display:none}
+.sheet .box{width:min(600px,100%);max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;background:var(--sheetBg);color:var(--sheetT);border:1px solid var(--edge);animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .cov{position:relative;height:170px;background-size:cover;background-position:center}
+.sheet .cov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--sheetBg))}
+.sheet .in{padding:0 18px max(18px,env(safe-area-inset-bottom))}
+.sheet h3{font:800 1.3rem var(--head);margin-top:-18px;position:relative}
+.sheet .when{color:var(--muted);font:600 .8rem var(--head);margin:4px 0 12px}
+.sheet .txt{font:400 1.25rem/2.2 Amiri,serif;text-align:center;padding:18px 6px;border-radius:18px;background:var(--cell);color:var(--muted)}
+.sheet .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sheet .meta span{padding:4px 10px;border-radius:99px;background:var(--cell);border:1px solid var(--edge);font:600 .74rem var(--head)}
+.sheet .intro{font:500 .86rem/1.9 var(--head);color:var(--muted);margin-bottom:10px}
+.sheet .rd{font:400 var(--fs,1.35rem)/2.3 Amiri,serif;text-align:justify;padding:6px 4px}
+.sheet .rd p{margin:0 0 .9em}
+.sheet .rd span.ins{display:block;font:600 .82rem/1.8 var(--head);color:var(--gold);text-align:center;margin:.2em 0 .5em}
+.sheet .rd p.ins{font:600 .82rem/1.8 var(--head);color:var(--gold);text-align:center;margin:.4em 0 .9em}
+.sheet .rd li.hd{list-style:none;margin:1em -1.2em .4em 0;font:800 .92rem var(--head);color:var(--gold)}
+.sheet .rd ol{padding-right:1.2em;font:500 .98rem/2 var(--body)}
+.sheet .src{font:600 .76rem var(--head);color:var(--muted);margin-top:8px}
+.sheet .src a{color:var(--gold,inherit);text-decoration:underline;text-underline-offset:3px}
+.sheet .fs{display:flex;gap:6px}
+.sheet .fs button{width:40px;padding:8px 0;border-radius:12px;background:var(--cell);border:1px solid var(--edge);font:800 .9rem var(--head)}
+.sheet .bar{display:flex;gap:8px;margin-top:12px}
+.sheet .bar button{flex:1;padding:11px;border-radius:14px;background:var(--cell);border:1px solid var(--edge);font:700 .84rem var(--head)}
+.today2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.today2 button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:18px;border:1px solid var(--edge);background:var(--cell);color:inherit;text-align:start;cursor:pointer}.today2 small{font:700 .7rem var(--head);color:var(--accentT)}.today2 b{font:700 .95rem/1.4 var(--serif)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:620px){.who{grid-template-columns:repeat(4,1fr)}}
+.who button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;padding:9px;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;text-align:start}
+.who button.wide{grid-column:1/-1;aspect-ratio:auto;min-height:96px}
+.who button>i{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;background-color:#dfe8e8}
+.who button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,20,28,.05) 25%,rgba(6,20,28,.92))}
+.who b{font:800 .86rem/1.35 var(--head)}
+.who small{font:600 .7rem/1.5 var(--head);color:#ffe2b0}
+.hint{margin:-2px 4px 10px;color:var(--muted);font:500 .8rem/1.7 var(--head)}
+.sheet .grp{margin:16px 2px 7px;font:800 .9rem var(--head);color:var(--gold)}
+.sheet .zl{display:flex;flex-direction:column;gap:7px}
+.zr{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 14px;border-radius:16px;background:var(--cell);border:1px solid var(--edge);color:inherit;text-align:start;cursor:pointer}
+.zr span{flex:1;min-width:0}
+.zr b{display:block;font:700 .95rem/1.5 var(--head)}
+.zr small{display:block;font:500 .75rem/1.5 var(--head);color:var(--muted)}
+.zr em{font:400 1.1rem var(--head);color:var(--muted)}
+.zlist{display:flex;flex-direction:column;gap:7px}
+.sheet .top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:8px;height:0;padding:0 12px}
+.sheet .top button{height:40px;margin-top:12px;padding:0 14px;border-radius:99px;background:rgba(6,20,28,.66);color:#fff;font:700 .82rem var(--head);border:1px solid rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="gl">
+  <a class="ic" href="tools.html" aria-label="أدوات المؤمن">→</a>
+  <div class="tt"><b>الزيارات والأدعية</b><small>حسب اليوم والمناسبة</small></div>
+  <a class="ic" href="calendar.html" aria-label="التقويم">۞</a>
+ </header>
+ <div class="note">النصوص من «مفاتيح الجنان» للشيخ عباس القمي، وما لم يرد فيه فمن «ضياء الصالحين» أو «بحار الأنوار» أو مواقع شيعية. مع كل نصّ مصدره.</div>
+ <button class="feat" id="feat"><i id="featI"></i><small id="featK">مناسبة اليوم</small><b id="featT">…</b><span id="featS"></span></button>
+ <input class="search" id="q" placeholder="ابحث: عاشوراء، العباس، الغدير…" aria-label="بحث">
+ <div class="today2" id="today2"></div>
+ <div class="chips" id="chips"></div>
+ <div id="secs"></div>
+</div>
+<div class="sheet" id="sheet" hidden><div class="box" id="sb" role="dialog" aria-modal="true"></div></div>
+<script src="assets/ziyarat.js?v=1797064815"></script>
+<script src="assets/hijri.js?v=1797064815"></script>
+<script src="assets/tools.js?v=1797064815"></script>
+<script src="assets/nudge.js?v=1797064815" defer></script>
+<script>
+const $=s=>document.querySelector(s),AR=Tools.AR;
+const P=c=>`media/plinth/${c}.jpg`;
+/* who → image of his city, as in the rest of the site */
+const CITY={prophet:"medina",ali:"kufa",zahra:"medina",hasan:"medina",husayn:"karbala",sajjad:"medina",baqir:"medina",sadiq:"medina",kazim:"baghdad",rida:"tus",jawad:"baghdad",hadi:"samarra",askari:"samarra",mahdi:"samarra",zaynab:"damascus"};
+const PIC={prophet:"duas/z-prophet",ali:"duas/z-ali",zahra:"duas/z-zahra",husayn:"duas/z-husayn",abbas:"duas/z-abbas",hasan:"duas/z-baqi",sajjad:"duas/w-ziy-tue",baqir:"duas/z-baqi",sadiq:"duas/w-ziy-tue",kazim:"duas/z-kazimayn",jawad:"duas/z-kazimayn",rida:"duas/z-rida",hadi:"duas/z-askariyayn",askari:"duas/w-ziy-thu",mahdi:"duas/z-mahdi",all:"duas/z-jamia",awliya:"duas/z-amin"};
+const WHO=Object.fromEntries(ZIY.who.map(w=>[w.k,w])),cnt=w=>new Set(w.g.flatMap(g=>g[1])).size;
+const nz=n=>n===1?"زيارة واحدة":n===2?"زيارتان":AR(n)+(n<11?" زيارات":" زيارة");
+const WD=["sun","mon","tue","wed","thu","fri","sat"],WDN={sat:"السبت",sun:"الأحد",mon:"الإثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة"},
+ WZ={sat:["النبي (ص)","prophet"],sun:["أمير المؤمنين والزهراء (ع)","ali"],mon:["الحسن والحسين (ع)","husayn"],tue:["السجاد والباقر والصادق (ع)","sajjad"],wed:["الكاظم والرضا والجواد والهادي (ع)","kazim"],thu:["الإمام العسكري (ع)","askari"],fri:["صاحب الزمان (عج)","mahdi"]};
+const WK=["sat","sun","mon","tue","wed","thu","fri"].flatMap(k=>[["w-ziy-"+k,"زيارة يوم "+WDN[k],WZ[k][0],WZ[k][1]],["w-dua-"+k,"دعاء يوم "+WDN[k],"من الصحيفة السجادية",WZ[k][1]]]);
+const DATA=[
+ {id:"ziy",t:"زيارات المعصومين والأصحاب",items:Object.entries(ZIY.items).map(([id,v])=>[id,...v])},
+ {id:"wk",t:"زيارة اليوم ودعاؤه (أيام الأسبوع)",items:WK},
+ {id:"dua",t:"أدعية",items:[
+  ["t-taqib","التعقيبات العامّة بعد الصلاة","بعد كل فريضة","prophet"],["d-faraj","دعاء الفرج «إلهي عظم البلاء»","في أيّ وقت","mahdi"],["d-kumayl","دعاء كميل","ليلة الجمعة","ali"],["d-tawassul","دعاء التوسل","","prophet"],["d-ahd","دعاء العهد","كل صباح","mahdi"],["d-nudba","دعاء الندبة","الأعياد ويوم الجمعة","mahdi"],
+  ["d-sabah","دعاء الصباح","","ali"],["d-iftitah","دعاء الافتتاح","ليالي شهر رمضان","mahdi"],["d-abuhamza","دعاء أبي حمزة الثمالي","أسحار شهر رمضان","sajjad"],["d-makarim","دعاء مكارم الأخلاق","من الصحيفة السجادية","sajjad"]]},
+ {id:"aml",t:"أعمال الأيام والأشهر",items:[
+  ["a-jumua","أعمال ليلة الجمعة ويومها","","prophet"],["a-rajab","أعمال شهر رجب","","ali"],["a-shaban","أعمال شهر شعبان","","prophet"],["a-ramadan","أعمال شهر رمضان","","prophet"],["a-muharram","أعمال شهر محرم","","husayn"]]}];
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem("masira.fav")||"[]")}catch(e){}
+let cur=(location.hash.match(/^#c=([\w-]+)/)||[])[1]||"all";
+/* search ignores vowel marks, hamza shapes and ة/ه */
+const plain=t=>String(t).replace(/[ً-ْٰـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const hits=(x,q)=>{const t=plain(x[1]+" "+(x[2]||""));return plain(q).split(/\s+/).every(p=>t.includes(p)||t.includes(p.replace(/^ال/,"")))};
+const bg=(id,who)=>`background-image:url(media/duas/${id}.jpg),url(${P(CITY[who]||"medina")})`;
+const row=([id,t,w])=>`<button class="zr" data-i="${id}"><span><b>${esc(t)}</b>${w?`<small>${esc(w)}</small>`:""}</span>${FAV.includes(id)?"<em>★</em>":""}<em>‹</em></button>`;
+const whoCard=w=>`<button data-w="${w.k}"${w.k==="awliya"||w.k==="all"?' class="wide"':""}><i style="background-image:url(media/${PIC[w.k]}.jpg)"></i><b>${w.n}</b><small>${nz(cnt(w))}</small></button>`;
+function render(){
+ const q=$("#q").value.trim();
+ $("#chips").innerHTML=[["all","الكل"],["fav","المفضّلة ★"]].concat(DATA.map(s=>[s.id,s.t])).map(([k,t])=>`<button data-c="${k}" class="${k===cur?"on":""}">${t}</button>`).join("");
+ let h="";
+ if(q){const seen=new Set(),it=DATA.flatMap(s=>s.items).filter(x=>hits(x,q)&&!seen.has(x[0])&&seen.add(x[0]));
+  const ppl=ZIY.who.filter(w=>hits([0,w.n,""],q));
+  h=`<h2>نتائج البحث</h2>${ppl.length?`<div class="who" style="margin-bottom:10px">${ppl.map(whoCard).join("")}</div>`:""}${it.length?`<div class="zlist">${it.map(row).join("")}</div>`:ppl.length?"":`<p class="hint">لا توجد نتيجة بهذا الاسم.</p>`}`}
+ else if(cur==="fav"){const it=DATA.flatMap(s=>s.items).filter(x=>FAV.includes(x[0]));h=`<h2>المفضّلة</h2>${it.length?`<div class="zlist">${it.map(row).join("")}</div>`:`<p class="hint">اضغط ★ في أي زيارة أو دعاء ليظهر هنا.</p>`}`}
+ else h=DATA.filter(s=>cur==="all"||s.id===cur).map(s=>s.id==="ziy"?`<h2>${s.t}</h2><p class="hint">اختر مَن تزوره فتظهر كلّ زياراته.</p><div class="who">${ZIY.who.map(whoCard).join("")}</div>`
+  :`<h2>${s.t}</h2><div class="rowx">${s.items.map(([id,t,w,who])=>`<button class="it" data-i="${id}"><i style="${bg(id,who)}"></i>${FAV.includes(id)?'<span class="fav">★</span>':""}<b>${t}</b><small>${w||"&nbsp;"}</small></button>`).join("")}</div>`).join("");
+ $("#secs").innerHTML=h;
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cur=b.dataset.c;$("#q").value="";render()});
+ wire($("#secs"));
+}
+function wire(el){el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>go("o="+b.dataset.i));el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>go("w="+b.dataset.w))}
+/* the sheet is one step in the page history: the phone's back key returns from a text to its list, then to the page */
+let depth=0;
+function go(h){depth++;history.pushState({d:depth},"","#"+h);show(h)}
+function back(){if(depth>0)history.back();else{history.replaceState(null,"",location.pathname+location.search);show("")}}
+function show(h){const m=/^([ow])=([\w-]+)/.exec(h||"");
+ if(m&&m[1]==="o"&&find(m[2]))open(m[2]);else if(m&&m[1]==="w"&&WHO[m[2]])openWho(m[2]);else{want="";$("#sheet").hidden=true}}
+addEventListener("popstate",e=>{depth=e.state&&e.state.d||0;show(location.hash.slice(1))});
+let want="";
+const topBar=()=>`<div class="top"><button data-x="back">→ رجوع</button><button data-x="close" aria-label="إغلاق">✕</button></div>`;
+function shut(){if(depth>0){const n=depth;depth=0;history.go(-n)}else back()}
+function bar(){$("#sb").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>b.dataset.x==="back"?back():shut());$("#sheet").onclick=e=>{if(e.target.id==="sheet")shut()}}
+function openWho(k){const w=WHO[k];want="w="+k;
+ $("#sb").innerHTML=topBar()+`<div class="cov" style="background-image:url(media/${PIC[k]}.jpg)"></div><div class="in"><h3>${w.n}</h3><div class="when">${w.c} · ${nz(cnt(w))}</div>${w.g.map(([t,ids])=>`<div class="grp">${t}</div><div class="zl">${ids.map(find).filter(Boolean).map(row).join("")}</div>`).join("")}<div style="height:16px"></div></div>`;
+ $("#sheet").hidden=false;$("#sb").scrollTop=0;bar();wire($("#sb"))}
+function find(id){for(const s of DATA)for(const x of s.items)if(x[0]===id)return x}
+const TXT={};
+let FS=1.35;try{FS=+localStorage.getItem("masira.fs")||1.35}catch(e){}
+async function open(id,keep){const [,t,w,who]=find(id),f=FAV.includes(id);want="o="+id;
+ let D=TXT[id];if(D===undefined){try{D=TXT[id]=await fetch(`data/duas/${id}.json`).then(r=>r.ok?r.json():null)}catch(e){D=TXT[id]=null}}
+ if(want!=="o="+id)return;
+ const has=D&&D.text&&D.text.length,isList=id.startsWith("a-");
+ const pages=D&&D.src&&D.src.p?[].concat(D.src.p):[];
+ const web=D&&Array.isArray(D.web)?D.web:[];
+ const body=has?(isList?`<ol>${D.text.map(x=>/^⟨[^⟩]*⟩$/.test(x.trim())?`<li class="hd">${esc(x.trim().slice(1,-1))}</li>`:`<li>${esc(x).replace(/⟨([^⟩]*)⟩/g,'<span class="ins">$1</span>')}</li>`).join("")}</ol>`:D.text.map(x=>/^⟨[^⟩]*⟩$/.test(x.trim())?`<p class="ins">${esc(x.trim().slice(1,-1))}</p>`:`<p>${esc(x).replace(/⟨([^⟩]*)⟩/g,'<span class="ins">$1</span>')}</p>`).join(""))
+  :`<p style="text-align:center;color:var(--muted);font:500 .9rem/2 var(--head)">${D?"لم يرد نصّ هذا الدعاء في «مفاتيح الجنان» ولا «ضياء الصالحين» اللذين بين أيدينا.":"يُضاف النص هنا من «مفاتيح الجنان» بالصفحة."}</p>`;
+ $("#sb").innerHTML=topBar()+`<div class="cov" style="${bg(id,who)}"></div><div class="in"><h3>${esc(D&&D.title||t)}</h3>
+  <div class="meta">${(D&&D.when||w)?`<span>${esc(D&&D.when||w)}</span>`:""}${pages.length?`<span>${D.src.b==="diya"?"ضياء الصالحين":"مفاتيح الجنان"} · ص ${AR(pages[0])}${pages.length>1?"–"+AR(pages[pages.length-1]):""}</span>`:""}${web.length&&!pages.length?`<span>${esc(web[0].book||"")} · نسخة إلكترونية</span>`:""}</div>
+  ${D&&D.intro?`<p class="intro">${esc(D.intro)}</p>`:""}
+  <div class="bar" style="margin:0 0 6px"><div class="fs"><button id="fsm" aria-label="تصغير الخط">أ−</button><button id="fsp" aria-label="تكبير الخط">أ+</button></div><button id="fv">${f?"★ في المفضّلة":"☆ أضف إلى المفضّلة"}</button></div>
+  <div class="rd" id="rd" data-noi18n style="--fs:${FS}rem">${body}</div>
+  ${has&&D.src?`<p class="src">المصدر: ${pages.length?`${D.src.b==="diya"?"«ضياء الصالحين»، الحاج محمد صالح الجوهرجي":"«مفاتيح الجنان»، الشيخ عباس القمي"}، ص ${pages.map(AR).join("، ")} (رقم الصفحة في الملف)`:""}${web.map((x,i)=>`${pages.length||i?"؛ و":""}${x.part?esc(x.part)+": ":""}«${esc(x.book||"")}»${x.where?" ("+esc(x.where)+")":""} على موقع ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.site||"")}</a>`:esc(x.site||"")}`).join("")}.</p>`:""}
+  <div class="bar"><button data-x="back">→ رجوع</button><button data-x="close">إغلاق</button></div></div>`;
+ $("#sheet").hidden=false;if(!keep)$("#sb").scrollTop=0;bar();
+ const setFs=v=>{FS=Math.max(1,Math.min(2.4,v));$("#rd").style.setProperty("--fs",FS+"rem");try{localStorage.setItem("masira.fs",FS)}catch(e){}};
+ $("#fsm").onclick=()=>setFs(FS-.15);$("#fsp").onclick=()=>setFs(FS+.15);
+ $("#fv").onclick=()=>{FAV=f?FAV.filter(x=>x!==id):FAV.concat(id);try{localStorage.setItem("masira.fav",JSON.stringify(FAV))}catch(e){}const y=$("#sb").scrollTop;open(id,1).then(()=>$("#sb").scrollTop=y);render()}}
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#q").oninput=render;render();
+{const k=WD[new Date().getDay()];$("#today2").innerHTML=`<button data-o="w-ziy-${k}"><small>زيارة اليوم · ${WDN[k]}</small><b>${WZ[k][0]}</b></button><button data-o="w-dua-${k}"><small>دعاء اليوم</small><b>دعاء يوم ${WDN[k]}</b></button>`;
+ document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>go("o="+b.dataset.o))}
+show(location.hash.slice(1));
+/* today's occasion leads to its ziyara */
+Hijri.load().then(()=>{const n=Hijri.next(Hijri.midday(new Date()));if(!n)return;const w=n.o.who||"husayn";
+ $("#featI").style.backgroundImage=`url(${P(CITY[w])})`;$("#featK").textContent=n.days?`بعد ${AR(n.days)} يوم · ${n.o.d} ${Hijri.MONTHS[n.o.m-1]}`:"مناسبة اليوم";
+ $("#featT").textContent=n.o.t;$("#featS").textContent="اضغط لزيارة صاحب المناسبة";
+ $("#feat").onclick=()=>go(WHO[w]?"w="+w:"w=husayn")}).catch(()=>{});
+</script>
+</body>
+</html>

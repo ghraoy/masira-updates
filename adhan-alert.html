@@ -1,0 +1,202 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064815"></script><script src="assets/hijri-core.js?v=1797064815"></script><script src="assets/mood.js?v=1797064815"></script><script src="assets/live-update.js?v=1797064815"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حان وقت الصلاة</title>
+<script>(function(d){d.classList.add("tl-page");var t="day";try{t=localStorage.getItem("theme2")||"day"}catch(e){}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="_ext/f-d1fdf0b82f.css">
+<link rel="stylesheet" href="assets/tools.css?v=1797064815">
+<style>
+/* full-screen adhan alert in the app's own language: the miniature diorama for the hour, the app header, glass cards, teal/gold */
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+html,body{height:100%;overflow:hidden}
+.scene{position:fixed;inset:0;z-index:0;background:#c9b48f}
+/* the picture is lifted so the model stands above the bottom card; the strip it leaves is the table, blurred */
+.scene{background:var(--img) center bottom/cover no-repeat}
+.scene::before{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.scene i{position:absolute;inset:-21% 0 21% 0;background:center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent);opacity:0;transition:opacity 1.2s ease}
+.scene i.on{opacity:1}
+/* soft light veil so the title reads on any sky, and the bottom card sits on calm ground */
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,45,.28),transparent 34%,transparent 58%,rgba(20,25,30,.18))}
+
+main{position:relative;z-index:2;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+/* the same header bar as the tool pages */
+header{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:20px}
+header .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--chip);color:var(--chipT);font-size:17px;flex:none}
+header .tt{flex:1;min-width:0}
+header b{display:block;font:800 1rem/1.3 var(--head)}
+header small{display:block;color:var(--muted);font:500 .72rem var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.title{margin-top:3vh;text-align:center;color:#fff;text-shadow:0 2px 18px rgba(20,25,40,.45);animation:in .9s ease both}
+.title .k{font:600 .92rem var(--head);opacity:.92}
+.title h1{font:800 clamp(2.4rem,12vw,3.3rem)/1.15 var(--head);margin-top:2px}
+.title .tm{margin-top:4px;font:800 1.25rem var(--head);color:#ffe3a8;font-variant-numeric:tabular-nums}
+@keyframes in{from{opacity:0}}
+
+/* bottom glass card: phrase, progress, muezzin, slide to stop */
+.panel{margin-top:auto;border-radius:26px;padding:16px;animation:in 1s .3s ease both}
+.ph{text-align:center;min-height:74px;display:grid;place-content:center}
+.ph p{font:700 clamp(1.6rem,7.4vw,2.05rem)/1.55 "Amiri",var(--serif),serif;color:var(--text);animation:in .6s ease both}
+.ph small{font:600 .74rem var(--head);color:var(--gold)}
+.bar{display:flex;gap:4px;margin:6px 2px 10px}
+.bar i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background .4s}
+.bar i.done{background:var(--gold)}.bar i.on{background:var(--teal)}
+.mz{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:18px;background:var(--cell);border:1px solid var(--edge)}
+.mz .av{width:40px;height:40px;border-radius:50%;background:url(media/tools/adhan.jpg) 50% 45%/170%;flex:none;box-shadow:0 0 0 2px rgba(224,168,90,.5)}
+.mz div{flex:1;min-width:0}
+.mz b{display:block;font:800 .86rem var(--head)}
+.mz small{display:block;font:500 .72rem var(--head);color:var(--muted)}
+.mz button{width:38px;height:38px;border-radius:13px;background:var(--chip);color:var(--chipT);font-size:16px;flex:none}
+.eq{display:flex;align-items:flex-end;gap:2px;height:16px}
+.eq s{width:3px;background:var(--teal);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq s:nth-child(2){animation-delay:.2s}.eq s:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:15px}}
+body.muted .eq s{animation:none;height:4px}
+
+.slide{position:relative;height:58px;margin-top:12px;border-radius:99px;background:var(--cell);border:1px solid var(--edge);overflow:hidden;touch-action:none;user-select:none}
+.slide span{position:absolute;inset:0;display:grid;place-items:center;font:700 .84rem var(--head);color:var(--muted)}
+.knob{position:absolute;top:5px;right:5px;width:48px;height:48px;border-radius:50%;background:var(--teal);color:var(--onTeal);display:grid;place-items:center;font-size:1.15rem;box-shadow:0 6px 16px rgba(31,162,166,.35);transition:transform .25s}
+.slide.drag .knob{transition:none}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.acts button,.acts a{display:block;text-align:center;padding:11px;border-radius:16px;font:700 .8rem var(--head);background:var(--chip);color:var(--chipT)}
+
+/* after the adhan: the same card turns into «تقبّل الله» */
+.after{display:none}
+body.done .live{display:none}
+body.done .after{display:block;animation:in .6s ease both}
+.after h3{font:800 1.08rem var(--head);text-align:center}
+.after .dua{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--cell);border:1px solid var(--edge);font:400 1.15rem/1.9 "Amiri",var(--serif),serif}
+.after .dua.empty{font:500 .8rem/1.7 var(--head);color:var(--muted);text-align:center}
+.after .acts a.main{background:var(--teal);color:var(--onTeal)}
+.dsw{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.dsw button{border:0;padding:7px 13px;border-radius:999px;font:700 .74rem var(--head);background:var(--chip);color:var(--chipT);cursor:pointer}
+.dsw button.on{background:var(--teal);color:var(--onTeal)}
+.after .dua{max-height:34vh;overflow:auto;text-align:center}
+.after .dua p{margin:0 0 6px}
+.after .dua .how{font:500 .72rem/1.6 var(--head);color:var(--muted)}
+
+.start{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:rgba(30,40,55,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.start button{padding:15px 26px;border-radius:99px;background:var(--teal);color:var(--onTeal);font:800 1rem var(--head);box-shadow:0 10px 30px rgba(31,162,166,.35)}
+/* preview switcher (prototype only) */
+.pv{display:flex;gap:4px;justify-content:center;margin-top:8px}
+.pv button{padding:6px 11px;border-radius:99px;font:700 .72rem var(--head);background:rgba(255,255,255,.75);color:#1d2a36}
+.pv button.on{background:var(--teal);color:var(--onTeal)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="scene" id="scene"><i></i><i></i></div>
+
+<main>
+ <header class="gl">
+  <button class="ic" id="close" aria-label="إغلاق">✕</button>
+  <div class="tt"><b>الأذان</b><small id="sub"></small></div>
+  <button class="ic" id="mute" aria-label="كتم الصوت">🔊</button>
+ </header>
+ <div class="pv" id="pv" hidden></div>
+
+ <div class="title">
+  <div class="k">حان الآن وقت</div>
+  <h1 id="pn">صلاة المغرب</h1>
+  <div class="tm" id="tm"></div>
+ </div>
+
+ <section class="panel gl">
+  <div class="live">
+   <div class="ph" aria-live="polite"><p id="ph">اللهُ أكبرُ</p><small id="rep"></small></div>
+   <div class="bar" id="bar"></div>
+   <div class="mz"><span class="av"></span><div><b id="mzN">المؤذّن</b><small id="mzS">يُرفع الأذان الآن</small></div><span class="eq"><s></s><s></s><s></s></span></div>
+   <div class="slide" id="slide"><span>اسحب لإيقاف الأذان</span><div class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></div></div>
+   <div class="acts"><button id="snooze">ذكّرني بعد ١٠ د</button><button id="silent">أكمل بلا صوت</button></div>
+  </div>
+  <div class="after">
+   <h3 id="aT">تقبّل الله أعمالكم</h3>
+   <div class="dsw" id="dsw"></div>
+   <div class="dua" id="dua" lang="ar" data-noi18n></div>
+   <div class="acts"><a class="main" id="duaA" href="duas.html">التعقيبات والأدعية</a><a href="adhan.html">المواقيت</a></div>
+  </div>
+ </section>
+</main>
+
+<div class="start" id="start" hidden><button id="go">▶ تشغيل الأذان</button></div>
+<audio id="au" preload="auto"></audio>
+
+<script>
+const $=s=>document.querySelector(s),AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const NAMES={fajr:"صلاة الفجر",dhuhr:"صلاة الظهر",asr:"صلاة العصر",maghrib:"صلاة المغرب",isha:"صلاة العشاء"};
+/* the adhan as recited in the Ja'fari school: [phrase, repetitions, relative length] */
+const ADHAN=[["اللهُ أكبرُ",4,1],["أشهدُ أنْ لا إلهَ إلّا الله",2,1.5],["أشهدُ أنّ محمّداً رسولُ الله",2,1.6],["أشهدُ أنّ عليّاً وليُّ الله",2,1.5],
+ ["حيَّ على الصلاة",2,1.2],["حيَّ على الفلاح",2,1.2],["حيَّ على خيرِ العمل",2,1.3],["اللهُ أكبرُ",2,1],["لا إلهَ إلّا الله",2,1.2]];
+const q=new URLSearchParams(location.search),NATIVE=window.MasiraNative||null;
+const P=q.get("p")||guess(),muezzinId=q.get("m")||"ardabili";
+let D=null,step=-1,done=false,timer=null,layer=0;
+function guess(){const h=new Date().getHours();return h<9?"fajr":h<14?"dhuhr":h<17?"asr":h<19?"maghrib":"isha"}
+$("#bar").innerHTML=ADHAN.map(()=>"<i></i>").join("");
+
+/* one diorama per prayer hour; two layers cross-fade when the hour changes */
+function setPrayer(p){document.body.dataset.p=p;$("#pn").textContent=NAMES[p];
+ const L=$("#scene").children;layer^=1;L[layer].style.backgroundImage=`url(media/adhan-alert/${p}.jpg)`;$("#scene").style.setProperty("--img",`url(media/adhan-alert/${p}.jpg)`);L[layer].classList.add("on");L[layer^1].classList.remove("on");
+ $("#tm").textContent=q.get("t")?AR(q.get("t")):new Date().toLocaleTimeString("ar-IQ",{hour:"numeric",minute:"2-digit"})}
+setPrayer(P);
+const city=q.get("c")||(()=>{try{return JSON.parse(localStorage.getItem("masira.adhan")||"{}").loc.name}catch(e){return""}})();
+let hijri="";try{const h=HijriCore.of(new Date());hijri=AR(String(h.d))+" "+["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"][h.m-1]}catch(e){}
+$("#sub").textContent=[city,hijri].filter(Boolean).join(" · ");
+
+/* the phrase follows the recording: its length is split by the relative length of each phrase */
+const W=ADHAN.map(([,r,l])=>r*l),TOT=W.reduce((a,b)=>a+b);
+function show(i,rep){if(i!==step){step=i;const p=$("#ph");p.textContent=ADHAN[i][0];p.style.animation="none";void p.offsetWidth;p.style.animation=""}
+ $("#rep").textContent=ADHAN[i][1]>1?`${AR(rep)} من ${AR(ADHAN[i][1])}`:"";
+ [...$("#bar").children].forEach((d,k)=>{d.className=k<i?"done":k===i?"on":""})}
+function follow(f){let acc=0;for(let i=0;i<ADHAN.length;i++){const w=W[i]/TOT;if(f<acc+w){show(i,Math.min(ADHAN[i][1],1+Math.floor((f-acc)/w*ADHAN[i][1])));return}acc+=w}}
+const au=$("#au");
+au.ontimeupdate=()=>{if(au.duration&&!done)follow(au.currentTime/au.duration)};
+au.onended=finish;
+/* in the app the native service plays the sound; the page runs the phrases on a clock of about the adhan's length */
+function clock(){const t0=performance.now(),len=150e3;clearInterval(timer);timer=setInterval(()=>{const f=(performance.now()-t0)/len;if(f>=1){clearInterval(timer);finish()}else if(!done)follow(f)},250)}
+
+function finish(){if(done)return;done=true;clearInterval(timer);document.body.classList.add("done");
+ $("#aT").textContent=`تقبّل الله — ${NAMES[document.body.dataset.p]}`;
+ afterDuas()}
+/* after the adhan: Dua al-Faraj and the general ta'qibat from «مفاتيح الجنان» (data/duas), and a dua set in the admin panel if there is one */
+const AFTER=[["d-faraj","دعاء الفرج"],["t-taqib","التعقيبات"]];
+function afterDuas(){const list=(D&&D.afterDua?[["admin","دعاء بعد الأذان"]]:[]).concat(AFTER),sw=$("#dsw");
+ sw.innerHTML=list.map(([id,t],i)=>`<button type="button" data-id="${id}" class="${i?"":"on"}">${t}</button>`).join("");
+ sw.onclick=e=>{const b=e.target.closest("button");if(!b)return;sw.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));showDua(b.dataset.id)};
+ showDua(list[0][0])}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+async function showDua(id){const box=$("#dua");$("#duaA").href=id==="admin"?"duas.html":"duas.html#o="+id;
+ if(id==="admin"){box.innerHTML=`<p>${esc(D.afterDua)}</p>`;return}
+ try{const d=await fetch(`data/duas/${id}.json`).then(r=>r.json());box.innerHTML=(d.intro&&id==="t-taqib"?`<p class="how">${esc(d.intro)}</p>`:"")+d.text.map(t=>`<p>${esc(t)}</p>`).join("");box.scrollTop=0}
+ catch(e){box.innerHTML=`<p class="how">افتح «التعقيبات والأدعية» لقراءتها.</p>`}}
+function stopAll(){au.pause();if(NATIVE)try{NATIVE.stop()}catch(e){}finish()}
+/* in the app: follow the native player's position; when it stops (end, «إيقاف» in the notification) the card turns to «تقبّل الله» */
+function nativeFollow(){let seen=false;clearInterval(timer);timer=setInterval(()=>{let r="";try{r=NATIVE.pos()}catch(e){}
+ if(!r){if(seen||Date.now()-T0>8000)finish();return}seen=true;const[c,d]=r.split(",").map(Number);if(d>0&&!done)follow(c/d)},400)}
+const T0=Date.now();
+function leave(){if(NATIVE&&NATIVE.close)try{NATIVE.close();return}catch(e){}history.length>1?history.back():location.href="adhan.html"}
+function mute(on){if(NATIVE&&NATIVE.mute)try{NATIVE.mute(on)}catch(e){}au.muted=on;document.body.classList.toggle("muted",on);$("#mute").textContent=on?"🔇":"🔊"}
+
+/* slide to stop: drag the knob from right to left */
+(()=>{const s=$("#slide"),k=s.querySelector(".knob");let x0=null,max=0;
+ s.onpointerdown=e=>{x0=e.clientX;max=s.clientWidth-k.offsetWidth-10;s.classList.add("drag");s.setPointerCapture(e.pointerId)};
+ s.onpointermove=e=>{if(x0==null)return;const d=Math.max(0,Math.min(max,x0-e.clientX));k.style.transform=`translateX(${-d}px)`;if(d>=max*.92){x0=null;s.classList.remove("drag");stopAll()}};
+ s.onpointerup=s.onpointercancel=()=>{if(x0==null)return;x0=null;s.classList.remove("drag");k.style.transform=""}})();
+$("#mute").onclick=()=>mute(!au.muted);
+$("#silent").onclick=()=>mute(true);
+$("#snooze").onclick=()=>{au.pause();$("#snooze").textContent="سنذكّرك بعد ١٠ دقائق";setTimeout(()=>{if(NATIVE&&NATIVE.snooze)try{NATIVE.snooze(10);return}catch(e){}leave()},700)};
+$("#close").onclick=()=>{stopAll();leave()};
+
+/* muezzin name and recording from the same adhan.json the times page uses; the post-adhan dua comes from the admin panel */
+fetch("data/adhan.json").then(r=>r.json()).then(d=>{D=d;const m=(d.muezzins||[]).find(x=>x.id===muezzinId)||{};
+ if(m.name){$("#mzN").textContent=m.name;$("#mzS").textContent=m.sub||"يُرفع الأذان الآن"}
+ if(NATIVE&&NATIVE.pos){nativeFollow();return}
+ if(NATIVE||!m.url){clock();return}
+ au.src=m.url;au.play().catch(()=>{$("#start").hidden=false})}).catch(()=>NATIVE&&NATIVE.pos?nativeFollow():clock());
+$("#go").onclick=()=>{$("#start").hidden=true;au.play().catch(clock)};
+show(0,1);
+
+/* prototype only: switch between the five hours */
+if(q.has("preview")){const pv=$("#pv");pv.hidden=false;pv.innerHTML=Object.keys(NAMES).map(k=>`<button data-k="${k}" class="${k===P?"on":""}">${NAMES[k].replace("صلاة ","")}</button>`).join("");
+ pv.onclick=e=>{const b=e.target.closest("button");if(!b)return;pv.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));setPrayer(b.dataset.k)};
+ Object.keys(NAMES).forEach(k=>{new Image().src=`media/adhan-alert/${k}.jpg`})}
+</script>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064816"></script><script src="assets/hijri-core.js?v=1797064816"></script><script src="assets/mood.js?v=1797064816"></script><script src="assets/live-update.js?v=1797064816"></script><script src="assets/notices.js?v=1797064816"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكتبة مسرى</title>
+<link rel="stylesheet" href="_ext/f-4ab45ec2b6.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064816">
+<style>
+.search{display:flex;gap:8px;margin-top:12px;padding:6px 6px 6px 8px;border-radius:18px;align-items:center}
+.search input{flex:1;min-width:0;border:0;background:none;padding:8px 10px;font:600 1rem var(--body);outline:none}
+.search input::placeholder{color:var(--muted)}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;padding:5px 12px;border-radius:99px;font:700 .74rem var(--head);background:var(--glass);border:1px solid var(--edge);transition:background .2s,color .2s}
+.filters button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.prog{height:3px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .3s}
+.res{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hit{padding:12px 14px;border-radius:18px;text-align:start;transition:transform .2s,border-color .2s}
+a.hit:hover{transform:translateY(-2px);border-color:var(--dacc)}
+.hit .h{display:flex;gap:6px;align-items:center;font:700 .76rem var(--head);color:var(--muted);margin-bottom:4px}
+.hit p{font:400 1.08rem/1.9 var(--read)}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.book{position:relative;padding:16px;border-radius:22px;text-align:start;min-height:118px;display:flex;flex-direction:row;align-items:center;gap:14px;overflow:hidden;perspective:700px}
+.book b{font:800 .9rem/1.35 var(--head)}
+.book small{font:500 .7rem var(--head);color:var(--muted)}
+.book.big{grid-column:span 2}
+/* phones (2026-12-09): the wide card took two columns and squeezed the rest; now two even columns, cover above the title, full titles */
+@media (max-width:600px){.shelf{grid-template-columns:1fr 1fr}.book{flex-direction:column;align-items:stretch;min-height:0;padding:12px;gap:10px}
+ .book.big{grid-column:1/-1;flex-direction:row;align-items:center}.book .bt{min-width:0}.book b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;font-size:.86rem}
+ .book.b5 .bm{flex-direction:column;align-items:stretch}}
+.book .bt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.shelfhint{display:flex;gap:8px;align-items:center;margin:4px 4px 10px;font:600 .8rem var(--head);color:var(--muted)}
+.shelfhint b{color:var(--acc2)}
+/* vol.5: opens in the scanned-page reader (a separate page); the extracted text stays available here */
+.book.b5{flex-wrap:wrap;row-gap:8px;border-color:var(--d1)}
+.book.b5 .bm{display:flex;align-items:center;gap:14px;flex:1 1 100%;min-width:0}
+.book.b5 .b5t{flex:1 1 100%;text-align:center;padding:5px 10px;border-radius:12px;font:600 .7rem var(--head);background:var(--cell);color:var(--muted);border:1px solid var(--line)}
+.book.b5 .b5t:hover{color:var(--text)}
+.book .rdchip{align-self:flex-start;margin-top:2px;padding:2px 9px;border-radius:99px;font:700 .64rem var(--head);background:var(--chip);color:var(--chipT)}
+/* researcher strip */
+.dlib{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:18px;font:600 .78rem/1.6 var(--head);color:var(--muted)}
+.dlib .lay{color:var(--dacc)}
+.dlib b{color:var(--text)}
+.dlib a{padding:3px 11px;border-radius:99px;background:var(--chip);color:var(--chipT);font-weight:700;transition:background .2s}
+.dlib a:hover{background:rgba(31,162,166,.3)}
+
+/* ===== reading view: a small book reader for the extracted texts ===== */
+.reading .filters,.reading .dlib{display:none!important}
+.reader{display:none;margin-top:12px}
+.reader.on{display:block;animation:fdin .35s ease}
+.rbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-radius:18px}
+.rbar .rt{flex:1 1 180px;min-width:0;padding:0 6px}
+.rbar .rt b{display:block;font:700 1.05rem/1.4 var(--read);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .rt small{display:block;font:600 .68rem/1.5 var(--head);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:40px;height:40px;padding:0 11px;border-radius:12px;background:var(--chip);color:var(--chipT);font:700 .76rem var(--head);transition:background .2s,transform .15s}
+.rb:hover{background:rgba(31,162,166,.3)}
+.rb:active{transform:scale(.95)}
+.rb:disabled{opacity:.4;cursor:default}
+.rb[aria-pressed="true"],.rb[aria-expanded="true"]{background:var(--dacc);color:var(--dink)}
+.rb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rpanel{display:none;margin-top:8px;border-radius:20px;padding:8px 0;max-height:min(62vh,560px);overflow:auto;animation:fdin .25s ease}
+.rpanel.on{display:block}
+.rpanel h3{font:700 .8rem var(--head);color:var(--muted);padding:4px 16px 6px}
+.toc a{display:flex;gap:8px;padding:8px 16px;font:400 1.02rem/1.6 var(--read);border-top:1px solid var(--line);transition:background .15s}
+.toc a:hover{background:var(--cell)}
+.toc a.l1{font:700 1.08rem/1.6 var(--read);color:var(--accentT)}
+.toc a.l3{padding-inline-start:32px;font-size:.96rem;color:var(--muted)}
+.toc a.cur{background:var(--chip)}
+.toc a span{margin-inline-start:auto;font:600 .7rem/2.2 var(--head);color:var(--muted);white-space:nowrap}
+.toc p{padding:10px 16px;font:500 .82rem var(--head);color:var(--muted)}
+.find form{display:flex;gap:6px;padding:4px 10px 8px}
+.find input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--cell);padding:8px 12px;font:500 1rem var(--body);outline:none}
+.find input:focus{border-color:var(--dacc)}
+.find .cnt{padding:0 16px 6px;font:600 .72rem var(--head);color:var(--muted)}
+.find a{display:block;padding:9px 16px;border-top:1px solid var(--line);transition:background .15s}
+.find a:hover{background:var(--cell)}
+.find a b{font:700 .72rem var(--head);color:var(--accentT)}
+.find a span{display:block;font:400 1rem/1.8 var(--read)}
+.x5{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;border-radius:18px;border-color:var(--d1);transition:transform .2s}
+.x5:hover{transform:translateY(-2px)}
+.x5 i{flex:0 0 46px;height:62px;border-radius:6px;background:#fff url(media/husayn/page.jpg) center top/cover;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.x5 b{display:block;font:700 .9rem/1.5 var(--head)}
+.x5 small{display:block;font:500 .72rem/1.5 var(--head);color:var(--muted)}
+.sheetw{margin-top:10px;display:flex;justify-content:center}
+.sheet{position:relative;width:100%;max-width:46rem;min-height:62vh;padding:18px clamp(18px,5vw,54px) 22px;border-radius:6px 14px 14px 6px;background:var(--sheet);color:var(--sheetT);border:1px solid var(--sheetL);box-shadow:var(--shadow),inset 14px 0 18px -14px rgba(0,0,0,.14);display:flex;flex-direction:column}
+.sheet.in-l{animation:pgl .3s ease}.sheet.in-r{animation:pgr .3s ease}
+@keyframes pgl{from{opacity:.2;transform:translateX(-14px)}}@keyframes pgr{from{opacity:.2;transform:translateX(14px)}}
+.sheet .sh{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--sheetL);font:600 .7rem/1.6 var(--head);opacity:.72}
+.sheet .sh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sheet .sh span:last-child{flex:none}
+.sheet .st{flex:1;font:400 var(--fs,1.22rem)/2.05 var(--read);max-width:34em;width:100%;margin:0 auto;overflow-wrap:break-word}
+.sheet .st p{margin:0 0 .5em;text-align:justify;text-indent:1.4em}
+.sheet .st p.sl{text-align:start;text-indent:0;margin-bottom:.2em}
+.sheet .st p.hl{text-align:start;text-indent:0;font-weight:700;font-size:1.06em;margin:.7em 0 .3em}
+.sheet .st p.fo{text-align:center;text-indent:0;font:600 .72rem/2 var(--head);opacity:.55}
+.sheet .st p.emp{text-align:center;text-indent:0;opacity:.6;margin-top:20vh}
+.sheet .st .pre{white-space:pre-line}
+.sheet .sf{margin-top:16px;padding-top:8px;border-top:1px solid var(--sheetL);text-align:center;font:600 .78rem var(--head);opacity:.7}
+.rnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:8px;border-radius:18px}
+.rnav .pgi{display:flex;align-items:center;gap:6px;font:600 .78rem var(--head);color:var(--muted);white-space:nowrap}
+.rnav input[type=text]{width:58px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--cell);padding:5px 3px;font:700 .86rem var(--head)}
+.rnav input[type=range]{flex:1 1 140px;min-width:0;accent-color:var(--dacc);direction:rtl}
+.rfoot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.warn{font:500 .72rem var(--head);color:var(--muted);text-align:center}
+@media (max-width:560px){.rbar .rt{flex:1 0 100%;order:-1}.rb{flex:1}.rnav .rb{flex:0 0 auto}.sheet{padding-inline:18px}}
+</style>
+
+<div class="wrap">
+ <header class="topbar gl">
+  <a class="ic" href="home.html" aria-label="الرئيسية">→</a>
+  <div class="tt"><b>مكتبة <i>مسرى</i></b><small id="sub">خمسة كتب في 26 مجلداً · بحث وقراءة</small></div>
+  <a class="ic" href="ask.html" aria-label="اسأل المساعد">✦</a>
+  <button class="ic t" id="themeB" aria-label="تبديل الوضع">☀</button>
+ </header>
+
+ <div class="dlib gl" hidden data-dponly="r"><span class="lay" data-n="3" aria-hidden="true"><i></i><i></i><i></i></span><span>مستوى <b>الباحث</b>: كلّ الرفوف مفتوحة بلا أقفال.</span><a href="/site/reader/index.html" target="_blank" rel="noopener" title="تُفتح في صفحة جديدة">«أعلام الهداية» ج٥ مصوّراً ↗</a><a href="ask.html">المساعد</a></div>
+
+ <form class="search gl" id="sf"><input id="q" type="search" placeholder="ابحث في الكتب… مثل: ولاية العهد، صلح الحسن، الكتلة الصالحة" autocomplete="off"><button class="btn" type="submit">بحث</button></form>
+ <div class="filters" id="filters"></div>
+ <div class="prog" id="prog"><i></i></div>
+ <div class="res" id="res"></div>
+
+ <section id="shelfSec">
+  <h2 class="sec-t">الرفوف</h2>
+  <div class="shelfhint">اختر كتاباً لتقرأه صفحةً صفحة، أو <b>ابحث في الكتب</b> من الأعلى ↑</div>
+  <div class="shelf" id="shelf"></div>
+ </section>
+
+ <section class="reader" id="reader" aria-label="القراءة">
+  <div class="rbar gl">
+   <button class="rb" id="back" title="العودة إلى الرفوف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16.5 6l3.5 13"/></svg>الرفوف</button>
+   <div class="rt"><b id="rTitle"></b><small id="rSec"></small></div>
+   <button class="rb" id="tocB" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>الفهرس</button>
+   <button class="rb" id="findB" aria-expanded="false" aria-controls="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>بحث</button>
+   <button class="rb" id="linesB" aria-pressed="false" title="إظهار الأسطر كما وردت في الطبعة">أسطر الطبعة</button>
+   <button class="rb" id="fsm" aria-label="تصغير الخط">أ−</button>
+   <button class="rb" id="fsp" aria-label="تكبير الخط">أ+</button>
+  </div>
+  <div class="rpanel toc gl" id="toc"></div>
+  <div class="rpanel find gl" id="find"><form id="findF"><input id="findQ" type="search" placeholder="ابحث داخل هذا الكتاب…" autocomplete="off" aria-label="ابحث داخل هذا الكتاب"><button class="rb" type="submit">ابحث</button></form><div id="findR"></div></div>
+  <a class="x5 gl" id="x5" target="_blank" rel="noopener" hidden><i aria-hidden="true"></i><span><b>افتح هذه الصفحة مصوّرةً في قارئ الكتاب ↗</b><small>صورة الصفحة كما طُبعت، مع الفهرس والبحث والتكبير · تُفتح في صفحة جديدة</small></span></a>
+  <div class="sheetw"><article class="sheet" id="paper" lang="ar"></article></div>
+  <div class="rnav gl">
+   <button class="rb" id="prev" aria-label="الصفحة السابقة">→ السابقة</button>
+   <label class="pgi">صفحة <input id="pIn" type="text" inputmode="numeric" aria-label="رقم الصفحة المطبوع"> <span id="pMax"></span></label>
+   <input id="pRange" type="range" min="1" max="1" step="1" aria-label="تصفّح سريع">
+   <button class="rb" id="next" aria-label="الصفحة التالية">التالية ←</button>
+  </div>
+  <div class="rfoot"><span class="ocr" id="ocr">نصّ مستخرج آلياً — قد يحوي أخطاء</span><p class="warn" id="warn"></p></div>
+ </section>
+ <p class="note">النصوص مستخرجة آلياً من الكتب (التعرّف الضوئي للأجزاء المصوّرة)، وقد تقع فيها أخطاء حروف. للاقتباس الرسمي ارجع إلى الطبعة الورقية.</p>
+</div>
+
+<script src="assets/common.js?v=1797064816"></script>
+<script src="assets/search.js?v=1797064816"></script>
+<script>
+let books=[],cur=null,curP=1,filter="core";
+const LSg=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const GROUPS=[["core","الكتب الثلاثة"],["aalam","أعلام الهداية"],["sadr","الصدر"],["insan250","الخامنئي"],["rashida","الإمامة الراشدة"],["mawsua","موسوعة الغروي"],["all","الكل"]];
+const inGroup=(b,k)=>k==="all"?true:k==="core"?!b.ext:k==="aalam"?/^aalam/.test(b.id):b.id.startsWith(k);
+$("#filters").innerHTML=GROUPS.map(([k,t])=>`<button data-k="${k}" class="${k==="core"?"on":""}">${t}</button>`).join("");
+$("#filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.k;$$("#filters button").forEach(x=>x.classList.toggle("on",x===b));if($("#q").value.trim())doSearch()};
+fetch("data/books.json").then(r=>r.json()).then(bs=>{books=bs;shelf();route()});
+function shelf(){
+ const a=books.filter(b=>b.series&&!b.ext),o=books.filter(b=>!b.series),x=books.filter(b=>b.ext);const XC={rashida:"linear-gradient(160deg,#5b3a78,#2a1740)",mawsua:"linear-gradient(160deg,#6b5a1e,#33290a)"};
+ const BC={sadr:"linear-gradient(160deg,#7a2f22,#40150e)",insan250:"linear-gradient(160deg,#1e3a6b,#0d1c38)"},vc=v=>`linear-gradient(160deg,hsl(${180+v*7} 45% 28%),hsl(${180+v*7} 55% 13%))`;
+ const cover=b=>`<span class="b3d" style="--bc:${vc(b.vol)}"><span class="sp"></span><span class="pg"></span><span class="cv"><i>أعلام الهداية</i><em>${b.vol}</em></span></span>`;
+ $("#shelf").innerHTML=o.map(b=>`<a class="book gl big tilt" href="#b=${b.id}&p=${b.id==="insan250"?6:1}"><span class="b3d" style="--bc:${BC[b.id]};--bw:70px"><span class="sp"></span><span class="pg"></span><span class="cv"><i>${esc(b.title.slice(0,28))}</i><em>${b.id==="sadr"?"الصدر":"250"}</em></span></span><span class="bt"><small>${esc(b.layer||"")}</small><b>${esc(b.title)}</b><small>${esc(b.author)} · ${b.pages} صفحة</small></span></a>`).join("")+
+ a.map(b=>b.id==="aalam05"
+  ?`<div class="book gl b5"><a class="bm" href="${EXT.reader5}" target="_blank" rel="noopener" title="يفتح قارئ الكتاب المصوّر في صفحة جديدة">${cover(b)}<span class="bt"><b>${esc(b.title.split(": ")[1]||b.title)}</b><small>أعلام الهداية · ${b.pages} ص</small><span class="rdchip">قارئ مصوَّر ↗</span></span></a><a class="b5t" href="#b=${b.id}&p=5">أو اقرأ النصّ المستخرج هنا</a></div>`
+  :`<a class="book gl tilt" href="#b=${b.id}&p=1">${cover(b)}<span class="bt"><b>${esc(b.title.split(": ")[1]||b.title)}</b><small>أعلام الهداية · ${b.pages} ص</small></span></a>`).join("")+
+ x.map(b=>`<a class="book gl tilt" href="#b=${b.id}&p=1"><span class="b3d" style="--bc:${XC[b.id.replace(/\d+$/,"")]}"><span class="sp"></span><span class="pg"></span><span class="cv"><i>${esc(b.series)}</i><em>${b.vol}</em></span></span><span class="bt"><b>${esc(b.title.split(": ")[1]||b.title)}</b><small>${esc(b.series)} ج${b.vol} · ${b.pages} ص</small></span></a>`).join("")}
+const AV={"ا":"[اأإآٱ]","ي":"[يى]","ه":"[هة]","و":"[وؤ]"};
+function hl(t,q){const ws=Corpus.toks(q).filter(w=>w.length>1);if(!ws.length)return esc(t);
+ const pat=ws.map(w=>[...w].map(c=>(AV[c]||c)+"[\\u064B-\\u0652\\u0640]*").join("")).join("|");
+ const re=new RegExp("([\\u0621-\\u064A\\u064B-\\u0652\\u0640]*(?:"+pat+")[\\u0621-\\u064A\\u064B-\\u0652\\u0640]*)","g");
+ return esc(t).replace(re,"<mark>$1</mark>")}
+async function doSearch(){
+ const q=$("#q").value.trim();if(!q)return;$("#shelfSec").style.display="none";$("#reader").classList.remove("on");document.body.classList.remove("reading");
+ const bs=books.filter(b=>inGroup(b,filter)).map(b=>b.id);
+ if(!Corpus.has(bs)){$("#prog").style.display="block";$("#res").innerHTML=`<div class="hit gl">نجهّز فهرس البحث لهذه الكتب للمرة الأولى…</div>`;await Corpus.load(f=>$("#prog i").style.width=Math.round(f*100)+"%",bs);$("#prog").style.display="none"}
+ const r=Corpus.search(q,{k:30,books:bs});
+ $("#res").innerHTML=r.length?r.map(x=>{const bk=books.find(b=>b.id===x.b);return`<a class="hit gl" href="#b=${x.b}&p=${x.p}&q=${encodeURIComponent(q)}"><div class="h"><span class="src">${BOOKLABEL(x.b)} ص ${printed(x.b,x.p)}</span><span>${esc(bk.title)}</span></div><p>${hl(x.snip,q)}</p></a>`}).join("")
+  :`<div class="hit gl">لا نتائج. جرّب كلمات أخرى، أو <a class="src" href="ask.html#q=${encodeURIComponent(q)}">اسأل المساعد</a>.</div>`}
+$("#sf").onsubmit=e=>{e.preventDefault();history.replaceState(null,"","#q="+encodeURIComponent($("#q").value.trim()));doSearch()};
+
+/* ---------- reading view ---------- */
+let lines=LSg("lib.lines","0")==="1",fsz=+LSg("lib.fs","1.22")||1.22,curQ="";
+const shortTitle=b=>b.series?b.series+" · ج"+b.vol:(b.id==="sadr"?"أئمة أهل البيت · الصدر":b.title);
+const isNum=s=>/^[\d٠-٩]{1,4}$/.test(s.replace(/[\s\-–—ـ.]/g,""));
+const ENDP=/[.!؟:؛»"”)\]]$/;
+/* tidy setting: the printed lines are joined into paragraphs (a clearly short line ends its paragraph);
+   nothing is added or removed, and «أسطر الطبعة» shows the lines exactly as extracted */
+function blocks(t){const L=t.split("\n").map(x=>x.trim()).filter(Boolean);if(!L.length)return[];
+ const ls=L.filter(x=>!isNum(x)).map(x=>x.length).sort((a,b)=>a-b),full=L.length<4||!ls.length?1e9:ls[Math.floor((ls.length-1)*.75)];
+ const out=[];let c=[];const flush=()=>{if(c.length){out.push({t:c.join(" "),n:c.length});c=[]}};
+ for(const ln of L){if(isNum(ln)){flush();out.push({t:ln,n:1,folio:1});continue}c.push(ln);if(ln.length<full*.72)flush()}
+ flush();
+ out.forEach((b,i)=>{if(b.folio||b.n>1)return;b.short=1;const nx=out[i+1];if(b.t.length<=44&&!ENDP.test(b.t)&&nx&&!nx.folio&&nx.n>1)b.head=1});
+ return out}
+const secOf=p=>{let s=null;for(const e of cur._toc||[])if(e.p&&e.p<=p)s=e;return s};
+async function openBook(b,p,q){
+ const nb=books.find(x=>x.id===b);if(!nb)return;const changed=cur!==nb;cur=nb;curP=Math.max(1,+p||1);
+ $("#shelfSec").style.display="none";$("#res").innerHTML="";$("#reader").classList.add("on");document.body.classList.add("reading");
+ $("#rTitle").textContent=cur.title;$("#pRange").max=cur.pages;
+ $("#ocr").textContent=cur.id==="sadr"?"نصّ مستخرج آلياً من ملف الكتاب — قد يحوي أخطاء":"نصّ مستخرج آلياً — قد يحوي أخطاء";
+ $("#warn").textContent=cur.note||"";
+ if(changed){panel(null);$("#findR").innerHTML="";$("#findQ").value=q||""}
+ if(!cur._pages){$("#paper").innerHTML=`<div class="st"><p class="emp">جارٍ التحميل…</p></div>`;const pages=await (await fetch(`data/text/${cur.id}.json`)).json();cur._pages=new Map(pages.map(x=>[x.p,x.t]));cur._first=pages.length?pages[0].p:1;cur._last=pages.length?pages[pages.length-1].p:cur.pages}
+ if(!cur._toc){try{cur._toc=await (await fetch(`data/toc/${cur.id}.json`)).json()}catch(e){cur._toc=[]}}
+ $("#pRange").min=cur._first;$("#pRange").max=cur._last;$("#pMax").textContent="من "+printed(cur.id,cur._last);
+ curP=Math.max(cur._first,Math.min(cur._last,curP));
+ const T=cur._toc.filter(e=>e.p);
+ $("#toc").innerHTML=T.length?`<h3>فهرس الكتاب</h3>`+T.map(e=>`<a class="l${e.level}" data-p="${e.p}" href="#b=${cur.id}&p=${e.p}">${esc(e.title)}<span>ص ${printed(cur.id,e.p)}</span></a>`).join(""):`<p>لا فهرس لهذا الكتاب بعد. استعمل «بحث» أو شريط الصفحات.</p>`;
+ show(q)}
+function show(q,dir){curQ=q||"";
+ const raw=cur._pages.get(curP)||"",pn=printed(cur.id,curP),s=secOf(curP);
+ const body=!raw.trim()?`<p class="emp">(صفحة فارغة أو صورة)</p>`:lines?`<div class="pre">${q?hl(raw,q):esc(raw)}</div>`:blocks(raw).map(b=>`<p class="${b.folio?"fo":b.head?"hl":b.short?"sl":""}">${q?hl(b.t,q):esc(b.t)}</p>`).join("");
+ const pp=$("#paper");pp.style.setProperty("--fs",fsz+"rem");
+ pp.innerHTML=`<header class="sh"><span>${esc(shortTitle(cur))}</span><span>${pn>0?"ص "+pn:"قبل الترقيم"}</span></header><div class="st">${body}</div><footer class="sf">${pn>0?"— "+pn+" —":"·"}</footer>`;
+ if(dir){pp.classList.remove("in-l","in-r");void pp.offsetWidth;pp.classList.add(dir>0?"in-l":"in-r")}
+ $("#pIn").value=pn;$("#pRange").value=curP;$("#rSec").textContent=(s?s.title+" · ":"")+(cur.author||"");
+ $("#prev").disabled=curP<=cur._first;$("#next").disabled=curP>=cur._last;
+ $$("#toc a").forEach(a=>a.classList.toggle("cur",!!s&&+a.dataset.p===s.p));
+ const x=$("#x5");x.hidden=cur.id!=="aalam05";if(!x.hidden)x.href=inReader(cur.id,curP)?readerUrl(cur.id,curP):EXT.reader5;
+ $("#linesB").setAttribute("aria-pressed",lines);
+ const m=$("#paper mark");if(m)m.scrollIntoView({block:"center"});else if(dir===undefined)scrollTo(0,0);else if(dir){const tb=$(".topbar").offsetHeight+16,r=$(".sheetw").getBoundingClientRect();if(r.top<tb)scrollTo(0,r.top+scrollY-tb)}}
+function go(p){const o=curP;curP=Math.max(cur._first,Math.min(cur._last,p));if(curP===o)return;history.replaceState(null,"",`#b=${cur.id}&p=${curP}`);show("",curP>o?1:-1)}
+function panel(k){for(const[id,b]of[["toc","tocB"],["find","findB"]]){const on=id===k&&!$("#"+id).classList.contains("on");$("#"+id).classList.toggle("on",on);$("#"+b).setAttribute("aria-expanded",on)}
+ if(k==="find"&&$("#find").classList.contains("on"))$("#findQ").focus();
+ if(k==="toc"){const c=$("#toc a.cur");if(c)$("#toc").scrollTop=c.offsetTop-$("#toc").clientHeight/2}}
+$("#prev").onclick=()=>go(curP-1);$("#next").onclick=()=>go(curP+1);
+$("#pIn").onchange=()=>{const v=+String($("#pIn").value).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));if(v||v===0)go(v-(POFF[cur.id]||0));else $("#pIn").value=printed(cur.id,curP)};
+$("#pRange").oninput=()=>{$("#pIn").value=printed(cur.id,+$("#pRange").value)};
+$("#pRange").onchange=()=>go(+$("#pRange").value);
+$("#tocB").onclick=()=>panel("toc");$("#toc").onclick=e=>{if(e.target.closest("a"))panel(null)};$("#findB").onclick=()=>panel("find");
+$("#back").onclick=()=>{location.hash=""};
+$("#linesB").onclick=()=>{lines=!lines;LSs("lib.lines",lines?"1":"0");show(curQ,0)};
+const setFs=d=>{fsz=Math.max(.95,Math.min(1.7,Math.round((fsz+d)*100)/100));LSs("lib.fs",fsz);$("#paper").style.setProperty("--fs",fsz+"rem")};
+$("#fsm").onclick=()=>setFs(-.1);$("#fsp").onclick=()=>setFs(.1);
+/* search inside the open book: exact phrase first, then all the words */
+$("#findF").onsubmit=e=>{e.preventDefault();const q=$("#findQ").value.trim(),qn=Corpus.norm(q).replace(/\s+/g," ").trim();if(qn.length<2){$("#findR").innerHTML="";return}
+ if(!cur._norm)cur._norm=[...cur._pages].map(([p,t])=>[p,Corpus.norm(t).replace(/\s+/g," ")]);
+ const ws=qn.split(" ").filter(w=>w.length>1);let hits=cur._norm.filter(x=>x[1].includes(qn)),all=false;
+ if(!hits.length&&ws.length>1){hits=cur._norm.filter(x=>ws.every(w=>x[1].includes(w)));all=true}
+ $("#findR").innerHTML=hits.length?`<div class="cnt">${hits.length} صفحة${all?" تحوي الكلمات كلّها":""}${hits.length>80?" · تُعرض أول 80":""}</div>`+hits.slice(0,80).map(([p])=>`<a href="#b=${cur.id}&p=${p}&q=${encodeURIComponent(q)}"><b>ص ${printed(cur.id,p)}</b><span>${hl(Corpus.snippet(cur._pages.get(p),ws,170),q)}</span></a>`).join(""):`<div class="cnt">لا نتائج في هذا الكتاب. تذكّر أنّ النصّ مستخرج آلياً وقد تختلف حروفه.</div>`};
+addEventListener("keydown",e=>{if(!cur||!$("#reader").classList.contains("on")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowLeft")go(curP+1);if(e.key==="ArrowRight")go(curP-1)});
+function route(){const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get("b")){if(innerWidth<760&&$("#find").classList.contains("on")&&h.get("q"))panel(null);openBook(h.get("b"),h.get("p"),h.get("q"))}
+ else if(h.get("q")){$("#q").value=h.get("q");doSearch()}
+ else{cur=null;document.body.classList.remove("reading");$("#reader").classList.remove("on");$("#shelfSec").style.display="";$("#res").innerHTML="";panel(null)}}
+addEventListener("hashchange",route);
+</script>
+</html>

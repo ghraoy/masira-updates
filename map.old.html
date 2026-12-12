@@ -1,0 +1,207 @@
+<!doctype html><html lang="ar"><head>
+<meta charset="utf-8">
+<title>رحلة 250</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: a film frame. Full-bleed scene, a live geographic map, and one scrubbable thread of time from 11 to 260 AH. */
+:root{
+  color-scheme:dark;
+  --ink:#0a0c11; --glass:rgba(12,15,22,.66); --edge:rgba(255,255,255,.14);
+  --sand:#f6efe2; --muted:#c1bcb1; --amber:#f2ab3c; --right:#49c78a; --wrong:#ee7f6b; --land:#2a2d33;
+  --display:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;direction:rtl;background:var(--ink);color:var(--sand);font:400 16px/1.75 var(--body);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+h1,h2,p{margin:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+.film{position:fixed;inset:0;overflow:hidden;background:var(--ink)}
+.film div{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.3s ease;animation:drift 26s ease-in-out infinite alternate}
+.film div.on{opacity:1}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,17,.48),rgba(10,12,17,.18) 42%,rgba(10,12,17,.78)),linear-gradient(0deg,rgba(10,12,17,.86),transparent 36%)}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.09)}}
+
+.app{position:relative;z-index:2;min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{font:800 1.75rem var(--display);color:var(--amber)}
+.book{color:var(--muted);font-size:.9rem}
+.switch{margin-inline-start:auto;display:flex;background:var(--glass);border:1px solid var(--edge);border-radius:99px;padding:3px}
+.switch button{padding:3px 15px;border-radius:99px;font-size:.9rem}
+.switch button[aria-pressed="true"]{background:var(--amber);color:var(--ink);font-weight:600}
+.round{border:1px solid var(--edge);background:var(--glass);border-radius:99px;padding:4px 14px;font-size:.88rem}
+.round[aria-pressed="true"]{color:var(--amber);border-color:var(--amber)}
+
+.main{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:20px;min-height:0;align-items:center}
+.story{display:grid;gap:12px;align-content:center;min-width:0}
+.where{color:var(--amber);font:500 1rem var(--display)}
+.story h1{font:800 clamp(2.1rem,4.6vw,3.7rem)/1.22 var(--display);text-wrap:balance;text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.line{font-size:1.1rem;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.cta{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.main-btn{background:var(--amber);color:var(--ink);border-radius:99px;padding:8px 24px;font-weight:600}
+.card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:14px;padding:15px;display:grid;gap:10px}
+.ask{font:500 1.15rem/1.65 var(--display)}
+.opt{display:block;width:100%;text-align:start;border:1px solid var(--edge);border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.05);margin-bottom:7px}
+.opt:hover:not([disabled]){border-color:var(--amber)}
+.opt.right{background:var(--right);border-color:var(--right);color:#07170f;font-weight:600}
+.opt.bad{border-color:var(--wrong);color:var(--wrong)}
+.note{color:var(--muted);font-size:.84rem}
+.why b{color:var(--amber)}
+
+.stagearea{position:relative;min-width:0;height:100%;min-height:330px;display:grid;align-items:center}
+.geo{position:relative;overflow:hidden}
+#map{touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+.land,.border,.seg{vector-effect:non-scaling-stroke}
+.pin{transform-box:view-box;transform-origin:0 0}
+.pin.t2,.pin.t3{display:none}
+#map[data-z="2"] .pin.t2,#map[data-z="3"] .pin.t2,#map[data-z="3"] .pin.t3,.pin.on{display:block}
+#map[data-z="3"] .pin.rg{opacity:.34}
+.hit{fill:transparent}
+.zoom{position:absolute;top:8px;left:8px;display:grid;gap:5px;z-index:3}
+.zoom button{min-width:36px;height:34px;border:1px solid var(--edge);border-radius:9px;background:var(--glass);backdrop-filter:blur(8px);font:500 .92rem var(--display)}
+.zoom button:hover{border-color:var(--amber);color:var(--amber)}
+.cityinfo{position:absolute;right:10px;bottom:34px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:12px;padding:8px 13px;display:grid;gap:3px;max-width:240px;z-index:3}
+.cityinfo b{font:700 1.1rem var(--display);color:var(--amber)}
+.cityinfo span{font-size:.86rem}
+.cityinfo button{justify-self:start;margin-top:3px}
+.geo svg{display:block;width:100%;height:auto;max-height:66vh;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(0deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(0deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.land{fill:rgba(10,12,17,.3);stroke:rgba(242,171,60,.85);stroke-width:1.3}
+.border{fill:none;stroke:rgba(246,239,226,.62);stroke-width:.85;stroke-dasharray:5 3}
+.region{font-family:var(--display);font-size:15px;font-weight:500;fill:rgba(246,239,226,.82);paint-order:stroke;stroke:rgba(10,12,17,.72);stroke-width:3;letter-spacing:.5px;pointer-events:none}
+.sea{font-size:13px;font-weight:300;fill:#9fd0dc}
+.mapnote{color:var(--muted);font-size:.78rem;text-align:center;margin-top:2px;text-shadow:0 1px 8px #000}
+.seg{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linecap:round;opacity:.9}
+.seg.ghost{stroke:rgba(255,255,255,.2);stroke-width:1.1;stroke-dasharray:3 7}
+.seg.live{stroke-dasharray:9 9;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.city{cursor:pointer}
+.city circle.dot{fill:#fff}
+.city.on circle.dot{fill:var(--amber)}
+.pulse{fill:none;stroke:var(--amber);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 1.9s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:.95}to{transform:scale(2.5);opacity:0}}
+.city text{font-family:var(--display);fill:var(--sand);font-size:15px;font-weight:500;paint-order:stroke;stroke:rgba(10,12,17,.85);stroke-width:3.5}
+.city.on text{fill:var(--amber);font-weight:700;font-size:18px}
+
+.cosmos{position:relative;height:min(68vh,590px)}
+.bub{position:absolute;transform:translate(50%,-50%);border-radius:50%;background:rgba(14,18,26,.68);backdrop-filter:blur(8px);border:1px solid var(--edge);display:grid;place-items:center;text-align:center;padding:9px;font:500 .84rem/1.35 var(--display);transition:transform .25s,border-color .25s}
+.bub:hover{transform:translate(50%,-50%) scale(1.09);border-color:var(--amber)}
+.bub.ready{border-color:var(--amber);color:var(--amber)}
+
+.thread{display:grid;gap:3px;padding-top:8px}
+.ticks{position:relative;height:30px;margin-inline:16px}
+.ticks button{position:absolute;bottom:0;transform:translateX(50%);font:500 .72rem var(--display);color:var(--muted);white-space:nowrap}
+.ticks button.on{color:var(--amber);font-size:.86rem}
+input[type=range]{width:100%;accent-color:var(--amber);margin:0;height:22px}
+.rail{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+@media (max-width:900px){.app{display:block}.main{grid-template-columns:1fr}.stagearea{min-height:0}.story h1{font-size:2.05rem}.film::after{background:linear-gradient(0deg,rgba(10,12,17,.9),rgba(10,12,17,.34))}.ticks button:not(.on){display:none}.book{display:none}.cosmos{height:440px}.bub{font-size:.72rem;padding:6px}}
+@media (prefers-reduced-motion:reduce){.film div,.seg.live,.pulse{animation:none}}
+</style>
+</head><body>
+
+<div class="film" id="film" aria-hidden="true"></div>
+<div class="app">
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none" aria-label="العودة إلى اللعبة">250</a><a class="round" href="index.html" style="text-decoration:none;color:inherit">اللعبة</a><div class="book">إنسان بعمر 250 سنة</div>
+    <div class="switch" role="group" aria-label="طريقة العرض"><button id="vMap" aria-pressed="true">الخريطة</button><button id="vTop" aria-pressed="false">المواضيع</button></div>
+    <button class="round" id="snd" aria-pressed="false">الصوت</button>
+  </div>
+  <div class="main">
+    <div class="story" id="story" aria-live="polite"></div>
+    <div class="stagearea"><div class="geo" id="geo"><svg id="map" role="img" aria-label="خريطة أماكن الرحلة"></svg><div class="zoom" role="group" aria-label="التحكم بالخريطة"><button id="zin" aria-label="تكبير">+</button><button id="zout" aria-label="تصغير">−</button><button id="zall" aria-label="عرض الخريطة كاملة">الكل</button></div><div class="cityinfo" id="cityinfo" hidden></div><p class="mapnote">الحدود الحالية للتوضيح، والأسماء تاريخية تقريبية. كبّر بالعجلة أو اللمس، واسحب للتنقل.</p></div><div class="cosmos" id="cosmos" hidden></div></div>
+  </div>
+  <div class="thread">
+    <div class="ticks" id="ticks"></div>
+    <input id="year" type="range" min="11" max="260" value="11" aria-label="السنة الهجرية">
+    <div class="rail"><span>11 هـ</span><span id="score"></span><span>260 هـ</span></div>
+  </div>
+</div>
+<script src="land.js"></script>
+<script>
+const CITY={
+m:["المدينة",39.6,24.47,1,"في الحجاز، السعودية اليوم"],mk:["مكة",39.83,21.42,1,"في الحجاز، السعودية اليوم"],
+k:["الكوفة",44.4,32.03,1,"في العراق"],b:["كربلاء",44.02,32.6,2,"في العراق"],g:["بغداد",44.4,33.34,1,"عاصمة العباسيين، العراق اليوم"],s:["سامراء",43.87,34.2,2,"مدينة عباسية، العراق اليوم"],
+ba:["البصرة",47.8,30.5,1,"في العراق"],ws:["واسط",46.3,32.19,3,"مدينة تاريخية جنوب شرق بغداد"],md:["المدائن",44.58,33.09,3,"جنوب بغداد"],mo:["الموصل",43.13,36.34,2,"في الجزيرة، العراق اليوم"],
+dm:["دمشق",36.29,33.51,1,"عاصمة الأمويين، سوريا اليوم"],hl:["حلب",37.16,36.2,2,"في الشام، سوريا اليوم"],
+ry:["الري",51.43,35.59,1,"قرب طهران اليوم"],qm:["قم",50.88,34.64,1,"في إيران اليوم"],hm:["همدان",48.51,34.8,2,"في إقليم الجبال، إيران اليوم"],qz:["قزوين",50,36.27,3,"في إيران اليوم"],
+is:["أصفهان",51.67,32.65,1,"في إيران اليوم"],ah:["الأهواز",48.67,31.32,2,"في خوزستان، إيران اليوم"],sh:["شيراز",52.53,29.59,2,"في فارس، إيران اليوم"],yz:["يزد",54.37,31.9,3,"في إيران اليوم"],kr:["كرمان",57.08,30.28,2,"في إيران اليوم"],
+jr:["جرجان",54.35,36.84,2,"جنوب شرق بحر الخزر"],ns:["نيسابور",58.8,36.21,2,"في خراسان، إيران اليوم"],t:["طوس",59.6,36.3,1,"موضع مشهد اليوم تقريباً"],sr:["سرخس",61.16,36.54,3,"على طريق خراسان"],
+r:["مرو",61.83,37.66,1,"في خراسان، تركمانستان اليوم"],bk:["بخارى",64.42,39.77,2,"فيما وراء النهر، أوزبكستان اليوم"],bl:["بلخ",66.9,36.76,2,"في خراسان، أفغانستان اليوم"]
+};
+const OLD=[["الحجاز",41.4,22.1],["نجد",45,24.6],["البحرين",49.1,25.2],["العراق",45.9,30.4],["الجزيرة",41.2,36.3],["الشام",37.6,34.6],["أرمينية",44.4,39.8],["أذربيجان",47.6,37.9],["خوزستان",49,31.9],["الجبال",48.5,34.6],["طبرستان",53.5,36.3],["فارس",53,29.4],["كرمان",57.3,29.6],["خراسان",59.2,34],["سجستان",61.8,31],["مكران",60.6,26.6],["عُمان",56.6,22.4],["ما وراء النهر",63.2,39.8],["بحر الخزر",51,39.6,1],["بحر فارس",52.3,26.2,1],["بحر القلزم",37.7,21.2,1]];
+const E=[
+{y:11,c:"m",bg:"medina",s:"الإمام علي",t:"الصبر لحفظ المجتمع",l:"بعد رحيل النبي، يروي الكتاب بداية مرحلة السكوت والتعاون التي استمرت خمساً وعشرين سنة.",q:{q:"ما المرحلة الأولى من مسيرة الإمامة بحسب الكتاب؟",o:["السكوت والتعاون","الحكم","الصلح"],a:0,w:"كان المجتمع الإسلامي فتياً ومحاطاً بالأخطار، فقدّم الإمام حفظه.",p:"ص 68"}},
+{y:23,c:"m",bg:"medina",s:"الإمام علي",t:"جواب الشورى",l:"عُرضت عليه الخلافة بشرط، فأجاب بما يراه حقاً ولو خسر الحكم.",q:{q:"بماذا أجاب الإمام علي في الشورى؟",o:["قبل الشرط كله","رفض الحضور","يعمل بكتاب الله وسنة النبي"],a:2,w:"يذكر الكتاب أنه لم يقبل الزيادة على الكتاب والسنة.",p:"ص 84"}},
+{y:35,c:"k",bg:"kufa",s:"الإمام علي",t:"سنوات الحكم",l:"مرحلة قصيرة يعدها الكتاب نموذجاً للعدل والحزم في إدارة المجتمع.",q:{q:"كم استمرت خلافة الإمام علي بحسب الكتاب؟",o:["أربعة أعوام وتسعة أشهر","عشر سنوات","خمس وعشرون سنة"],a:0,w:"يذكر الكتاب هذه المدة في المرحلة الثانية من مسيرة الإمامة.",p:"ص 69"}},
+{y:41,c:"k",bg:"camp",s:"الإمام الحسن",t:"أعظم هدنة في التاريخ",l:"جيش منهك، وخصم يملك المال والإعلام. الكتاب يرى أن الصلح حفظ ما كان يمكن أن يضيع.",q:{q:"كيف يصف الكتاب صلح الإمام الحسن؟",o:["اختيار بلا ضغوط","صلح مفروض","نهاية الدعوة"],a:1,w:"كانت للصلح عوامله، ولم يكن تفاديه ممكناً بحسب الكتاب.",p:"ص 130 و136"}},
+{y:61,c:"b",bg:"hero",s:"الإمام الحسين",t:"كربلاء",l:"محطة تغير بعدها مسار الأمة. يخصص الكتاب فصلاً لمخاطر المرحلة وأهداف الثورة."},
+{y:95,c:"m",bg:"medina",s:"الإمام الباقر",t:"البناء الفكري",l:"يربط الكتاب هذه المرحلة بالبناء الفكري والمواجهة الثقافية."},
+{y:114,c:"m",bg:"medina",s:"الإمام الصادق",t:"الدعوة إلى الإمامة",l:"يتناول الكتاب ما يراه غموضاً في سيرة الإمام، ومواجهته السياسية والفكرية."},
+{y:183,c:"g",bg:"merv",s:"الإمام الكاظم",t:"مواجهة هارون",l:"يروي الكتاب سنوات السجن، ويدفن الإمام قرب بغداد في المكان المعروف اليوم بالكاظمية."},
+{y:201,c:"r",bg:"road",full:"rida.html",s:"الإمام الرضا",t:"ولاية العهد",l:"طريق طويل إلى خراسان، وعرض من المأمون. يرى الكتاب أن شرط الإمام أفشل خطة المأمون.",q:{q:"ما الشرط الذي ذكره الكتاب لقبول ولاية العهد؟",o:["قيادة الجيش","عدم التدخل في شؤون الحكم","تولي الخلافة فوراً"],a:1,w:"قبل الإمام تحت الضغط بشرط عدم التدخل، فلم يصبح مدافعاً عن أعمال الحكم.",p:"ص 343–344"}},
+{y:203,c:"t",bg:"road",s:"الإمام الرضا",t:"الوصول إلى طوس",l:"نهاية هذه المحطة في مسيرة الأئمة، كما يعرضها الفصل الثاني عشر."},
+{y:254,c:"s",bg:"merv",s:"الإمام الهادي والإمام العسكري",t:"انتشار الشيعة",l:"يعرض الكتاب مواجهة الإمامين للسلطة وانتشار التشكيلات الشيعية في العالم الإسلامي."},
+{y:260,c:"s",bg:"hero",s:"إنسان بعمر 250 سنة",t:"خيط واحد",l:"نهاية الرحلة في هذا النموذج. يرى الكتاب كل هذه المحطات مسيرة واحدة نحو هدف واحد."}
+];
+const T=[["النبي الأعظم",11,44],["الإمامة",11,30],["الإمام علي",35,62],["السيدة الزهراء",11,28],["الإمام الحسن",41,52],["الإمام الحسين",61,40],["السيدة زينب",61,44],["الإمام السجاد",95,54],["الإمام الباقر",95,50],["الإمام الصادق",114,56],["الإمام الكاظم",183,48],["الإمام الرضا",201,50],["الجواد والهادي والعسكري",254,42],["الإمام المهدي",260,50]];
+const $=s=>document.querySelector(s),W=LAND.w,H=LAND.h,KX=W/40,KY=KX/Math.cos(Math.PI/6);
+const P=c=>[(CITY[c][1]-28)*KX,(43-CITY[c][2])*KY];
+let cur=0,done={},pick=null,ask=false,playing=null,mode="map",ac,wind;
+const img={};
+function film(name){const f=$("#film");if(!img[name]){const d=document.createElement("div");d.style.backgroundImage=`url(media/bg/${name}.jpg)`;f.append(d);img[name]=d}Object.values(img).forEach(d=>d.classList.toggle("on",d===img[name]))}
+function story(){const e=E[cur],q=e.q,d=done[cur];
+ let card="";
+ if(ask&&q){const ans=pick!==null;card=`<div class="card"><p class="ask">${q.q}</p><div>${q.o.map((o,k)=>`<button class="opt ${ans&&k===q.a?"right":""} ${ans&&k===pick&&k!==q.a?"bad":""}" data-k="${k}" ${ans?"disabled":""}>${o}</button>`).join("")}</div>${ans?`<p class="why"><b>${pick===q.a?"صحيح. ":"الجواب الصحيح: "+q.o[q.a]+". "}</b>${q.w}</p><p class="note">إنسان بعمر 250 سنة، ${q.p}</p>`:""}</div>`}
+ $("#story").innerHTML=`<div class="where">${e.y} هـ · ${CITY[e.c][0]} · ${e.s}</div><h1>${e.t}</h1><p class="line">${e.l}</p>${card}<div class="cta">${e.full?`<a class="main-btn" href="${e.full}" style="text-decoration:none">اقرأ القصة كاملة</a>`:""}${q&&!ask?`<button class="main-btn" id="tq">${d?"أعد السؤال":"أجب عن السؤال"}</button>`:""}${cur<E.length-1?`<button class="round" id="nx">المحطة التالية</button>`:""}<button class="round" id="pl">${playing?"إيقاف":"شغّل الرحلة"}</button></div>`;
+ $("#story").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.k;done[cur]=pick===q.a?1:-1;tone(pick===q.a?660:210);score();story()});
+ const tq=$("#tq");if(tq)tq.onclick=()=>{stop();ask=true;pick=null;story()};
+ const nx=$("#nx");if(nx)nx.onclick=()=>{stop();jump(cur+1)};
+ $("#pl").onclick=()=>{if(playing)stop();else play()}}
+function score(){const q=E.filter(e=>e.q).length,r=Object.values(done).filter(x=>x>0).length;$("#score").textContent=`الأجوبة الصحيحة ${r} من ${q}`}
+function ticks(){$("#ticks").innerHTML=E.map((e,i)=>`<button data-i="${i}" class="${i===cur?"on":""}" style="right:${(e.y-11)/249*100}%">${i===cur?e.y+" هـ":(e.y===203||e.y===23?"":e.y)}</button>`).join("");$("#ticks").querySelectorAll("button").forEach(b=>b.onclick=()=>{stop();jump(+b.dataset.i)})}
+function render(){film(E[cur].bg);map();story();ticks();$("#year").value=E[cur].y}
+function jump(i){if(i===cur)return;cur=i;ask=false;pick=null;tone(330,.1);render();focusCity(E[cur].c,E[cur].c==="r"||E[cur].c==="t"?500:430);cityInfo(E[cur].c)}
+function play(){if(cur>=E.length-1)cur=0;playing=setInterval(()=>{if(cur>=E.length-1){stop();return}jump(cur+1)},4200);render()}
+function stop(){if(playing){clearInterval(playing);playing=null;if($("#pl"))$("#pl").textContent="شغّل الرحلة"}}
+$("#year").oninput=e=>{stop();const y=+e.target.value;let i=0;E.forEach((x,k)=>{if(x.y<=y)i=k});if(i!==cur){cur=i;ask=false;pick=null;film(E[cur].bg);map();story();ticks();focusCity(E[cur].c,500)}};
+function tone(f,v=.12){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.3);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}
+$("#snd").onclick=()=>{const on=$("#snd").getAttribute("aria-pressed")!=="true";$("#snd").setAttribute("aria-pressed",on);if(on){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+(Math.random()*2-1)*.02)/1.02;d[i]=l*3}n.buffer=b;n.loop=true;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=480;wind=ac.createGain();wind.gain.value=.28;n.connect(f).connect(wind).connect(ac.destination);n.start()}catch(e){}}else if(wind){wind.gain.value=0;ac=null}};
+function cosmos(){const box=$("#cosmos"),n=T.length;box.innerHTML=T.map((t,i)=>{const a=i*2.4,r=7+Math.sqrt(i/n)*42,x=50+Math.cos(a)*r,y=50+Math.sin(a)*r*.86,s=t[2]*2.1,idx=E.findIndex(e=>e.y>=t[1]);return`<button class="bub ${E[idx].q?"ready":""}" data-i="${idx}" style="right:${x}%;top:${y}%;width:${s}px;height:${s}px">${t[0]}</button>`}).join("");box.querySelectorAll(".bub").forEach(b=>b.onclick=()=>{setMode("map");stop();jump(+b.dataset.i)})}
+function setMode(m){mode=m;$("#vMap").setAttribute("aria-pressed",m==="map");$("#vTop").setAttribute("aria-pressed",m==="top");$("#geo").hidden=m!=="map";$("#cosmos").hidden=m==="map";if(m==="top")cosmos()}
+$("#vMap").onclick=()=>setMode("map");$("#vTop").onclick=()=>setMode("top");
+const FULL={x:165,y:60,w:770},RATIO=610/770,MINW=120;
+let view={...FULL},anim=null,drag=null,moved=0,touches=new Map(),pinch=0;
+function clampView(v){const w=Math.min(1000,Math.max(MINW,v.w)),h=w*RATIO;return{w,x:Math.min(1000-w,Math.max(0,v.x)),y:Math.min(LAND.h-h,Math.max(0,v.y))}}
+function paint(){const m=$("#map"),h=view.w*RATIO;m.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${h}`);m.style.setProperty("--s",view.w/770);m.dataset.z=view.w<300?3:view.w<560?2:1}
+function flyTo(t,ms=850){t=clampView(t);cancelAnimationFrame(anim);if(matchMedia("(prefers-reduced-motion:reduce)").matches){view=t;paint();return}const a={...view},t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;view={x:a.x+(t.x-a.x)*e,y:a.y+(t.y-a.y)*e,w:a.w+(t.w-a.w)*e};paint();if(p<1)anim=requestAnimationFrame(f)})(t0)}
+function focusCity(k,w=430){const p=P(k);flyTo({x:p[0]-w/2,y:p[1]-w*RATIO/2,w})}
+function zoomAt(f,cx,cy){const b=$("#map").getBoundingClientRect(),px=view.x+(cx-b.left)/b.width*view.w,py=view.y+(cy-b.top)/b.height*view.w*RATIO,w=Math.min(1000,Math.max(MINW,view.w*f));view=clampView({w,x:px-(cx-b.left)/b.width*w,y:py-(cy-b.top)/b.height*w*RATIO});paint()}
+function cityInfo(k){const c=CITY[k],e=E[cur].c===k?null:E.find(x=>x.c===k);$("#cityinfo").hidden=false;$("#cityinfo").innerHTML=`<b>${c[0]}</b><span>${c[4]}</span>${e?`<button class="round" id="toev">اذهب إلى سنة ${e.y} هـ</button>`:""}`;if(e)$("#toev").onclick=()=>{stop();jump(E.indexOf(e))}}
+function map(){
+ const seq=E.map(e=>e.c).filter((c,i,a)=>c!==a[i-1]);let segs="";
+ const order=E.slice(0,cur+1).map(e=>e.c).filter((c,i,a)=>c!==a[i-1]).length;
+ seq.forEach((c,i)=>{if(!i)return;const a=P(seq[i-1]),b=P(c),mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-48;const on=i<order,live=i===order-1;segs+=`<path class="seg ${on?(live?"live":""):"ghost"}" d="M${a} Q${mx} ${my} ${b}"/>`});
+ const active=E[cur].c;let cities="";
+ Object.keys(CITY).forEach(k=>{const p=P(k),on=k===active,t=CITY[k][3];cities+=`<g class="pin t${t} ${on?"on":""}" style="transform:translate(${p[0]}px,${p[1]}px) scale(var(--s))"><g class="city" data-c="${k}" role="button" tabindex="0" aria-label="${CITY[k][0]}">${on?`<circle class="pulse" r="11"/>`:""}<circle class="hit" r="15"/><circle class="dot" r="${on?6:t===1?4.2:3.2}"/><text y="-11" text-anchor="middle">${CITY[k][0]}</text></g></g>`});
+ const names=OLD.map(r=>{const x=(r[1]-28)*KX,y=(43-r[2])*KY;return`<g class="pin rg" style="transform:translate(${x}px,${y}px) scale(var(--s))"><text class="region ${r[3]?"sea":""}" text-anchor="middle">${r[0]}</text></g>`}).join("");
+ $("#map").innerHTML=`<path class="land" d="${LAND.d}"/><path class="border" d="${LAND.b}"/>${names}${segs}${cities}`;paint()}
+(function(){const m=$("#map");
+ m.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(anim);zoomAt(e.deltaY>0?1.14:.88,e.clientX,e.clientY)},{passive:false});
+ m.addEventListener("pointerdown",e=>{cancelAnimationFrame(anim);touches.set(e.pointerId,e);moved=0;m.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};if(touches.size===2){const[a,b]=[...touches.values()];pinch=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}});
+ m.addEventListener("pointermove",e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,e);if(touches.size===2){const[a,b]=[...touches.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)zoomAt(pinch/d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);pinch=d;moved=9;return}if(!drag)return;const r=m.getBoundingClientRect(),dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);view=clampView({w:view.w,x:view.x-dx/r.width*view.w,y:view.y-dy/r.height*view.w*RATIO});drag={x:e.clientX,y:e.clientY};paint()});
+ const up=e=>{touches.delete(e.pointerId);if(!touches.size)drag=null;pinch=0;if(moved<6){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest(".city");if(c){cityInfo(c.dataset.c);focusCity(c.dataset.c,Math.min(view.w,360))}}};
+ m.addEventListener("pointerup",up);m.addEventListener("pointercancel",e=>{touches.delete(e.pointerId);drag=null});
+ m.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".city");if(c&&e.key==="Enter"){cityInfo(c.dataset.c);focusCity(c.dataset.c,360)}});
+ $("#zin").onclick=()=>flyTo({x:view.x+view.w*.17,y:view.y+view.w*RATIO*.17,w:view.w*.66},350);
+ $("#zout").onclick=()=>flyTo({x:view.x-view.w*.25,y:view.y-view.w*RATIO*.25,w:view.w*1.5},350);
+ $("#zall").onclick=()=>flyTo(FULL);
+})();
+
+if(location.hash==="#rida"){cur=E.findIndex(e=>e.full);}
+score();render();if(cur)focusCity(E[cur].c,500);
+</script>
+</body></html>

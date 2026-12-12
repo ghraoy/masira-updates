@@ -1,0 +1,418 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064815"></script><script src="assets/hijri-core.js?v=1797064815"></script><script src="assets/mood.js?v=1797064815"></script><script src="assets/live-update.js?v=1797064815"></script><script src="assets/notices.js?v=1797064815"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مواقيت الأذان</title>
+<script>(function(d){d.classList.add("tl-page");var t="day";try{t=localStorage.getItem("theme2")||"day"}catch(e){}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<link rel="stylesheet" href="assets/tools.css?v=1797064815">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+button,a,select,input{font:inherit;color:inherit}
+button,a{background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;margin-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:20px}
+header .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--chip);color:var(--chipT);font-size:18px;flex:none}
+header .tt{flex:1;min-width:0}
+header b{display:block;font:800 1rem/1.3 var(--head)}
+header small{display:block;color:var(--muted);font:500 .72rem var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.acc{margin:10px 0}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:22px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary span{display:flex;flex-direction:column;gap:2px;min-width:0}
+details.acc>summary b{font:800 1rem/1.4 var(--head)}
+details.acc>summary small{font:500 .76rem/1.5 var(--head);color:var(--muted)}
+details.acc>summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--chip,rgba(26,143,147,.12));position:relative;transition:transform .25s}
+details.acc>summary i::after{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border:solid var(--chipT,#1a8f93);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+details.acc[open]>summary i{transform:rotate(180deg)}
+details.acc[open]>summary{border-radius:22px 22px 8px 8px}
+.accIn{padding-top:8px;animation:accIn .25s ease}
+@keyframes accIn{from{opacity:0;transform:translateY(-6px)}}
+.accBtn{display:block;margin:10px auto 2px;color:var(--chipT);font:700 .84rem var(--head);background:none;border:0}
+h2{font:800 1.02rem/1.4 var(--head);margin:22px 4px 8px;display:flex;align-items:center;gap:8px}
+h2 small{font:500 .74rem var(--head);color:var(--muted)}
+.card{border-radius:22px;padding:14px}
+/* hero */
+.hero{margin-top:12px;border-radius:26px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.hero{isolation:isolate}.hero::after{content:"";position:absolute;z-index:-1;left:-10px;top:-6px;width:150px;height:150px;background:url(media/tools/adhan.jpg) 50% 45%/170% no-repeat;opacity:.9;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 38%,transparent 70%);mask-image:radial-gradient(circle at 50% 45%,#000 38%,transparent 70%)}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(224,168,90,.28),transparent 65%)}
+.hero .k{font:600 .78rem var(--head);color:var(--muted)}
+.hero .nm{font:800 2rem/1.2 var(--head);margin-top:2px}
+.hero .tm{font:800 1.15rem var(--head);color:var(--gold)}
+.hero .cd{font:800 2.6rem/1.1 var(--head);letter-spacing:.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.hero .cd small{display:block;font:500 .74rem var(--head);color:var(--muted);letter-spacing:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--cell);border:1px solid var(--edge);font:600 .76rem var(--head)}
+.pill.t{background:var(--chip);color:var(--chipT);border-color:transparent}
+/* times */
+.times{display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;background:var(--cell);border:1px solid transparent}
+.row.next{border-color:rgba(224,168,90,.55);background:linear-gradient(90deg,rgba(224,168,90,.16),rgba(224,168,90,.04))}
+.row.past{opacity:.55}
+.row .n{flex:1;font:700 .98rem var(--head)}
+.row .n small{display:block;font:500 .7rem var(--head);color:var(--muted)}
+.row .v{font:800 1.08rem var(--head);font-variant-numeric:tabular-nums}
+.bell{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--chipT);font-size:17px;flex:none}
+.bell.off{background:var(--cell);color:var(--muted)}
+.bell.ntf{background:rgba(224,168,90,.18);color:var(--gold)}
+/* week */
+.week{overflow-x:auto;border-radius:18px}
+.week table{border-collapse:collapse;width:100%;min-width:560px;font:600 .8rem var(--head)}
+.week th,.week td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--edge);white-space:nowrap;font-variant-numeric:tabular-nums}
+.week th{color:var(--muted);font-weight:600}
+.week tr.today td{color:var(--gold)}
+/* muezzins */
+.mz{display:grid;gap:8px}
+.mzc{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--cell);border:1px solid var(--edge)}
+.mzc.on{border-color:var(--teal);background:rgba(31,162,166,.14)}
+.mzc .rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);flex:none;position:relative}
+.mzc.on .rad{border-color:var(--teal)}
+.mzc.on .rad::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--teal)}
+.mzc .t{flex:1;min-width:0}
+.mzc .t b{display:block;font:700 .92rem var(--head)}
+.mzc .t small{color:var(--muted);font:500 .72rem var(--head)}
+.mzc .pl{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--chipT);flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:7px 12px;border-radius:12px;background:var(--cell);border:1px solid var(--edge);font:600 .8rem var(--head)}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:var(--onTeal)}
+/* settings */
+.set{display:grid;gap:2px;border-radius:22px;overflow:hidden}
+.si{display:flex;align-items:center;gap:10px;padding:13px 14px;background:var(--cell);text-align:start;width:100%}
+.si .l{flex:1;min-width:0}
+.si .l b{display:block;font:700 .9rem var(--head)}
+.si .l small{display:block;color:var(--muted);font:500 .72rem/1.5 var(--head)}
+.si .r{font:700 .82rem/1.5 var(--head);color:var(--chipT);max-width:48%;text-align:left}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:32px;height:32px;border-radius:10px;background:var(--chip);color:var(--chipT);font:800 1rem var(--head)}
+.step span{min-width:44px;text-align:center;font:800 .9rem var(--head);font-variant-numeric:tabular-nums}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--cell);border:1px solid var(--edge);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:right .2s,background .2s}
+.sw.on{background:rgba(31,162,166,.35)}
+.sw.on::after{right:21px;background:var(--teal)}
+.note{margin-top:10px;padding:11px 13px;border-radius:16px;background:rgba(224,168,90,.10);border:1px solid rgba(224,168,90,.3);font:500 .8rem/1.7 var(--head);color:var(--text)}
+.note b{color:var(--gold)}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,12,18,.55)}
+.sheet[hidden]{display:none}
+.sheet .box{width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 16px max(18px,env(safe-area-inset-bottom));background:var(--sheetBg);color:var(--sheetT);border:1px solid var(--edge);animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font:800 1.1rem var(--head);margin-bottom:4px}
+.sheet .sub{color:var(--muted);font:500 .78rem var(--head);margin-bottom:12px}
+.sheet label.lb{display:block;font:700 .82rem var(--head);margin:14px 0 6px;color:var(--muted)}
+.sheet .done{margin-top:16px;width:100%;padding:12px;border-radius:16px;background:var(--teal);color:var(--onTeal);font:800 .95rem var(--head)}
+/* onboarding */
+.ob h1{font:800 1.5rem/1.4 var(--head);margin:18px 4px 4px}
+.ob p.lead{color:var(--muted);font:500 .86rem/1.8 var(--head);margin:0 4px 14px}
+.mj{display:grid;gap:10px}
+.mjc{display:block;width:100%;text-align:start;padding:16px;border-radius:22px;background:var(--glass);border:1px solid var(--edge)}
+.mjc.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(224,168,90,.35) inset}
+.mjc b{display:block;font:800 1.05rem var(--head)}
+.mjc .hl{display:grid;gap:4px;margin-top:10px}
+.mjc .hl>span,.mjc .sim>span{display:block;font:500 .76rem/1.7 var(--head);color:var(--text)}
+.mjc em{font-style:normal;font:800 .7rem var(--head);color:var(--accentT);margin-inline-end:6px}
+.mjc .sim{display:grid;gap:2px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mjc .sim>em{display:block}
+.mjc .hsrc{display:block;margin-top:6px;font:500 .66rem var(--head);color:var(--muted)}
+.mjc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mjc .tg i{font-style:normal;padding:4px 11px;border-radius:99px;background:var(--chip);color:var(--chipT);font:800 .74rem var(--head)}
+.oth .lb{display:block;font:700 .82rem var(--head);margin:12px 4px 6px;color:var(--muted)}
+.oth{padding:4px 2px 0}.ohint{font:500 .78rem/1.8 var(--head);color:var(--muted);margin-top:8px}
+.snote{font:500 .7rem/1.8 var(--head);color:var(--muted);margin:10px 4px 0}
+#techL .si .r{max-width:52%;text-align:left;white-space:normal;font-size:.78rem;line-height:1.5}
+.mjc small{display:block;color:var(--muted);font:500 .78rem/1.7 var(--head);margin-top:4px}
+.search{width:100%;padding:12px 14px;border-radius:16px;background:var(--cell);border:1px solid var(--edge);outline:0}
+.cities{display:grid;gap:4px;margin-top:8px;max-height:46vh;overflow:auto}
+.city{display:flex;justify-content:space-between;padding:11px 12px;border-radius:14px;background:var(--cell);text-align:start;width:100%}
+.city.on{background:rgba(31,162,166,.2)}
+.city small{color:var(--muted)}
+.big{display:block;width:100%;margin-top:14px;padding:13px;border-radius:18px;background:var(--gold);color:#2a1a05;font:800 1rem var(--head)}
+.big:disabled{opacity:.4}
+.ghost{display:block;width:100%;margin-top:8px;padding:11px;border-radius:16px;background:var(--cell);border:1px solid var(--edge);font:700 .88rem var(--head)}
+.ring{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(4,12,18,.8)}
+.ring[hidden]{display:none}
+.ring .box{text-align:center;padding:26px;border-radius:28px;background:var(--sheetBg);color:var(--sheetT);border:1px solid var(--edge);width:min(380px,92vw)}
+.ring .box b{display:block;font:800 1.6rem var(--head);margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+ <header class="gl">
+  <a class="ic" href="tools.html" aria-label="أدوات المؤمن">→</a>
+  <div class="tt"><b>مواقيت الأذان</b><small id="hSub">…</small></div>
+  <a class="ic" href="calendar.html" aria-label="التقويم">۞</a>
+ </header>
+ <main id="main"></main>
+</div>
+<div class="sheet" id="sheet" hidden><div class="box" id="sheetBox" role="dialog" aria-modal="true"></div></div>
+<div class="ring" id="ring" hidden><div class="box"><div style="font-size:2.4rem">🕌</div><b id="ringT"></b><p id="ringS" style="color:var(--muted)"></p><button class="big" id="ringStop">إيقاف</button></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="assets/nav2.js?v=4"></script>
+<script src="assets/hijri.js?v=1797064815"></script>
+<script src="assets/praytimes.js"></script>
+<script src="assets/tools.js?v=1797064815"></script>
+<script src="assets/nudge.js?v=1797064815" defer></script>
+<script>
+const $=s=>document.querySelector(s), NATIVE=window.MasiraNative||null;
+const KEY="masira.adhan";
+const ALERTABLE=["imsak","fajr","sunrise","dhuhr","asr","maghrib","isha","midnight"];
+const DEF={marja:"",loc:null,method:"auto",custom:{fajr:16,isha:14,maghrib:4},imsak:10,adj:{},show:{imsak:true,asr:false,isha:false,midnight:true,sunset:true},
+ h24:false,hijriAdj:0,muezzin:"tone",fajrMuezzin:"",volume:80,
+ alerts:{imsak:{mode:"off",pre:0},fajr:{mode:"adhan",pre:0},sunrise:{mode:"off",pre:0},dhuhr:{mode:"adhan",pre:0},asr:{mode:"off",pre:0},maghrib:{mode:"adhan",pre:0},isha:{mode:"off",pre:0},midnight:{mode:"off",pre:0}}};
+let S=load(), D={marjas:{},methods:{},muezzins:[],cities:[]}, TIMES=null, YMD=null, playing=null;
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");return Object.assign(JSON.parse(JSON.stringify(DEF)),o,{alerts:Object.assign({},DEF.alerts,o.alerts||{}),show:Object.assign({},DEF.show,o.show||{})})}catch(e){return JSON.parse(JSON.stringify(DEF))}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ // the app schedules the adhan natively; it needs the settings plus the current methods and muezzins
+ if(NATIVE)try{NATIVE.save(JSON.stringify({settings:S,methods:D.methods,marjas:D.marjas,muezzins:D.muezzins}))}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const tz=()=>S.loc&&S.loc.tz||"";
+let OPEN=new Set((()=>{try{return (sessionStorage.getItem("adhan.open")||"").split(",").filter(Boolean)}catch(e){return []}})());   // sections kept open across re-renders
+const MODE={adhan:["🔊","أذان"],notify:["🔔","إشعار"],off:["🔕","بلا تنبيه"]};
+
+async function init(){
+ try{D=await fetch("data/adhan.json").then(r=>r.json())}catch(e){}
+ try{localStorage.setItem("masira.marjas",JSON.stringify(Object.fromEntries(Object.entries(D.marjas||{}).map(([k,v])=>[k,v.hijri||{}]))))}catch(e){}
+ await Hijri.load().catch(()=>{});
+ if(!S.loc) onboard(1); else render();
+}
+
+/* the moon-sighting criteria of a marja, and who is reported to share each one */
+function hilalHtml(m){const H=m.hilal;if(!H)return "";
+ return (H.tags?`<span class="tg">${H.tags.map(t=>`<i>${esc(t)}</i>`).join("")}</span>`:"")+`<span class="hl"><span><em>الرؤية</em>${esc(H.eye)}</span><span><em>الأفق</em>${esc(H.horizon)}</span><span><em>الحساب</em>${esc(H.calc)}</span></span>`+
+  (m.similar&&m.similar.length?`<span class="sim"><em>من يماثله في الاستهلال</em>${m.similar.map(([a,b])=>`<span>${esc(a)}: ${esc(b)}</span>`).join("")}</span>`:"")+
+  (H.src?`<span class="hsrc">المصدر: ${esc(H.src)}</span>`:"")}
+const marjaName=()=>(D.marjas[S.marja]||{}).short||"";
+/* ---------- first run: marja, then place ---------- */
+function onboard(step){
+ $("#hSub").textContent="الإعداد الأول";
+ const M=D.marjas||{};
+ if(step===2){
+  $("#main").innerHTML=`<section class="ob"><h1>التقويم الهجري: على رأي من؟</h1><p class="lead">يحدّد اختيارك بداية الأشهر الهجرية فقط كما يعلنها مكتب المرجع (للمناسبات وشهر رمضان). <b>لا علاقة له بأوقات الصلاة</b>: تُحسب من موقعك. تستطيع تغييره لاحقاً.</p>
+   <div class="mj">${Object.entries(M).map(([k,m])=>`<button class="mjc${S.marja===k?" on":""}" data-mj="${k}"><b>${esc(m.name)}</b><small>${esc(m.about||"")}</small>${hilalHtml(m)}</button>`).join("")}
+    </div>
+   ${D.similarNote?`<p class="snote">${esc(D.similarNote)}</p>`:""}
+   <button class="big" id="obNext" ${S.marja?"":"disabled"}>تمّ</button><button class="ghost" id="obSkip" style="margin-top:8px">تخطَّ الآن</button></section>`;
+  document.querySelectorAll("[data-mj]").forEach(b=>b.onclick=()=>{S.marja=b.dataset.mj;document.querySelectorAll("[data-mj]").forEach(x=>x.classList.toggle("on",x===b));$("#obNext").disabled=false});
+  const fin=()=>{save();Hijri.apply&&Hijri.apply();render()};$("#obNext").onclick=fin;$("#obSkip").onclick=fin;
+  return;
+ }
+ $("#main").innerHTML=`<section class="ob"><h1>أين أنت؟</h1><p class="lead">تُحسب أوقات الصلاة فلكياً من موقعك. استعمل موقع جهازك، أو اختر مدينتك أو أقرب مدينة إليك.</p>
+  <button class="ghost" id="useLoc">📍 استعمل موقعي الحالي</button>
+  <input class="search" id="q" placeholder="ابحث عن مدينة…" style="margin-top:10px" aria-label="ابحث عن مدينة">
+  <div class="cities" id="cl"></div>
+  <button class="big" id="obDone" ${S.loc?"":"disabled"}>التالي</button></section>`;
+ const list=()=>{const q=$("#q").value.trim();$("#cl").innerHTML=(D.cities||[]).filter(c=>!q||c.n.includes(q)||c.c.includes(q)).map((c,i)=>`<button class="city${S.loc&&S.loc.name===c.n?" on":""}" data-c="${D.cities.indexOf(c)}"><span>${esc(c.n)}</span><small>${esc(c.c)}</small></button>`).join("");
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=D.cities[+b.dataset.c];S.loc={name:c.n,country:c.c,lat:c.lat,lng:c.lng,tz:c.tz};list();$("#obDone").disabled=false})};
+ $("#q").oninput=list;list();
+ $("#useLoc").onclick=()=>locate(ok=>{if(ok){$("#obDone").disabled=false;toast("حُدّد موقعك")}});
+ $("#obDone").onclick=()=>{save();if(NATIVE)try{NATIVE.permissions()}catch(e){};S.marja?render():onboard(2)};   // in the app: ask for notifications and exact alarms right away
+}
+function locate(cb){
+ const done=(lat,lng)=>{S.loc={name:"موقعي",country:"",lat:+lat,lng:+lng,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"",auto:true};save();cb&&cb(true)};
+ if(NATIVE&&NATIVE.locate){window.onNativeLocation=(lat,lng)=>{if(lat==null){toast("لم يُسمح بالموقع؛ اختر مدينة");cb&&cb(false)}else done(lat,lng)};try{NATIVE.locate();return}catch(e){}}
+ if(!navigator.geolocation){toast("الموقع غير متاح هنا؛ اختر مدينة");cb&&cb(false);return}
+ navigator.geolocation.getCurrentPosition(p=>done(p.coords.latitude,p.coords.longitude),()=>{toast("لم يُسمح بالموقع هنا؛ اختر مدينة");cb&&cb(false)},{timeout:12000});
+}
+
+/* ---------- main screen ---------- */
+function compute(){
+ YMD=PT.ymd(new Date(),tz());TIMES=PT.day(YMD,S,D.methods);
+}
+function visible(){return PT.ORDER.filter(k=>k==="fajr"||k==="sunrise"||k==="dhuhr"||k==="maghrib"||S.show[k])}
+function nextPrayer(){
+ const now=Date.now(),keys=["fajr","dhuhr","maghrib"].concat(S.show.asr?["asr"]:[],S.show.isha?["isha"]:[]);
+ let best=null;for(const k of keys){if(+TIMES[k]>now&&(!best||TIMES[k]<TIMES[best]))best=k}
+ if(best)return{k:best,t:TIMES[best]};
+ const d=new Date(Date.UTC(YMD.y,YMD.m-1,YMD.d+1)),y={y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()};
+ return{k:"fajr",t:PT.day(y,S,D.methods).fajr,tomorrow:true};
+}
+function render(){
+ compute();
+ const M=D.marjas[S.marja]||{},h=Hijri.of?Hijri.of(Hijri.midday(new Date())):null;
+ $("#hSub").textContent=`${S.loc.name}${S.loc.country?"، "+S.loc.country:""}`;
+ const fmt=d=>PT.fmt(d,tz(),S.h24);
+ const vis=visible(),now=Date.now(),nx=nextPrayer();
+ const W=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ const g=new Intl.DateTimeFormat("ar-IQ",Object.assign({day:"numeric",month:"long",year:"numeric"},tz()?{timeZone:tz()}:{})).format(new Date());
+ $("#main").innerHTML=`
+ <section class="hero gl" aria-live="polite">
+  <div class="k">${nx.tomorrow?"الصلاة القادمة · غداً":"الصلاة القادمة"}</div>
+  <div class="nm">${PT.NAMES[nx.k]} <span class="tm">${fmt(nx.t)}</span></div>
+  <div class="cd" id="cd">—<small>الوقت المتبقّي</small></div>
+  <div class="meta"><span class="pill t">${h?esc(AR(Hijri.label(h))):""}</span><span class="pill">${g}</span><span class="pill">${esc((PT.params(S,D.methods)||{}).name||"")}</span></div>
+ </section>
+ <h2 id="today">مواقيت اليوم <small>${W[new Date(Date.UTC(YMD.y,YMD.m-1,YMD.d)).getUTCDay()]}</small></h2>
+ <div class="times card gl">${vis.map(k=>{const a=S.alerts[k]||{mode:"off"},m=MODE[a.mode]||MODE.off,past=+TIMES[k]<now,adj=(S.adj&&S.adj[k])||0;
+   return `<div class="row${k===nx.k&&!nx.tomorrow?" next":""}${past?" past":""}"><div class="n">${PT.NAMES[k]}${adj?`<small>معدّل ${adj>0?"+":""}${AR(adj)} د</small>`:a.pre?`<small>تنبيه قبله ${AR(a.pre)} د</small>`:""}</div><div class="v">${fmt(TIMES[k])}</div>
+   <button class="bell${a.mode==="off"?" off":a.mode==="notify"?" ntf":""}" data-p="${k}" aria-label="تنبيه ${PT.NAMES[k]}: ${m[1]}">${m[0]}</button></div>`}).join("")}</div>
+ ${NATIVE?"":`<div class="note">في المتصفح يُرفع الأذان ما دامت هذه الصفحة مفتوحة. في <b>تطبيق أندرويد</b> يُرفع في وقته والتطبيق مغلق، ويتحدّث التقويم والمؤذنون من الخادم كلما اتصلت بالإنترنت.</div>`}
+ <h2 id="settings">الأقسام</h2>
+ <details class="acc" data-acc="week"${OPEN.has("week")?" open":""}><summary class="gl"><span><b>الأسبوع والشهر</b><small>مواقيت الأيام القادمة وجدول الشهر</small></span><i aria-hidden="true"></i></summary><div class="accIn"><div class="week card gl" id="week"></div><button id="monthB" class="accBtn">جدول الشهر كاملاً ←</button></div></details>
+ <details class="acc" data-acc="mz"${OPEN.has("mz")?" open":""}><summary class="gl"><span><b>المؤذّن</b><small>اختر الصوت لكل الصلوات أو للفجر</small></span><i aria-hidden="true"></i></summary><div class="accIn"><div class="seg" id="mzFor" style="margin:0 4px 8px"><button class="on" data-f="all">لكل الصلوات</button><button data-f="fajr">لصلاة الفجر فقط</button></div><div class="mz" id="mz"></div></div></details>
+ <details class="acc" data-acc="set"${OPEN.has("set")?" open":""}><summary class="gl"><span><b>المكان والتقويم والحساب</b><small>المدينة، المرجع، طريقة الحساب، الإمساك، الصوت</small></span><i aria-hidden="true"></i></summary><div class="accIn"><div class="set gl" id="set"></div></div></details>
+ <details class="acc" data-acc="tech"${OPEN.has("tech")?" open":""}><summary class="gl"><span><b>التفاصيل التقنية</b><small>الإحداثيات والزوايا، المس أي سطر لضبطه</small></span><i aria-hidden="true"></i></summary><div class="accIn"><div class="set gl" id="techL"></div></div></details>
+ ${NATIVE?`<details class="acc" data-acc="app"${OPEN.has("app")?" open":""}><summary class="gl"><span><b>التطبيق</b><small>أذونات التنبيه، الإشعار الثابت، الودجت</small></span><i aria-hidden="true"></i></summary><div class="accIn"><div class="set gl" id="app2"></div></div></details>`:""}
+ <p style="color:var(--muted);font:500 .74rem/1.8 var(--head);margin:16px 6px">المواقيت محسوبة فلكياً لموقعك، وقد تختلف دقيقة أو دقيقتين عن جداول المكاتب. اضبط أي وقت من زرّه في القائمة.</p>`;
+ week();muezzins("all");settings();tech();if(NATIVE)appPanel();
+ document.querySelectorAll("details.acc").forEach(d=>d.ontoggle=()=>{d.open?OPEN.add(d.dataset.acc):OPEN.delete(d.dataset.acc);try{sessionStorage.setItem("adhan.open",[...OPEN].join(","))}catch(e){}});
+ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>prayerSheet(b.dataset.p));
+ $("#monthB").onclick=monthSheet;
+ document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));muezzins(b.dataset.f)});
+ tick();
+ if(location.hash.length>1&&!window._hashDone){window._hashDone=1;const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView({block:"start"}),60)}
+}
+/* the whole Hijri month (in Ramadan it is the imsakiya) */
+function monthSheet(){
+ const vis=visible(),now=new Date(),h0=Hijri.of?Hijri.of(Hijri.midday(now)):null;
+ let start=0;if(h0)start=-(h0.d-1);
+ const rows=[];let title=h0?`${Hijri.MONTHS[h0.m-1]} ${AR(h0.y)} هـ`:"الشهر";
+ for(let i=start;i<start+30;i++){const g=Hijri.addDays(now,i),hd=Hijri.of?Hijri.of(g):null;if(hd&&h0&&hd.m!==h0.m)break;
+  const y=PT.ymd(g,tz()),t=PT.day(y,S,D.methods);
+  rows.push(`<tr class="${i===0?"today":""}"><td>${hd?AR(hd.d):""}</td><td>${AR(y.d)}/${AR(y.m)}</td>${vis.map(k=>`<td>${PT.fmt(t[k],tz(),S.h24)}</td>`).join("")}</tr>`)}
+ const ram=h0&&h0.m===9;
+ open(`<h3>${ram?"إمساكية ":"جدول "}${title}</h3><div class="sub">${esc(S.loc.name)} · ${esc((PT.params(S,D.methods)||{}).name||"")}</div>
+  <div class="week" style="max-height:62vh;overflow:auto"><table><thead><tr><th>هـ</th><th>م</th>${vis.map(k=>`<th>${PT.NAMES[k]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`);
+}
+function week(){
+ const vis=visible(),rows=[];
+ for(let i=0;i<7;i++){const d=new Date(Date.UTC(YMD.y,YMD.m-1,YMD.d+i)),y={y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()},t=PT.day(y,S,D.methods);
+  const hd=Hijri.of?Hijri.of(Hijri.addDays(new Date(),i)):null;
+  rows.push(`<tr class="${i?"":"today"}"><td>${hd?AR(hd.d)+" "+Hijri.MONTHS[hd.m-1]:AR(y.d)}</td>${vis.map(k=>`<td>${PT.fmt(t[k],tz(),S.h24)}</td>`).join("")}</tr>`)}
+ $("#week").innerHTML=`<table><thead><tr><th>اليوم</th>${vis.map(k=>`<th>${PT.NAMES[k]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+function muezzins(forWhat){
+ const cur=forWhat==="fajr"?(S.fajrMuezzin||""):S.muezzin;
+ const list=(forWhat==="fajr"?[{id:"",name:"نفس مؤذّن بقية الصلوات",sub:""}]:[]).concat(D.muezzins||[]);
+ $("#mz").innerHTML=list.map(m=>`<div class="mzc${m.id===cur?" on":""}" data-m="${m.id}" role="radio" aria-checked="${m.id===cur}" tabindex="0"><span class="rad"></span><div class="t"><b>${esc(m.name)}</b><small>${esc(m.sub||"")}</small></div>${m.id!==""?`<button class="pl" data-play="${m.id}" aria-label="استمع إلى ${esc(m.name)}">▶</button>`:""}</div>`).join("");
+ document.querySelectorAll("[data-m]").forEach(c=>c.onclick=e=>{if(e.target.closest("[data-play]"))return;if(forWhat==="fajr")S.fajrMuezzin=c.dataset.m;else S.muezzin=c.dataset.m;save();muezzins(forWhat);toast("اختير المؤذّن")});
+ document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>preview(b.dataset.play));
+}
+function tech(){
+ const M=D.marjas[S.marja]||{},P=PT.params(S,D.methods),H=M.hilal||{},AR1=x=>AR(Math.round(x*10)/10);
+ const src=S.method==="auto"?"الطريقة الافتراضية":S.method==="custom"?"زوايا مخصّصة":"اختيار يدوي";
+ const rows=[
+  ["method","طريقة الحساب",`${esc(P.name||"زوايا مخصّصة")}`,`${src}. الأوقات محسوبة فلكياً من موقع الشمس لإحداثيات مكانك.`],
+  ["method","الفجر الصادق",`انحطاط الشمس ${AR1(P.fajr)}° تحت الأفق`,"يُضبط بتغيير الطريقة أو بزوايا مخصّصة"],
+  ["imsak","الإمساك",`${AR(S.imsak)} دقائق قبل الفجر`,"احتياط قبل طلوع الفجر"],
+  ["show","الشروق والغروب","قرص الشمس على الأفق (٠٫٨٣٣°)","مع الانكسار الجوّي ونصف قطر القرص"],
+  ["show","الظهر","زوال الشمس عن منتصف السماء",""],
+  ["method","المغرب",`ذهاب الحمرة المشرقية: انحطاط ${AR1(P.maghrib)}°`,"بعد الغروب ببضع دقائق"],
+  ["method","العشاء",`انحطاط ${AR1(P.isha)}°`,"يظهر إن فعّلته في «الأوقات الظاهرة»"],
+  ["show","منتصف الليل الشرعي","منتصف ما بين الغروب وطلوع الفجر",""],
+  ["show","العصر","حين يصير ظلّ الشيء مثله",""],
+  ["loc","البلاد ذات العرض العالي","إذا لم تبلغ الشمس الزاوية تُؤخذ نسبة من الليل (الزاوية ÷ ٦٠)",""],
+  ["hijri","بداية الشهر الهجري",`حساب أمّ القرى، ثم ما يعلنه مكتب ${esc(M.short||"")}${S.hijriAdj?`، ثم تصحيحك ${S.hijriAdj>0?"+":""}${AR(S.hijriAdj)} يوم`:""}`,H.eye?`الرؤية: ${esc(H.eye)}. الأفق: ${esc(H.horizon)}`:""],
+  ["marja","معيار الاستهلال",esc((H.tags||[]).join(" · ")||"—"),"لتغيير المرجع"],
+  ["loc","الإحداثيات والمنطقة الزمنية",`${AR((+S.loc.lat).toFixed(2))}° ، ${AR((+S.loc.lng).toFixed(2))}°`,esc(S.loc.tz||"توقيت الجهاز")]];
+ $("#techL").innerHTML=rows.map(([k,l,r,sm])=>`<button class="si tr" data-s="${k}"><span class="l"><b>${l}</b>${sm?`<small>${sm}</small>`:""}</span><span class="r">${r}</span></button>`).join("");
+ document.querySelectorAll("#techL [data-s]").forEach(b=>b.onclick=()=>setSheet(b.dataset.s));
+}
+function settings(){
+ const M=D.marjas[S.marja]||{},P=PT.params(S,D.methods);
+ const methodTxt=S.method==="auto"?`افتراضي: ${(D.methods.jafari||{}).name||"الجعفري"}`:S.method==="custom"?"زوايا مخصّصة":(D.methods[S.method]||{}).name;
+ const items=[
+  ["marja","التقويم الهجري",`${M.name?"على رأي "+M.name:"تقويم أم القرى (لم يُختر مرجع)"}`,"يحدّد بداية الأشهر الهجرية فقط، لا أوقات الصلاة"],
+  ["loc","المكان",`${S.loc.name}`,S.loc.auto?"من موقع الجهاز":S.loc.country],
+  ["method","طريقة الحساب",methodTxt,`الفجر ${AR(P.fajr)}° · المغرب ${AR(P.maghrib)}° · العشاء ${AR(P.isha)}°`],
+  ["imsak","الإمساك قبل الفجر",`${AR(S.imsak)} دقائق`,""],
+  ["hijri","تصحيح التاريخ الهجري",S.hijriAdj?`${S.hijriAdj>0?"+":""}${AR(S.hijriAdj)} يوم`:"كما يعلن المكتب","إن اختلف عندك يوم الرؤية"],
+  ["show","الأوقات الظاهرة","","العصر والعشاء والإمساك ومنتصف الليل"],
+  ["h24","نظام 24 ساعة",S.h24?"مفعّل":"12 ساعة",""],
+  ["volume","مستوى صوت الأذان",`${AR(S.volume)}٪`,""]];
+ $("#set").innerHTML=items.map(([k,l,r,s])=>`<button class="si" data-s="${k}"><span class="l"><b>${l}</b>${s?`<small>${esc(s)}</small>`:""}</span><span class="r">${esc(r)}</span></button>`).join("");
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>setSheet(b.dataset.s));
+}
+function appPanel(){
+ let st={};try{st=JSON.parse(NATIVE.status()||"{}")}catch(e){}
+ const last=st.lastSync?new Intl.DateTimeFormat("ar-IQ",{dateStyle:"medium",timeStyle:"short"}).format(new Date(st.lastSync)):"لم يتم بعد";
+ $("#app2").innerHTML=`
+  ${NATIVE.adhanSetup?`<button class="si" id="su"><span class="l"><b>إعداد الأذان خطوة خطوة</b><small>${st.setupLeft?"بقيت "+AR(st.setupLeft)+" من خطوات السماح بالأذان":"كلّ شيء جاهز، والأذان يعمل في الخلفية"}</small></span><span class="r">${st.setupLeft?"ابدأ":"✓"}</span></button>`:`
+  <button class="si" id="perm"><span class="l"><b>أذونات التنبيه</b><small>${st.notifications===false?"الإشعارات متوقّفة":"الإشعارات مسموحة"} · ${st.exact===false?"المنبّه الدقيق غير مسموح":"المنبّه الدقيق مسموح"}</small></span><span class="r">${st.notifications===false||st.exact===false?"اضبط":"✓"}</span></button>
+  <button class="si" id="bat"><span class="l"><b>العمل في الخلفية</b><small>${st.restricted?"التطبيق مقيَّد: قد لا يصل الأذان":st.battery===false?"الهاتف قد يوقف الأذان لتوفير البطارية":"مسموح بلا قيود"}</small></span><span class="r">${st.restricted||st.battery===false?"اسمح":"✓"}</span></button>
+  ${st.samsung?`<button class="si" id="sam"><span class="l"><b>تطبيقات لا تنام</b><small>في إعدادات البطارية: حدود الاستخدام في الخلفية، ثم «التطبيقات التي لا تدخل وضع السكون أبداً»، وأضِف مسرى</small></span><span class="r">افتح</span></button>`:""}
+  ${st.fullScreen===false?`<button class="si" id="fs"><span class="l"><b>شاشة الأذان الكاملة</b><small>غير مسموحة فوق شاشة القفل</small></span><span class="r">اسمح</span></button>`:""}
+`}
+  ${st.firedAt?`<div class="si"><span class="l"><b>آخر تنبيه وصل</b><small>${esc(PT.NAMES[st.firedKey]||"")} · ${new Intl.DateTimeFormat("ar-IQ",{weekday:"long",hour:"numeric",minute:"2-digit"}).format(new Date(st.firedNow))}${st.firedNow-st.firedAt>120000?" (متأخّراً "+AR(Math.round((st.firedNow-st.firedAt)/60000))+" د)":""}</small></span><span class="r"></span></div>`:""}
+  <button class="si" id="sync"><span class="l"><b>التحديث من الخادم</b><small>آخر تحديث: ${last}${st.server?"":" · لم يُضبط عنوان الخادم بعد"}</small></span><span class="r">حدّث الآن</span></button>
+  <button class="si" id="test"><span class="l"><b>جرّب الأذان</b><small>يُرفع الآن بالمؤذّن المختار</small></span><span class="r">▶</span></button>
+  <button class="si" id="next"><span class="l"><b>التنبيهات المجدولة</b><small>${esc(st.nextAlarm||"—")}</small></span><span class="r"></span></button>`;
+ if($("#su"))$("#su").onclick=()=>{try{NATIVE.adhanSetup()}catch(e){}};
+ if($("#perm"))$("#perm").onclick=()=>{try{NATIVE.permissions()}catch(e){}};
+ if($("#bat"))$("#bat").onclick=()=>{try{NATIVE.openSettings(st.restricted?"app":"battery")}catch(e){}};
+ if($("#sam"))$("#sam").onclick=()=>{try{NATIVE.openSettings("samsungSleep")}catch(e){}};
+ if($("#fs"))$("#fs").onclick=()=>{try{NATIVE.openSettings("fullScreen")}catch(e){}};
+ $("#sync").onclick=()=>{try{NATIVE.syncNow();toast("يجري التحديث…")}catch(e){}};
+ $("#test").onclick=()=>{try{NATIVE.test(S.muezzin)}catch(e){}};
+}
+
+/* ---------- sheets ---------- */
+function open(html,after){$("#sheetBox").innerHTML=html+`<button class="done" id="sheetDone">تم</button>`;$("#sheet").hidden=false;
+ $("#sheetDone").onclick=close;$("#sheet").onclick=e=>{if(e.target.id==="sheet")close()};after&&after()}
+function close(){$("#sheet").hidden=true;save();render()}
+const segH=(name,opts,cur)=>`<div class="seg" data-g="${name}">${opts.map(([v,t])=>`<button data-v="${v}" class="${String(v)===String(cur)?"on":""}">${t}</button>`).join("")}</div>`;
+function wireSeg(name,fn){document.querySelectorAll(`[data-g="${name}"] button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`[data-g="${name}"] button`).forEach(x=>x.classList.toggle("on",x===b));fn(b.dataset.v)})}
+function stepper(id,val,min,max,unit){return `<div class="step"><button data-st="${id}" data-d="-1">−</button><span id="${id}">${AR(val)} ${unit}</span><button data-st="${id}" data-d="1">+</button></div>`}
+function wireStep(id,get,set,min,max,unit){document.querySelectorAll(`[data-st="${id}"]`).forEach(b=>b.onclick=()=>{const v=Math.max(min,Math.min(max,get()+ +b.dataset.d));set(v);$("#"+id).textContent=`${AR(v)} ${unit}`})}
+function prayerSheet(k){
+ const a=S.alerts[k]=S.alerts[k]||{mode:"off",pre:0};S.adj=S.adj||{};
+ open(`<h3>${PT.NAMES[k]}</h3><div class="sub">${PT.fmt(TIMES[k],tz(),S.h24)}</div>
+  <label class="lb">عند دخول الوقت</label>${segH("mode",[["adhan","🔊 أذان"],["notify","🔔 إشعار فقط"],["off","🔕 بلا تنبيه"]],a.mode)}
+  <label class="lb">تنبيه قبل الوقت</label>${segH("pre",[[0,"بلا"],[5,"٥ د"],[10,"١٠ د"],[15,"١٥ د"],[20,"٢٠ د"],[30,"٣٠ د"]],a.pre||0)}
+  <label class="lb">تعديل الوقت يدوياً</label>${stepper("adjv",S.adj[k]||0,-15,15,"د")}`,()=>{
+  wireSeg("mode",v=>a.mode=v);wireSeg("pre",v=>a.pre=+v);wireStep("adjv",()=>S.adj[k]||0,v=>S.adj[k]=v,-15,15,"د")});
+}
+function setSheet(k){
+ if(k==="marja")return onboard(2);
+ if(k==="loc"){return open(`<h3>المكان</h3><button class="ghost" id="useLoc">📍 استعمل موقعي الحالي</button><input class="search" id="q" placeholder="ابحث عن مدينة…" style="margin-top:10px"><div class="cities" id="cl"></div>`,()=>{
+  const list=()=>{const q=$("#q").value.trim();$("#cl").innerHTML=(D.cities||[]).filter(c=>!q||c.n.includes(q)||c.c.includes(q)).map(c=>`<button class="city${S.loc.name===c.n?" on":""}" data-c="${D.cities.indexOf(c)}"><span>${esc(c.n)}</span><small>${esc(c.c)}</small></button>`).join("");
+   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=D.cities[+b.dataset.c];S.loc={name:c.n,country:c.c,lat:c.lat,lng:c.lng,tz:c.tz};list()})};
+  $("#q").oninput=list;list();$("#useLoc").onclick=()=>locate(ok=>ok&&toast("حُدّد موقعك"))})}
+ if(k==="method"){const m=Object.entries(D.methods||{}).map(([id,v])=>[id,v.name]);
+  return open(`<h3>طريقة الحساب</h3><div class="sub">«تلقائي» = الطريقة الجعفرية (معهد الجيوفيزياء، قم). المرجع لا يغيّرها.</div>${segH("meth",[["auto","تلقائي"]].concat(m,[["custom","مخصّصة"]]),S.method)}
+   <div id="cust" ${S.method==="custom"?"":"hidden"}><label class="lb">زاوية الفجر</label>${stepper("cf",S.custom.fajr,10,20,"°")}<label class="lb">زاوية المغرب</label>${stepper("cm",S.custom.maghrib,0,8,"°")}<label class="lb">زاوية العشاء</label>${stepper("ci",S.custom.isha,10,20,"°")}</div>`,()=>{
+   wireSeg("meth",v=>{S.method=v;$("#cust").hidden=v!=="custom"});
+   const half=(o,key,id,mn,mx)=>wireStep(id,()=>o[key]*2,v=>o[key]=v/2,mn*2,mx*2,"°");
+   wireStep("cf",()=>S.custom.fajr,v=>S.custom.fajr=v,10,20,"°");wireStep("cm",()=>S.custom.maghrib,v=>S.custom.maghrib=v,0,8,"°");wireStep("ci",()=>S.custom.isha,v=>S.custom.isha=v,10,20,"°")})}
+ if(k==="imsak")return open(`<h3>الإمساك</h3><div class="sub">كم دقيقة قبل الفجر</div>${stepper("im",S.imsak,0,20,"د")}`,()=>wireStep("im",()=>S.imsak,v=>S.imsak=v,0,20,"د"));
+ if(k==="hijri")return open(`<h3>تصحيح التاريخ الهجري</h3><div class="sub">يُستعمل إن ثبت الهلال عندك بخلاف ما يعلنه المكتب. يتبعه تقويم الموقع كله.</div>${stepper("hj",S.hijriAdj,-2,2,"يوم")}`,()=>wireStep("hj",()=>S.hijriAdj,v=>{S.hijriAdj=v;save();Hijri.apply&&Hijri.apply()},-2,2,"يوم"));
+ if(k==="show"){const L=[["imsak","الإمساك"],["sunset","الغروب"],["asr","العصر"],["isha","العشاء"],["midnight","منتصف الليل"]];
+  return open(`<h3>الأوقات الظاهرة</h3><div class="sub">الفجر والشروق والظهر والمغرب تظهر دائماً.</div><div class="set">${L.map(([k2,t])=>`<button class="si" data-sh="${k2}"><span class="l"><b>${t}</b></span><span class="sw${S.show[k2]?" on":""}"></span></button>`).join("")}</div>`,()=>
+   document.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{S.show[b.dataset.sh]=!S.show[b.dataset.sh];b.querySelector(".sw").classList.toggle("on",S.show[b.dataset.sh])}))}
+ if(k==="h24"){S.h24=!S.h24;save();return render()}
+ if(k==="volume")return open(`<h3>مستوى صوت الأذان</h3>${stepper("vol",S.volume,10,100,"٪")}`,()=>wireStep("vol",()=>S.volume,v=>S.volume=Math.round(v/10)*10||10,10,100,"٪"));
+}
+
+/* ---------- sound ---------- */
+let AC=null;
+function tone(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime,g=AC.createGain();g.connect(AC.destination);g.gain.value=S.volume/100*.25;
+ [[523.25,0],[659.25,.45],[783.99,.9],[659.25,1.6],[523.25,2.1]].forEach(([f,at])=>{const o=AC.createOscillator(),e=AC.createGain();o.type="sine";o.frequency.value=f;o.connect(e);e.connect(g);
+  e.gain.setValueAtTime(0,t0+at);e.gain.linearRampToValueAtTime(1,t0+at+.06);e.gain.exponentialRampToValueAtTime(.001,t0+at+1.3);o.start(t0+at);o.stop(t0+at+1.4)});return 3600}
+function stopAudio(){if(playing&&playing.pause)playing.pause();playing=null;$("#ring").hidden=true}
+function play(id){const m=(D.muezzins||[]).find(x=>x.id===id)||{};stopAudio();
+ if(m.url){const a=new Audio(m.url);a.volume=S.volume/100;a.play().catch(()=>toast("اضغط في الصفحة مرة ليُسمح بالصوت"));playing=a;a.onended=()=>{$("#ring").hidden=true};return true}
+ tone();return !m.builtin}
+function preview(id){const fallback=play(id);if(fallback)toast("لم يُضَف صوت هذا المؤذّن بعد؛ تُسمع النغمة المؤقتة")}
+$("#ringStop").onclick=stopAudio;
+
+/* ---------- clock: countdown, and the adhan while the page is open (browser only) ---------- */
+let fired={};
+function tick(){
+ clearTimeout(tick.t);if(!TIMES)return;
+ const now=Date.now();if(PT.ymd(new Date(),tz()).d!==YMD.d)return render();
+ const nx=nextPrayer(),ms=+nx.t-now,el=$("#cd");
+ if(el){const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),p=n=>String(n).padStart(2,"0");el.innerHTML=`${AR(h)}:${AR(p(m))}:${AR(p(s))}<small>الوقت المتبقّي</small>`}
+ if(!NATIVE)for(const k of ALERTABLE){const a=S.alerts[k];if(!a||a.mode==="off"||!TIMES[k])continue;
+  const at=+TIMES[k],pre=at-(a.pre||0)*6e4,id=YMD.d+k;
+  if(a.pre&&now>=pre&&now<pre+15e3&&!fired[id+"p"]){fired[id+"p"]=1;toast(`بقي ${AR(a.pre)} دقائق على ${PT.NAMES[k]}`)}
+  if(now>=at&&now<at+15e3&&!fired[id]){fired[id]=1;
+   if(a.mode==="adhan"){$("#ringT").textContent=`حان وقت ${PT.NAMES[k]}`;$("#ringS").textContent=S.loc.name;$("#ring").hidden=false;play(k==="fajr"&&S.fajrMuezzin?S.fajrMuezzin:S.muezzin)}
+   else toast(`حان وقت ${PT.NAMES[k]}`)}}
+ tick.t=setTimeout(tick,1000-now%1000);
+}
+/* the app calls this after a silent update from the server */
+window.onNativeUpdate=()=>{location.reload()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.loc)render()});
+init();
+</script>
+</body>
+</html>

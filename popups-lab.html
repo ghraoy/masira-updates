@@ -1,0 +1,183 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مختبر النوافذ</title>
+<link rel="stylesheet" href="_ext/f-27cf2ede94.css">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+/* one family of pop-ups: same night-turquoise stage, gold light, spring motion, staged reveal.
+   Phones: rises as a sheet from the bottom (thumb reach). Wide screens: floats in the centre. */
+:root{--spring:cubic-bezier(.16,1.35,.3,1);--ease:cubic-bezier(.22,.9,.24,1);--gold1:#ffe2a8;--gold2:#e0a85a;--gold3:#9a6a2a;--tq1:#7fe8ea;--tq2:#1FA2A6;--tq3:#0f6f73}
+body{overflow-x:hidden}
+.lab{display:grid;gap:10px;margin-top:14px}
+.grp{margin:20px 4px 4px;font:700 1.25rem var(--serif)}.grp small{display:block;font:600 .72rem var(--head);color:var(--muted)}
+.demo{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;text-align:right;color:var(--text);width:100%}
+.demo .n{flex:0 0 46px;height:46px;border-radius:15px;display:grid;place-items:center;font:800 1.15rem var(--head);color:#fff;background:linear-gradient(140deg,var(--acc2),var(--acc))}
+.demo .n.g{background:linear-gradient(140deg,var(--gold2),#b97a2f)}
+.demo b{display:block;font:700 1.12rem var(--serif)}.demo small{font:500 .76rem/1.6 var(--head);color:var(--muted)}
+.demo .p{margin-inline-start:auto;font:800 .76rem var(--head);color:var(--acc2);white-space:nowrap}
+.order{margin-top:6px;padding:12px 14px;border-radius:18px;font:500 .84rem/1.9 var(--body)}
+.order b{font:800 .82rem var(--head);color:var(--accentT)}
+
+/* shared stage */
+.stage3{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;perspective:1200px;
+ background:radial-gradient(90% 70% at 50% 40%,rgba(31,162,166,.35),rgba(10,28,36,.82) 70%);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);animation:fi .35s ease}
+@keyframes fi{from{opacity:0}}
+.stage3.out{animation:fo .28s ease forwards}@keyframes fo{to{opacity:0}}
+.stage3.out .pcard{animation:sink .28s ease forwards}@keyframes sink{to{transform:translateY(40px) scale(.96);opacity:0}}
+.stage3::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 20% 30%,rgba(255,230,170,.7),transparent),radial-gradient(1.5px 1.5px at 70% 20%,rgba(255,255,255,.6),transparent),radial-gradient(2px 2px at 85% 65%,rgba(255,230,170,.6),transparent),radial-gradient(1.5px 1.5px at 35% 80%,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 55% 50%,rgba(255,230,170,.5),transparent);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.4}}
+.pcard{position:relative;width:min(380px,100%);border-radius:30px;overflow:visible;color:#F4EFE6;text-align:center;animation:rise .7s var(--spring)}
+@keyframes rise{from{transform:translateY(60px) scale(.92);opacity:0}}
+.pcard .frame{position:relative;border-radius:30px;padding:22px 20px 18px;background:linear-gradient(170deg,rgba(28,70,82,.92),rgba(14,40,50,.96));border:1px solid rgba(255,226,168,.28);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.15)}
+.pcard .frame::after{content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);background-size:250% 100%;animation:shine 2.4s 1s ease-in-out}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.kick{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font:800 .7rem var(--head);color:#3b2412;background:linear-gradient(140deg,var(--gold1),var(--gold2));box-shadow:0 6px 16px rgba(224,168,90,.4)}
+.pcard h3{font:700 1.7rem/1.3 var(--serif);margin:10px 0 4px}
+.pcard p{font:500 .93rem/1.8 var(--body);color:rgba(244,239,230,.85)}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts .go{flex:1;justify-content:center;padding:14px;font-size:.98rem;border-radius:16px;background:linear-gradient(140deg,var(--tq1),var(--tq2) 45%,var(--tq3));box-shadow:0 10px 26px rgba(31,162,166,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.acts .later{padding:14px 16px;border-radius:16px;font:700 .82rem var(--head);color:rgba(244,239,230,.75);background:rgba(255,255,255,.08)}
+.when{margin-top:12px;font:600 .68rem var(--head);color:rgba(244,239,230,.55)}
+/* staged reveal */
+.st{opacity:0;transform:translateY(12px);animation:stg .55s var(--ease) forwards}
+@keyframes stg{to{opacity:1;transform:none}}
+/* phones: bottom sheet */
+@media (max-width:600px){.stage3{align-items:flex-end;padding:0}.pcard{width:100%}.pcard .frame{border-radius:30px 30px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.pcard .frame::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:5px;background:rgba(255,255,255,.3)}}
+
+/* 1 door */
+.door{position:relative;height:250px;margin:-60px auto 6px;width:78%;transform-style:preserve-3d;perspective:900px}
+.door .scene{position:absolute;inset:0;border-radius:22px;background:center/cover;box-shadow:0 30px 50px rgba(0,0,0,.5);overflow:hidden}
+.door .scene::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgba(255,240,200,.35),transparent 70%);animation:fl 2s 1.2s ease forwards;opacity:0}
+@keyframes fl{20%{opacity:1}100%{opacity:0}}
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:linear-gradient(160deg,#8a5a2e,#4a2c12);border:2px solid #d6a25a;box-shadow:inset 0 0 26px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.4);backface-visibility:hidden}
+.leaf::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(255,214,150,.6);border-radius:8px 8px 40% 40%/8px 8px 18% 18%;background:repeating-conic-gradient(from 45deg,rgba(255,214,150,.10) 0 25%,transparent 0 50%) 0 0/16px 16px}
+.leaf::after{content:"";position:absolute;top:50%;width:10px;height:28px;margin-top:-14px;border-radius:5px;background:linear-gradient(#ffe2a8,#b98a3f);box-shadow:0 0 10px rgba(255,214,150,.8)}
+.leaf.r{right:0;border-radius:22px 4px 4px 22px;transform-origin:right center;animation:opR 1.5s .55s cubic-bezier(.55,.05,.25,1) forwards}.leaf.r::after{left:8px}
+.leaf.l{left:0;border-radius:4px 22px 22px 4px;transform-origin:left center;animation:opL 1.5s .55s cubic-bezier(.55,.05,.25,1) forwards}.leaf.l::after{right:8px}
+@keyframes opR{to{transform:rotateY(-112deg)}}@keyframes opL{to{transform:rotateY(112deg)}}
+.beam{position:absolute;top:-10%;bottom:-10%;left:50%;width:6px;margin-left:-3px;z-index:4;background:#fff6dc;box-shadow:0 0 40px 18px rgba(255,230,160,.85);opacity:0;animation:bm 1.1s .35s ease forwards}
+@keyframes bm{25%{opacity:1}100%{opacity:0;transform:scaleX(40)}}
+
+/* 2 medal */
+.medal{position:relative;width:170px;height:170px;margin:-100px auto 8px;transform-style:preserve-3d;animation:spin 1.8s var(--spring)}
+@keyframes spin{from{transform:rotateY(-720deg) scale(.3)}}
+.medal .f{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;background:radial-gradient(circle at 32% 28%,#fff4d6,var(--gold2) 48%,var(--gold3));box-shadow:0 0 0 6px rgba(255,226,168,.4),0 0 0 14px rgba(255,226,168,.12),0 0 70px rgba(255,200,120,.75),inset 0 -12px 26px rgba(0,0,0,.25);color:#3b2412}
+.medal .f::before{content:"";position:absolute;inset:12px;border-radius:50%;border:2px dashed rgba(59,36,18,.35)}
+.medal .f.bk{transform:rotateY(180deg);background:radial-gradient(circle at 32% 28%,#ffe9c0,#c99045 50%,#7a5220)}
+.medal .f.bk::after{content:"✦";font-size:3rem;color:#5a3a16}
+.medal b{display:block;font:800 3.6rem/1 var(--head)}.medal small{font:800 .76rem var(--head)}
+.halo{position:absolute;inset:-46px;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,226,168,.4),transparent 18%,rgba(255,226,168,.4) 36%,transparent 54%,rgba(255,226,168,.4) 72%,transparent 90%);animation:rot 10s linear infinite;-webkit-mask:radial-gradient(circle,transparent 48%,#000 50%,transparent 74%);mask:radial-gradient(circle,transparent 48%,#000 50%,transparent 74%);z-index:-1}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* 3 rising model */
+.model{height:240px;margin:-120px -10px 0;background:center 60%/cover;-webkit-mask-image:radial-gradient(ellipse 56% 55% at 50% 55%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 56% 55% at 50% 55%,#000 62%,transparent 100%);transform-origin:50% 100%;animation:up3 1.3s var(--spring);filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+@keyframes up3{from{transform:translateY(120px) rotateX(60deg) scale(.55);opacity:0}}
+.stamp{position:absolute;top:-70px;right:14%;padding:9px 16px;border-radius:14px;font:800 .82rem var(--head);color:#fff;background:linear-gradient(140deg,#e0873a,#b9561f);box-shadow:0 10px 24px rgba(185,86,31,.55);border:2px dashed rgba(255,255,255,.5);animation:stp .6s 1.05s var(--spring) backwards;transform:rotate(-8deg)}
+@keyframes stp{from{transform:scale(2.4) rotate(-30deg);opacity:0}}
+.spark{position:absolute;left:50%;top:0;width:6px;height:6px;border-radius:50%;background:var(--gold1);box-shadow:0 0 10px var(--gold2);animation:sp 1.5s ease-out forwards;opacity:0}
+@keyframes sp{10%{opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
+
+/* 4 scroll */
+.scroll{margin:-40px auto 0;width:94%}
+.rod{position:relative;z-index:2;height:24px;border-radius:12px;background:linear-gradient(180deg,#c99045,#6b4419 70%,#4a2c12);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.rod::before,.rod::after{content:"";position:absolute;top:-5px;width:16px;height:34px;border-radius:8px;background:radial-gradient(circle at 40% 30%,#ffe2a8,#9a6a2a)}.rod::before{right:-7px}.rod::after{left:-7px}
+.paper{overflow:hidden;max-height:0;margin:0 12px;background:#f3e3c0 radial-gradient(120% 80% at 50% 50%,#f8ecd2,#e6cf9e);box-shadow:inset 0 12px 16px -8px rgba(0,0,0,.35),inset 0 -12px 16px -8px rgba(0,0,0,.35);animation:unroll 1.4s .35s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes unroll{to{max-height:380px}}
+.paper .in{margin:12px;padding:16px 14px;border:1.5px solid rgba(154,90,32,.45);border-radius:6px;color:#3b2412}
+.paper .in small{font:800 .7rem var(--head);color:#9a5a20}
+.paper .in b{display:block;font:700 1.5rem/1.45 "Amiri",serif;margin:6px 0}
+.paper .in p{font:500 .95rem/1.85 var(--body);color:#5a3a16}
+
+/* 5 achievement */
+.med2{position:relative;width:140px;height:140px;margin:-95px auto 8px;transform-style:preserve-3d;animation:drop2 1s var(--spring)}
+@keyframes drop2{from{transform:translateY(-70vh) rotateZ(-25deg)}}
+.med2 .core{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:3.4rem;background:radial-gradient(circle at 34% 28%,#c9fbfc,var(--tq2) 52%,var(--tq3));box-shadow:0 0 0 7px rgba(255,255,255,.65),0 0 0 15px rgba(127,232,234,.25),0 0 60px rgba(31,162,166,.9);animation:flp 1.1s .7s ease}
+@keyframes flp{50%{transform:rotateY(180deg) scale(1.18)}}
+.ribbon{position:absolute;bottom:-26px;width:26px;height:44px;background:linear-gradient(#e0a85a,#b9561f);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:-1}.ribbon.a{left:40px;transform:rotate(14deg)}.ribbon.b{right:40px;transform:rotate(-14deg)}
+.xp{display:inline-block;margin-top:8px;padding:7px 16px;border-radius:99px;font:800 1.1rem var(--head);color:#3b2412;background:linear-gradient(140deg,var(--gold1),var(--gold2));animation:pop .55s 1.4s var(--spring) backwards}
+@keyframes pop{from{transform:scale(0)}}
+.conf{position:absolute;left:50%;top:-40px;width:8px;height:12px;border-radius:2px;opacity:0;animation:cf 1.6s ease-out forwards}
+@keyframes cf{8%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* 6 nav badge + coach mark */
+.fakebar{position:fixed;inset-inline:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:85;display:flex;justify-content:space-around;padding:8px 4px;border-radius:22px;animation:rise .5s var(--spring)}
+.fakebar a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 .66rem var(--head);color:var(--muted);padding:4px 8px}
+.fakebar a i{font-style:normal;font-size:1.2rem}
+.fakebar .dot{position:absolute;top:0;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;font:800 .62rem var(--head);color:#fff;background:linear-gradient(140deg,#e0873a,#c9562f);box-shadow:0 0 0 3px var(--paper);animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) scale(1.08)}}
+.coach{position:fixed;z-index:86;bottom:96px;left:50%;transform:translateX(-50%);width:min(320px,86vw);padding:14px 16px;border-radius:20px;color:#F4EFE6;background:linear-gradient(170deg,#1c4652,#0e2832);box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:right;animation:rise .6s .3s var(--spring) backwards}
+.coach::after{content:"";position:absolute;bottom:-9px;left:var(--ax,50%);border:10px solid transparent;border-top-color:#0e2832;border-bottom:0}
+.coach b{display:block;font:700 1.1rem var(--serif)}.coach p{font:500 .85rem/1.7 var(--body);opacity:.85}.coach button{margin-top:8px;font:800 .76rem var(--head);color:var(--tq1)}
+.spot{position:fixed;z-index:84;inset:0;background:rgba(10,28,36,.55);animation:fi .3s ease}
+
+/* 7 the sky of the fourteen */
+.sky{position:relative;height:300px;margin:-10px -6px 4px;border-radius:22px;background:radial-gradient(120% 90% at 50% 100%,#1c4a58,#0a1c24 70%);overflow:hidden}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.star{position:absolute;transform:translate(50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;font:700 .58rem var(--head);color:rgba(244,239,230,.55)}
+.star i{width:10px;height:10px;border-radius:50%;background:rgba(244,239,230,.35)}
+.star.lit{color:#ffe2a8}.star.lit i{background:#fff6dc;box-shadow:0 0 0 3px rgba(255,226,168,.35),0 0 18px 6px rgba(255,214,150,.75);animation:ig .8s var(--spring) backwards}
+@keyframes ig{from{transform:scale(0)}}
+.ln{stroke:rgba(255,226,168,.75);stroke-width:1.2;fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:dr .6s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+
+/* 8 share card */
+.share{width:100%;max-width:320px;margin:-70px auto 6px;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.5);display:block}
+</style></head><body>
+<div class="wrap">
+ <header class="topbar gl"><a class="ic" href="home.html" aria-label="الرئيسية">→</a><div class="tt"><b>مختبر <i>النوافذ</i></b><small>تجربة فقط · لن يدخل الموقع قبل اختيارك</small></div><button class="ic t" id="themeB">☀</button></header>
+ <h2 class="grp">النوافذ الخمس بعد التحسين<small>حركة نابضة، ظهور متتابع، ولون واحد: فيروزي ليلي ونور ذهبي · على الهاتف تصعد من الأسفل</small></h2>
+ <div class="lab" id="lab1">
+  <button class="demo gl" data-d="door"><span class="n">1</span><span><b>الباب يُفتح</b><small>قصة اليوم · أول دخول في اليوم</small></span><span class="p">شغّل ←</span></button>
+  <button class="demo gl" data-d="medal"><span class="n">2</span><span><b>وسام العدّ التنازلي</b><small>مناسبة خلال 7 أيام</small></span><span class="p">شغّل ←</span></button>
+  <button class="demo gl" data-d="rise"><span class="n">3</span><span><b>المجسّم يصعد</b><small>أول مرة تفتح مدينة</small></span><span class="p">شغّل ←</span></button>
+  <button class="demo gl" data-d="scroll"><span class="n">4</span><span><b>المخطوطة تنفتح</b><small>«هل تعلم؟» بعد دقيقة من التصفح</small></span><span class="p">شغّل ←</span></button>
+  <button class="demo gl" data-d="badge"><span class="n">5</span><span><b>وسام الإنجاز</b><small>عند إكمال محطة</small></span><span class="p">شغّل ←</span></button>
+ </div>
+ <div class="order gl"><b>الترتيب والأولوية:</b> في الزيارة الواحدة تظهر نافذة واحدة فقط، بهذا الترتيب: وسام الإنجاز (لحظة إكمالك) ← وسام المناسبة (إن اقتربت) ← الباب (أول دخول في اليوم) ← المجسّم (حين تكتشف مدينة) ← المخطوطة (بعد دقيقة، إن لم يظهر غيرها). ولا تتكرر النافذة نفسها في اليوم نفسه.</div>
+ <h2 class="grp">أفكار أخرى ترفع التطبيق<small>للتجربة أيضاً</small></h2>
+ <div class="lab" id="lab2">
+  <button class="demo gl" data-d="dots"><span class="n g">6</span><span><b>نقاط «جديد» على الشريط</b><small>نقطة نابضة على ما لم تجرّبه، وبطاقة صغيرة تدلّك عليه مرة واحدة</small></span><span class="p">شغّل ←</span></button>
+  <button class="demo gl" data-d="sky"><span class="n g">7</span><span><b>سماء الأربعة عشر</b><small>كل محطة تكملها تُضيء نجماً، وتتصل النجوم حتى تكتمل السماء</small></span><span class="p">شغّل ←</span></button>
+  <button class="demo gl" data-d="share"><span class="n g">8</span><span><b>بطاقة للمشاركة</b><small>اقتباس أو موقف في بطاقة جميلة ترسلها لأصدقائك بضغطة</small></span><span class="p">شغّل ←</span></button>
+ </div>
+ <p class="note">النصوص أمثلة من محتوى الموقع.</p>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const open=(inner,cls="")=>{const s=document.createElement("div");s.className="stage3";s.innerHTML=`<div class="pcard ${cls}">${inner}</div>`;document.body.append(s);
+ const c=()=>{s.classList.add("out");setTimeout(()=>s.remove(),280)};s.onclick=e=>{if(e.target===s||e.target.closest(".later"))c()};
+ [...s.querySelectorAll(".st")].forEach((e,i)=>e.style.animationDelay=(+(e.dataset.d||0)+i*.08)+"s");return s};
+const acts=(go,href)=>`<div class="acts st" data-d="0"><a class="btn go" href="${href}">${go}</a><button class="later">لاحقاً</button></div>`;
+const D={
+ door:()=>{open(`<div class="frame"><div class="door"><div class="scene" style="background-image:url(media/story/husayn-5.jpg)"></div><div class="beam"></div><div class="leaf r"></div><div class="leaf l"></div></div>
+  <span class="kick st" data-d="1.7">قصة اليوم · الحسين (ع)</span><h3 class="st" data-d="1.7">«ذات كرب وبلاء»</h3><p class="st" data-d="1.7">الحصار عند الفرات، والماء، والليلة الأخيرة.</p>${acts("ادخل القصة ←","#").replace('data-d="0"','data-d="1.7"')}<div class="when st" data-d="1.8">مرة في اليوم · عند أول دخول</div></div>`);setTimeout(()=>buzz(30),600)},
+ medal:()=>{const s=open(`<div class="frame"><div class="medal"><div class="halo"></div><div class="f"><div><b id="mN">9</b><small>أيام</small></div></div><div class="f bk"></div></div>
+  <span class="kick st" data-d="1">اقتربت المناسبة</span><h3 class="st" data-d="1">استشهاد السيدة فاطمة الزهراء (ع)</h3><p class="st" data-d="1">3 جمادى الآخرة · استعدّ بخمس خطوات قصيرة</p>${acts("ابدأ رحلتها ←","#").replace('data-d="0"','data-d="1.1"')}<div class="when st" data-d="1.2">حين تكون المناسبة على بعد 7 أيام فأقل</div></div>`);
+  let n=9;const el=s.querySelector("#mN"),t=setInterval(()=>{n--;el.textContent=n;if(n<=3){clearInterval(t);buzz([20,40,20])}},120)},
+ rise:()=>{const s=open(`<div class="frame"><div class="model" style="background-image:url(media/plinth/samarra.jpg)"></div><span class="stamp">✦ مكان جديد</span>
+  <span class="kick st" data-d="1.1">أضفت محطة إلى خريطتك</span><h3 class="st" data-d="1.1">سامراء</h3><p class="st" data-d="1.1">مدينة الإمامين الهادي والعسكري (ع)، وفيها وُلد المهدي (عج).</p>${acts("افتح الخريطة ←","#").replace('data-d="0"','data-d="1.2"')}<div class="when st" data-d="1.3">أول مرة تفتح فيها مدينة</div></div>`);
+  const f=s.querySelector(".frame");for(let i=0;i<26;i++){const p=document.createElement("i");p.className="spark";const a=-Math.PI*Math.random(),d=80+Math.random()*130;p.style.top="20px";p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d+"px");p.style.animationDelay=(.9+Math.random()*.5)+"s";f.append(p)}setTimeout(()=>buzz(40),1050)},
+ scroll:()=>open(`<div class="frame" style="padding-top:30px"><div class="scroll"><div class="rod"></div><div class="paper"><div class="in"><small class="st" data-d="1.1">هل تعلم؟ · الإمام الحسن (ع)</small><b class="st" data-d="1.1">حضر الشورى بطلب من عمر</b><p class="st" data-d="1.1">معلومة من «أعلام الهداية» تفتح باباً على قصة لا يعرفها كثيرون.</p></div></div><div class="rod"></div></div>
+  ${acts("اكتشف المزيد ←","#").replace('data-d="0"','data-d="1.4"')}<div class="when st" data-d="1.5">بعد دقيقة من التصفح · مرة في اليوم</div></div>`),
+ badge:()=>{const s=open(`<div class="frame"><div class="med2"><span class="ribbon a"></span><span class="ribbon b"></span><div class="core">🏅</div></div>
+  <span class="kick st" data-d="1">محطة مكتملة</span><h3 class="st" data-d="1">أكملت محطة الإمام الحسين (ع)</h3><p class="st" data-d="1">الشرارة، القصة، القرار، الشهادة، الاختبار</p><span class="xp">+50 ✦</span>${acts("المحطة التالية ←","#").replace('data-d="0"','data-d="1.5"')}<div class="when st" data-d="1.6">لحظة إكمال محطة كاملة</div></div>`);
+  const f=s.querySelector(".frame"),C=["#7fe8ea","#ffe2a8","#e0a85a","#1FA2A6","#fff"];for(let i=0;i<40;i++){const p=document.createElement("i");p.className="conf";p.style.background=C[i%5];const a=-Math.PI*Math.random(),d=120+Math.random()*160;p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",(Math.sin(a)*d+160)+"px");p.style.setProperty("--r",(Math.random()*720-360)+"deg");p.style.animationDelay=(.9+Math.random()*.3)+"s";f.append(p)}setTimeout(()=>buzz([30,50,30]),900)},
+ dots:()=>{const sp=document.createElement("div");sp.className="spot";const bar=document.createElement("nav");bar.className="fakebar gl";
+  bar.innerHTML=`<a><i>⌂</i>الرئيسية</a><a><i>✦</i>رحلتي<span class="dot">1</span></a><a><i>⌖</i>الخريطة</a><a><i>🗓</i>التقويم<span class="dot">!</span></a><a><i>✎</i>المساعد</a>`;
+  const co=document.createElement("div");co.className="coach";co.innerHTML=`<b>جديد في «رحلتي»</b><p>موقف جديد بانتظارك: ماذا لو كنت مكان الإمام الحسن (ع) في مسكن؟</p><button>فهمت ✓</button>`;
+  document.body.append(sp,bar,co);requestAnimationFrame(()=>{const t=bar.children[1].getBoundingClientRect(),c=co.getBoundingClientRect();co.style.setProperty("--ax",(t.left+t.width/2-c.left-10)+"px")});
+  const c=()=>{sp.remove();bar.remove();co.remove()};sp.onclick=c;co.querySelector("button").onclick=c},
+ sky:()=>{const P=[[50,88],[30,76],[70,74],[18,58],[42,60],[62,56],[82,58],[28,40],[50,42],[72,38],[20,22],[40,24],[62,20],[82,24]],N=FIG.map(f=>f.short),lit=[0,1,2,4,5];
+  const s=open(`<div class="frame"><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="skL"></svg>${P.map(([x,y],i)=>`<span class="star${lit.includes(i)?" lit":""}" style="right:${100-x}%;top:${y}%;${lit.includes(i)?`animation-delay:${.3+lit.indexOf(i)*.25}s`:""}"><i style="${lit.includes(i)?`animation-delay:${.3+lit.indexOf(i)*.25}s`:""}"></i>${N[i]}</span>`).join("")}</div>
+   <span class="kick st" data-d="1.4">سماؤك</span><h3 class="st" data-d="1.4">5 من 14 نجماً مضاءة</h3><p class="st" data-d="1.4">كل محطة تكملها تضيء نجماً. أكمل محطة الحسين (ع) ليتصل خيطك.</p>${acts("تابع رحلتك ←","#").replace('data-d="0"','data-d="1.5"')}</div>`);
+  const L=[[0,1],[0,2],[1,4],[2,5],[4,5]];s.querySelector("#skL").innerHTML=L.map(([a,b],k)=>`<path class="ln" pathLength="1" vector-effect="non-scaling-stroke" d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}" style="animation-delay:${1+k*.15}s"/>`).join("")},
+ share:()=>{const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const x=cv.getContext("2d"),im=new Image();im.onload=()=>{x.drawImage(im,-200,0,1480,1110);const g=x.createLinearGradient(0,500,0,1350);g.addColorStop(0,"rgba(10,28,36,0)");g.addColorStop(.45,"rgba(10,28,36,.85)");g.addColorStop(1,"rgba(10,28,36,1)");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+   x.direction="rtl";x.textAlign="right";x.fillStyle="#e0a85a";x.font="800 40px Alexandria";x.fillText("لو كنت مكانه · الإمام الحسن (ع)",1000,860);x.fillStyle="#fff";x.font="700 70px Amiri";
+   ["قائدك باع الجيش بمليون درهم،","والفتنة في المعسكر…","ماذا كنت ستفعل؟"].forEach((l,i)=>x.fillText(l,1000,970+i*95));x.fillStyle="#7fe8ea";x.font="700 34px Alexandria";x.fillText("مسيرة الأئمة · اختبر قرارك",1000,1290);
+   const url=cv.toDataURL("image/jpeg",.88);open(`<div class="frame"><img class="share" src="${url}" alt="بطاقة للمشاركة"><span class="kick st" data-d=".3">شارك موقفاً</span><h3 class="st" data-d=".3">أرسلها لصديق</h3><p class="st" data-d=".3">تُصنع البطاقة من الموقف أو الاقتباس الذي أنت فيه.</p>
+    <div class="acts st" data-d=".4"><button class="btn go" id="shB">مشاركة ←</button><button class="later">لاحقاً</button></div></div>`);
+   document.getElementById("shB").onclick=async()=>{try{const b=await (await fetch(url)).blob();const f=new File([b],"masira.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"مسيرة الأئمة"});else alert("المشاركة تعمل من الهاتف")}catch(e){}}};im.src="media/story/hasan-6.jpg"}};
+document.addEventListener("click",e=>{const b=e.target.closest(".demo");if(b)D[b.dataset.d]()});
+if(D[location.hash.slice(1)])D[location.hash.slice(1)]();
+</script></body></html>

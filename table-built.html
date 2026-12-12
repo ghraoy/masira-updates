@@ -1,0 +1,306 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خريطة المسير</title>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<style>
+:root{color-scheme:light;--bg:#cfe8ea;--text:#3b2d20;--muted:#8a7764;--teal:#2bb3a6;--gold:#ff9f5a;--edge:rgba(255,255,255,.9);
+ --head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif;--tilt:30deg}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{direction:rtl;background:radial-gradient(90% 75% at 50% 40%,#e6f4f1 0%,#bfe0e2 60%,#a7cfd6 100%),var(--bg);color:var(--text);font:400 15px/1.7 var(--body);touch-action:none;-webkit-user-select:none;user-select:none}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.gl{background:rgba(255,251,244,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid var(--edge);box-shadow:0 10px 30px rgba(70,90,100,.18),0 2px 6px rgba(70,90,100,.08)}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;inset:0;perspective:1400px;perspective-origin:50% 30%;overflow:hidden;cursor:grab}
+#stage.drag{cursor:grabbing}
+#cam{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tilt));transform-origin:50% 55%}
+#world{position:absolute;left:0;top:0;width:2400px;height:1792px;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
+#world>img.base{position:absolute;inset:0;width:100%;height:100%;border-radius:60px;box-shadow:0 0 0 18px #f4ead9,0 0 0 20px #e6d6bd,0 50px 90px rgba(60,90,100,.28);pointer-events:none}
+.clouds{display:none}
+.clouds i{position:absolute;width:900px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,50,70,.55),transparent);animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-900px)}to{transform:translateX(2600px)}}
+.region{position:absolute;transform:translate(50%,-50%);font:800 44px var(--head);letter-spacing:.3em;color:rgba(140,100,60,.32);white-space:nowrap;pointer-events:none}
+.region.sea{color:rgba(255,255,255,.75);font-weight:600;font-size:32px;letter-spacing:.2em;text-shadow:0 1px 6px rgba(40,120,140,.25)}
+#objs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+svg.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.r-shadow{fill:none;stroke:rgba(40,20,0,.35);stroke-width:7;display:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.r-dots{fill:none;stroke:#fffaf0;stroke-width:3.5;stroke-dasharray:2 12;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.r-prog{display:none}
+@keyframes march{to{stroke-dashoffset:-24}}
+
+/* billboards: stand up against the tilt, constant screen size */
+.bb{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto}
+.lm img{display:block;width:360px;height:auto;filter:drop-shadow(0 14px 14px rgba(90,70,40,.22));transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.lm{transition:opacity .35s}
+.lm.off,.pin.off{opacity:0;visibility:hidden;pointer-events:none}
+.lm:hover img,.lm.on img{transform:translateY(-10px) scale(1.04)}
+.lm.on img{filter:drop-shadow(0 20px 16px rgba(90,70,40,.25))}
+.pin{width:0;height:0}
+.pin .g{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--c,#ff9f5a);box-shadow:0 0 0 3px #fff,0 3px 8px rgba(80,60,40,.3)}
+.pin .g::after{display:none}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.pin.minor .g{--c:#7cc7d6;left:-6px;top:-6px;width:12px;height:12px}
+.pin.minor .g::after{display:none}
+.tag{position:absolute;left:0;top:14px;transform:translateX(-50%);white-space:nowrap;padding:3px 12px 4px;border-radius:99px;font:700 14px/1.35 var(--head);text-align:center;color:#3b2d20;background:#fffaf2;box-shadow:0 4px 12px rgba(80,60,40,.18)}
+.tag small{display:none;font:500 11px var(--body);color:#8a7764}
+.modern .tag small{display:block}
+.tag .n{display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-start:6px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;vertical-align:1px}
+.pin.on .tag{background:var(--gold);color:#fff}
+.pin.on .tag .n{background:#fff;color:#e67a35}
+.pin.off{opacity:0;pointer-events:none}
+.tag .more{display:none;margin-inline-start:6px;padding:0 7px;border-radius:99px;background:var(--teal);color:#fff;font-size:11px}
+.pin.grp .tag .more{display:inline-block}
+
+/* tilt-shift + vignette */
+.ts{position:fixed;left:0;right:0;pointer-events:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ts.t{top:0;height:24vh;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.ts.b{bottom:0;height:16vh;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.vig{display:none}
+
+/* ---------- UI ---------- */
+header{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:20px;z-index:5}
+header .back{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#f3e9da;font-size:20px}
+header .tt{flex:1;min-width:0}
+header b{display:block;font:800 1.02rem/1.3 var(--head)}
+header small{color:var(--muted);font:500 .74rem var(--head);white-space:nowrap}
+.tg{padding:7px 12px;border-radius:12px;font:600 .76rem var(--head);background:#f3e9da;white-space:nowrap}
+.tg[aria-pressed=true]{background:var(--teal);color:#fff}
+.zoom{position:fixed;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:18px;z-index:5}
+.zoom button{width:40px;height:40px;border-radius:12px;font:700 20px var(--head);background:#f3e9da}
+.zoom button:hover{background:#ead9c1}
+.hint{position:fixed;left:50%;bottom:calc(126px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 14px;border-radius:99px;font:500 .78rem var(--head);color:#4a3b2c;z-index:4;transition:opacity .6s;white-space:nowrap}
+.hint.hide{opacity:0}
+
+.rail{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;padding:6px 12px 10px;scroll-snap-type:x mandatory;z-index:5;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 14px;border-radius:18px;min-width:170px;text-align:right;transition:transform .25s,background .25s}
+.chip .n{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font:800 .95rem var(--head);background:#f3e9da;color:#b0683a}
+.chip b{display:block;font:700 .9rem/1.3 var(--head)}
+.chip small{color:var(--muted);font:500 .74rem var(--head)}
+.chip.on{background:linear-gradient(140deg,#ffb36b,#ff8f4f);color:#fff;transform:translateY(-4px)}
+.chip.on .n{background:#fff;color:#e67a35}
+.chip.on small{color:#fff3e6}
+
+/* sheet */
+.sheet{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));border-radius:26px;padding:16px 16px 14px;transform:translateY(calc(100% + 160px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.9,.2,1),visibility 0s .5s;max-height:58vh;overflow:auto}
+.sheet.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.sheet .x{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#f3e9da;font-size:18px}
+.sheet .top{display:flex;gap:12px;align-items:center}
+.sheet .art{flex:0 0 112px;height:92px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 50% 70%,#fde6c8,#f7efe3 72%)}
+.sheet .art img{max-width:120px;max-height:96px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.sheet .yr{display:inline-block;padding:2px 10px;border-radius:99px;background:#dff4f1;color:#1f8f84;font:700 .74rem var(--head)}
+.sheet h2{font:800 1.3rem/1.35 var(--head);margin-top:4px}
+.sheet .who{color:#e67a35;font:600 .82rem var(--head)}
+.sheet p{margin-top:10px;color:#4a3b2c}
+.sheet .src{margin-top:6px;color:var(--muted);font-size:.76rem}
+.sheet .act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:10px 16px;border-radius:14px;font:700 .86rem var(--head);background:#f3e9da}
+.btn.p{background:var(--teal);color:#fff}
+.btn.dis{opacity:.5;pointer-events:none}
+.note{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));font:500 .66rem var(--head);color:rgba(60,80,90,.55);z-index:4;pointer-events:none}
+
+@media (min-width:900px){
+ .sheet{left:auto;right:24px;top:96px;bottom:auto;width:380px;max-height:calc(100vh - 220px);transform:translateX(120%)}
+ .sheet.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+ .sheet .top{flex-direction:column;align-items:stretch}
+ .sheet .art{flex-basis:auto;height:190px}
+ .sheet .art img{max-width:300px;max-height:180px}
+ header{left:24px;right:24px;max-width:720px;margin-inline:auto}
+ .rail{justify-content:safe center}
+ .zoom{left:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="stage" aria-label="خريطة تفاعلية">
+ <div id="cam"><div id="world">
+  <img class="base" src="media/table/base2.jpg" alt="" draggable="false">
+  <div class="clouds"><i style="top:120px"></i><i style="top:900px;animation-delay:-25s"></i><i style="top:520px;animation-delay:-45s;animation-duration:80s"></i></div>
+  <div id="labels"></div>
+  <svg class="route" viewBox="0 0 2400 1792" aria-hidden="true"><path id="rD" class="r-dots"/><path id="rP" class="r-prog"/></svg>
+ </div></div>
+ <div id="objs"></div>
+</div>
+<div class="ts t"></div><div class="ts b"></div><div class="vig"></div>
+
+<header class="gl">
+ <a class="back" href="home.html" aria-label="الرئيسية">→</a>
+ <div class="tt"><b>خريطة المسير</b><small>المدينة ← سامراء · 250 سنة</small></div>
+ <button class="tg" id="modernBtn" aria-pressed="false">الأسماء الحديثة</button>
+</header>
+<div class="zoom gl"><button id="zin" aria-label="تقريب">+</button><button id="zout" aria-label="تبعيد">−</button><button id="zfit" aria-label="عرض الكل" style="font-size:15px">⤢</button></div>
+<div class="hint gl" id="hint">اسحب للتنقل · قرّب بإصبعين · اضغط على أي مدينة</div>
+<nav class="rail" id="rail" aria-label="المحطات"></nav>
+<section class="sheet gl" id="sheet" aria-live="polite"></section>
+<div class="note">المجسّمات تصوير فنّي تقريبي</div>
+
+<script>
+const W=2400,H=1792;
+const pos=(lon,lat)=>[((lon-28)*25-125)/750*W,((43-lat)*25/0.8660254-105)/562*H];
+/* places: landmarks on the table */
+const P={
+ medina:{n:"المدينة",m:"المدينة المنورة، السعودية",ll:[39.61,24.47],img:"medina",lod:0},
+ mecca:{n:"مكة",m:"مكة المكرمة، السعودية",ll:[39.83,21.42],img:"mecca",lod:0,d:"في الحجاز، وفيها الكعبة."},
+ kufa:{n:"الكوفة",m:"قرب النجف، العراق",ll:[44.4,32.03],img:"kufa",lod:.8},
+ karbala:{n:"كربلاء",m:"كربلاء، العراق",ll:[44.02,32.62],img:"camp",lod:.8},
+ baghdad:{n:"بغداد",m:"بغداد، العراق",ll:[44.36,33.31],img:"baghdad",lod:0},
+ samarra:{n:"سامراء",m:"سامراء، العراق",ll:[43.88,34.2],img:"samarra",lod:.8},
+ damascus:{n:"دمشق",m:"دمشق، سوريا",ll:[36.29,33.51],img:"damascus",lod:0,d:"عاصمة الأمويين في الشام."},
+ merv:{n:"مرو",m:"قرب ماري، تركمانستان",ll:[61.83,37.6],img:"merv",lod:0},
+ tus:{n:"طوس",m:"قرب مشهد، إيران",ll:[59.6,36.3],img:"tus",lod:0},
+ basra:{n:"البصرة",m:"البصرة، العراق",ll:[47.8,30.5],d:"على شط العرب في العراق."},
+ qom:{n:"قم",m:"قم، إيران",ll:[50.88,34.64],d:"في إقليم الجبال، جنوب الري."},
+ rey:{n:"الري",m:"جنوب طهران، إيران",ll:[51.43,35.59],d:"في إقليم الجبال، قرب طهران اليوم."}
+};
+/* stations along the journey (route order) */
+const S=[
+ {id:"ali",p:"medina",y:"11 هـ",t:"بداية المسيرة",who:"الإمام علي",d:"يقرأ الكتاب السنوات الأولى بعد رحيل النبي مرحلةً يسميها السكوت والتعاون، امتدت خمساً وعشرين سنة.",src:"«إنسان بعمر 250 سنة» ص 68–69",link:"home.html#ali"},
+ {id:"hasan",p:"kufa",y:"41 هـ",t:"أعظم هدنة",who:"الإمام الحسن",d:"يرى الكتاب أن الصلح كان مفروضاً، وأنه حفظ بقاء أهل البيت وأصحابهم للمراحل اللاحقة.",src:"«إنسان بعمر 250 سنة» ص 127–137",link:"home.html#hasan"},
+ {id:"husayn",p:"karbala",y:"61 هـ",t:"النهضة",who:"الإمام الحسين",d:"سنة 61 هـ، واقعة كربلاء واستشهاد الإمام الحسين وأصحابه.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"madrasa",p:"medina",y:"61–148 هـ",t:"زمن البناء",who:"الإمام السجاد · الباقر · الصادق",d:"عاش الأئمة الثلاثة في المدينة، وفيها تكوّنت مدرسة علمية واسعة.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"kazim",p:"baghdad",y:"183 هـ",t:"السجن الطويل",who:"الإمام الكاظم",d:"سُجن الإمام الكاظم في بغداد زمن هارون، وتوفي في سجنه سنة 183 هـ.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"rida",p:"merv",y:"201 هـ",t:"ولاية العهد",who:"الإمام الرضا",d:"يرى الكتاب أن شرط عدم التدخل أفشل خطة المأمون، وأتاح للإمام منبراً لنشر فكر الإمامة.",src:"«إنسان بعمر 250 سنة» ص 335–345",link:"rida.html"},
+ {id:"tus",p:"tus",y:"203 هـ",t:"طوس",who:"الإمام الرضا",d:"توفي الإمام الرضا في طوس سنة 203 هـ، وهي قرب مشهد اليوم.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"jawad",p:"baghdad",y:"220 هـ",t:"الإمام الشاب",who:"الإمام الجواد",d:"استُدعي الإمام الجواد إلى بغداد، وتوفي فيها سنة 220 هـ.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"end",p:"samarra",y:"254–260 هـ",t:"الخيط الكامل",who:"الإمام الهادي والإمام العسكري",d:"هنا ينتهي الخيط. يرى الكتاب الأئمة مسيرة واحدة، كأنها حياة إنسان عاش مئتين وخمسين سنة.",src:"«إنسان بعمر 250 سنة» ص 353–368",link:"home.html#end"}
+];
+const REG=[["الحجاز",40.6,26.3],["العراق",42.3,31.6,],["الشام",37.8,35.9],["فارس",53.2,30.4],["خراسان",58.6,34.2],["الجبال",48.4,34.8],["نجد",44.6,25.4],["بحر القلزم",37.6,22.6,1],["بحر فارس",51.6,27.2,1],["بحر الخزر",51.2,38.6,1],["بحر الروم",33.6,34.3,1]];
+
+const $=s=>document.querySelector(s),world=$("#world"),objs=$("#objs"),stage=$("#stage");
+Object.values(P).forEach(p=>p.xy=pos(...p.ll));
+
+/* labels */
+$("#labels").innerHTML=REG.map(([t,lo,la,sea])=>{const[x,y]=pos(lo,la);return`<div class="region${sea?" sea":""}" style="left:${x}px;top:${y}px">${t}</div>`}).join("");
+
+/* landmarks + pins */
+const lmEls={},pinEls={};
+for(const[k,p]of Object.entries(P)){
+ if(p.img){const e=document.createElement("button");e.className="bb lm";e.setAttribute("aria-label",p.n);e.innerHTML=`<img src="media/table/soft/${p.img}.webp" alt="" draggable="false">`;e.onclick=()=>tapPlace(k);objs.append(e);lmEls[k]=e}
+ const sn=S.map((s,i)=>s.p===k?i+1:0).filter(Boolean);
+ const e=document.createElement("button");e.className="bb pin"+(sn.length?"":" minor");e.setAttribute("aria-label",p.n);
+ e.innerHTML=`<span class="g"></span><span class="tag">${p.n}${sn.map(n=>`<span class="n">${n}</span>`).join("")}${k==="baghdad"?'<span class="more">+3 مدن</span>':''}<small>${p.m}</small></span>`;
+ e.onclick=()=>tapPlace(k);objs.append(e);pinEls[k]=e;
+}
+
+/* route: smooth curves between consecutive stations */
+let segLen=[0];
+(function(){
+ const pts=S.map(s=>P[s.p].xy);let d=`M${pts[0][0]} ${pts[0][1]}`;
+ const tmp=document.createElementNS("http://www.w3.org/2000/svg","path");
+ for(let i=1;i<pts.length;i++){
+  const[a,b]=[pts[i-1],pts[i]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,k=(i%2?1:-1)*Math.min(.32,90/L+.12);
+  let seg;
+  if(L<5){seg=` C${a[0]+120} ${a[1]-160} ${a[0]-120} ${a[1]-160} ${b[0]} ${b[1]}`} /* same city: small loop */
+  else{const cx=(a[0]+b[0])/2-dy*k,cy=(a[1]+b[1])/2+dx*k;seg=` Q${cx} ${cy} ${b[0]} ${b[1]}`}
+  d+=seg;tmp.setAttribute("d",d);segLen.push(tmp.getTotalLength());
+ }
+ ["rD","rP"].forEach(id=>$("#"+id).setAttribute("d",d));
+})();
+const TOT=segLen[segLen.length-1];
+const rP=$("#rP");rP.style.strokeDasharray=`0 ${TOT+10}`;
+
+/* ---------- camera ---------- */
+const cam={x:W*.48,y:H*.42,s:.5};let vw,vh,s0;
+const TILT=30*Math.PI/180;
+function fitS(){return vw<vh?Math.max(vw/W*1.04,vh*.92/H):Math.max(vw/W*1.04,vh*.7/H)}
+function clampCam(){
+ cam.s=Math.min(1.25,Math.max(s0*.85,cam.s));
+ const hw=vw/2/cam.s,hh=vh/2/cam.s/Math.cos(TILT);
+ cam.x=hw*2>=W?W/2:Math.min(W-hw*.85,Math.max(hw*.85,cam.x));
+ cam.y=hh*2>=H?H/2:Math.min(H-hh*.5,Math.max(hh*.6,cam.y));
+}
+function render(){
+ clampCam();
+ world.style.transform=`translate3d(${vw/2-cam.x*cam.s}px,${vh*.55-cam.y*cam.s}px,0) scale(${cam.s})`;
+ const t=TILT,ct=Math.cos(t),st=Math.sin(t),ox=vw/2,oy=vh*.55,PX=vw/2,PY=vh*.3,PD=1400,tx=vw/2-cam.x*cam.s,ty=vh*.55-cam.y*cam.s;
+ const proj=(x,y)=>{const X=tx+x*cam.s,Y=ty+y*cam.s,y1=(Y-oy)*ct+oy,z=(Y-oy)*st,f=PD/(PD-z);return[PX+(X-PX)*f,PY+(y1-PY)*f,f]};
+ const spW=Math.max(64,Math.min(118,170*cam.s));
+ for(const[key,p]of Object.entries(P)){
+  const[sx,sy,f]=proj(...p.xy),hide=p.lod&&cam.s<p.lod,out=sx<-200||sx>vw+200||sy<-200||sy>vh+200;
+  const l=lmEls[key];
+  if(l){l.style.transform=`translate(${sx}px,${sy}px) scale(${spW*f/360}) translate(-50%,-92%)`;l.classList.toggle("off",!!hide);l.style.display=out?"none":"";l.style.zIndex=Math.round(sy)}
+  const pe=pinEls[key];pe.style.transform=`translate(${sx}px,${sy}px) scale(${Math.min(1.1,Math.max(.8,f))})`;pe.style.zIndex=5000+Math.round(sy);
+  pe.classList.toggle("off",(!!hide||(!p.img&&cam.s<.55))&&!pe.classList.contains("on"));pe.style.display=out?"none":"";
+ }
+ const inv=1/cam.s;
+ pinEls.baghdad.classList.toggle("grp",cam.s<.8);
+}
+function resize(){vw=innerWidth;vh=innerHeight;s0=fitS();render()}
+addEventListener("resize",resize);
+
+let tw=null;
+function fly(x,y,s,dur=1100){
+ const a={...cam},t0=performance.now(),b={x,y,s};cancelAnimationFrame(tw);
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const step=now=>{const t=Math.min(1,(now-t0)/dur),e=ease(t);
+  cam.x=a.x+(b.x-a.x)*e;cam.y=a.y+(b.y-a.y)*e;cam.s=a.s*Math.pow(b.s/a.s,e);render();if(t<1)tw=requestAnimationFrame(step)};
+ tw=requestAnimationFrame(step);setTimeout(()=>{if(performance.now()-t0>=dur){Object.assign(cam,b);render()}},dur+120);
+}
+
+/* ---------- input: drag, pinch, wheel ---------- */
+const ptrs=new Map();let moved=0,last=null,vel={x:0,y:0},pinch0=null;
+stage.addEventListener("pointerdown",e=>{stage.setPointerCapture?.(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;cancelAnimationFrame(tw);cancelAnimationFrame(inertia);vel={x:0,y:0};stage.classList.add("drag");pinch0=null;hideHint()});
+stage.addEventListener("pointermove",e=>{
+ if(!ptrs.has(e.pointerId))return;const pr=ptrs.get(e.pointerId),dx=e.clientX-pr.x,dy=e.clientY-pr.y;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptrs.size===1){moved+=Math.abs(dx)+Math.abs(dy);const wx=dx/cam.s,wy=dy/cam.s/Math.cos(TILT);cam.x-=wx;cam.y-=wy;vel={x:wx,y:wy};render()}
+ else if(ptrs.size===2){const[p1,p2]=[...ptrs.values()],d=Math.hypot(p1.x-p2.x,p1.y-p2.y);moved+=10;if(pinch0){cam.s*=d/pinch0;render()}pinch0=d}
+});
+let inertia;
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=null;if(!ptrs.size){stage.classList.remove("drag");
+ const go=()=>{vel.x*=.92;vel.y*=.92;cam.x-=vel.x;cam.y-=vel.y;render();if(Math.hypot(vel.x,vel.y)>.3)inertia=requestAnimationFrame(go)};if(moved>8)inertia=requestAnimationFrame(go)}};
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+stage.addEventListener("click",e=>{if(moved>8){e.stopPropagation();e.preventDefault()}},true);
+stage.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(tw);cam.s*=Math.exp(-e.deltaY*.0015);render();hideHint()},{passive:false});
+$("#zin").onclick=()=>fly(cam.x,cam.y,Math.min(1.25,cam.s*1.5),500);
+$("#zout").onclick=()=>fly(cam.x,cam.y,cam.s/1.5,500);
+$("#zfit").onclick=()=>{closeSheet();fly(W*.48,H*.45,s0,900)};
+$("#modernBtn").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);world.classList.toggle("modern",on)};
+let hinted=0;function hideHint(){if(!hinted){hinted=1;$("#hint").classList.add("hide")}}
+
+/* ---------- stations ---------- */
+const rail=$("#rail");
+rail.innerHTML=S.map((s,i)=>`<button class="chip gl" data-i="${i}"><span class="n">${i+1}</span><span><b>${s.t}</b><small>${P[s.p].n} · ${s.y}</small></span></button>`).join("");
+rail.onclick=e=>{const c=e.target.closest(".chip");if(c)openStation(+c.dataset.i)};
+let cur=-1;
+function zoomFor(){return Math.min(1.15,Math.max(s0*2.4,.85))}
+function openStation(i){
+ cur=i;const s=S[i],p=P[s.p];hideHint();
+ document.querySelectorAll(".chip").forEach((c,j)=>c.classList.toggle("on",j===i));
+ {const c=rail.children[i];rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:"smooth"})}
+ mark(s.p);
+ const desk=innerWidth>=900,z=zoomFor();
+ fly(p.xy[0]+(desk?-190/z:0),p.xy[1]+(desk?90/z:130/z),z);
+ const sheet=$("#sheet");
+ sheet.innerHTML=`<button class="x" aria-label="إغلاق">✕</button>
+ <div class="top"><div class="art">${p.img?`<img src="media/table/soft/${p.img}.webp" alt="">`:""}</div>
+ <div><span class="yr">${s.y} · ${p.n}</span><h2>${s.t}</h2><div class="who">${s.who}</div></div></div>
+ <p>${s.d}</p><div class="src">${s.src}</div>
+ <div class="act">${s.link?`<a class="btn p" href="${s.link}">اقرأ المحطة</a>`:`<span class="btn dis">القصة قريباً</span>`}
+ ${i<S.length-1?`<button class="btn" id="nx">التالي ←</button>`:`<button class="btn" id="nx">من البداية</button>`}</div>`;
+ sheet.classList.add("open");
+ sheet.querySelector(".x").onclick=closeSheet;sheet.querySelector("#nx").onclick=()=>openStation((i+1)%S.length);
+}
+function mark(k){Object.entries(pinEls).forEach(([q,e])=>e.classList.toggle("on",q===k));Object.entries(lmEls).forEach(([q,e])=>e.classList.toggle("on",q===k))}
+function closeSheet(){$("#sheet").classList.remove("open");document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));mark(null)}
+function tapPlace(k){
+ const i=S.findIndex((s,j)=>s.p===k&&(j>cur||S.slice(j+1).every(t=>t.p!==k)));
+ const first=S.findIndex(s=>s.p===k);
+ if(first>=0){const nxt=S.findIndex((s,j)=>s.p===k&&j>cur);openStation(nxt>=0&&S[cur]?.p===k?nxt:first);return}
+ const p=P[k];cur=-1;mark(k);document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+ const sheet=$("#sheet");
+ sheet.innerHTML=`<button class="x" aria-label="إغلاق">✕</button><div class="top"><div class="art">${p.img?`<img src="media/table/soft/${p.img}.webp" alt="">`:`<span style="font-size:42px">📍</span>`}</div>
+ <div><span class="yr">${p.m}</span><h2>${p.n}</h2></div></div><p>${p.d||""}</p>`;
+ sheet.classList.add("open");sheet.querySelector(".x").onclick=closeSheet;
+ const z=zoomFor(),desk=innerWidth>=900;fly(p.xy[0]+(desk?-190/z:0),p.xy[1]+(desk?90/z:130/z),z);
+}
+
+/* intro: start wide, settle on the journey */
+resize();cam.s=s0*.9;cam.x=W*.5;cam.y=H*.5;render();
+setTimeout(()=>fly(W*.47,H*.44,s0*1.08,1600),250);
+const h=location.hash.slice(1),hi=S.findIndex(s=>s.id===h);if(hi>=0)setTimeout(()=>openStation(hi),1900);
+</script>
+</html>

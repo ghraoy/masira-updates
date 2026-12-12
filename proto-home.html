@@ -1,0 +1,126 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064816"></script><script src="assets/hijri-core.js?v=1797064816"></script><script src="assets/mood.js?v=1797064816"></script><script src="assets/live-update.js?v=1797064816"></script><script src="assets/notices.js?v=1797064816"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مسيرة الأئمة — نموذج الواجهة</title>
+<link rel="stylesheet" href="_ext/f-e860dd77c2.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064816">
+<style>
+/* studio stage: diorama on a plinth with frosted glass panels floating over it (design/refs/ui-ref.jpg) */
+:root{--st1:#dfe5ec;--st2:#9aa8b8;--ink2:#1d2a36;--mut2:#5b6b7a;--gls:rgba(255,255,255,.42);--gle:rgba(255,255,255,.75);--acc:#13868a;--acc2:#1FA2A6;--serif:"Amiri",serif}
+html,body{background:radial-gradient(120% 80% at 50% 0%,#eef2f6,#c9d2dc 55%,#9aa8b8)!important;color:var(--ink2)}
+body{min-height:100vh}
+.stage{position:relative;max-width:1180px;margin:0 auto;padding:12px 16px 24px}
+.glass{background:var(--gls);border:1px solid var(--gle);border-radius:24px;box-shadow:0 18px 50px rgba(40,60,80,.18),inset 0 1px 0 rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+/* top nav */
+.tnav{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:22px}
+.tnav .logo{display:flex;align-items:center;gap:6px;font:800 .9rem var(--head);color:var(--ink2);padding-inline:6px;white-space:nowrap}
+.tnav .logo i{font-style:normal;color:#C9923F}
+.tnav .its{flex:1;display:flex;justify-content:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tnav .its::-webkit-scrollbar{display:none}
+.tnav .its a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;padding:7px 8px;border-radius:14px;font:600 .66rem var(--head);color:var(--mut2);border:1px solid transparent}
+.tnav .its a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tnav .its a.on{color:var(--acc);border-color:rgba(42,111,219,.55);background:rgba(255,255,255,.55);box-shadow:0 0 18px rgba(42,111,219,.35),inset 0 0 10px rgba(42,111,219,.12)}
+/* hero */
+.hero2{position:relative;margin-top:14px;min-height:min(78vh,820px)}
+.model{position:relative;margin:0 auto;width:min(100%,760px);aspect-ratio:1280/1714;background:url(media/proto/medina-plinth.jpg) center/cover;border-radius:28px;-webkit-mask-image:radial-gradient(ellipse 52% 50% at 50% 56%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 50% at 50% 56%,#000 62%,transparent 100%)}
+.ttl{position:absolute;top:8px;right:6px;z-index:3}
+.ttl small{font:700 .72rem var(--head);letter-spacing:.12em;color:var(--mut2)}
+.ttl h1{font:700 clamp(2.4rem,9vw,4.4rem)/1.1 var(--serif);color:var(--ink2);margin:4px 0 6px}
+.ttl .pl{display:flex;gap:6px;align-items:center;font:600 .9rem var(--head);color:var(--mut2)}
+.ttl .pl svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cities{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cities button{padding:6px 12px;border-radius:99px;font:700 .72rem var(--head);background:rgba(255,255,255,.5);border:1px solid var(--gle);color:var(--mut2)}
+.cities button.on{background:var(--ink2);color:#fff;border-color:var(--ink2)}
+/* floating panels */
+.p-list{position:absolute;right:0;top:34%;width:300px;padding:14px;z-index:3}
+.p-list .hd{display:flex;justify-content:space-between;align-items:center;font:800 .9rem var(--head);margin-bottom:8px}
+.p-list .hd a{font:600 .7rem var(--head);color:var(--mut2)}
+.p-list a.it{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.6);color:var(--ink2)}
+.p-list a.it:first-of-type{border-top:0}
+.p-list .th{flex:0 0 74px;height:54px;border-radius:12px;background:center/cover;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.p-list b{display:block;font:700 .84rem/1.4 var(--head)}
+.p-list small{font:600 .7rem var(--head);color:var(--mut2)}
+.p-list small i{font-style:normal;color:#C9923F}
+.p-occ{position:absolute;left:0;top:6%;width:220px;padding:14px 16px;z-index:3}
+.p-occ small{font:700 .72rem var(--head);color:var(--mut2)}
+.p-occ .big{display:flex;align-items:baseline;gap:6px;margin:4px 0}
+.p-occ .big b{font:800 2.6rem/1 var(--head);color:var(--ink2)}
+.p-occ .big span{font:700 .8rem var(--head);color:var(--mut2)}
+.p-occ .t{font:700 .82rem/1.5 var(--head)}
+.p-occ .d{font:600 .7rem var(--head);color:var(--mut2);margin-top:2px}
+.p-map{position:absolute;left:0;top:31%;width:220px;padding:12px;z-index:3;display:block;color:var(--ink2)}
+.p-map .hd{display:flex;justify-content:space-between;font:800 .82rem var(--head);margin-bottom:8px}
+.p-map .mm{position:relative;height:150px;border-radius:16px;background:#1d2b3a url(media/proto/map-desk2.jpg) 30% 32%/260% auto;overflow:hidden}
+.p-map .mm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,45,.05),rgba(20,30,45,.35))}
+.p-map .pin{position:absolute;z-index:2;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(42,111,219,.5),0 0 18px #8fe3e5}
+/* bottom tiles */
+.tiles2{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-90px;padding:0 4%}
+.tile2{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 16px;min-height:92px;color:var(--ink2)}
+.tile2 svg{width:22px;height:22px;stroke:var(--ink2);fill:none;stroke-width:1.5}
+.tile2 b{font:700 .9rem var(--head)}
+.tile2 small{font:600 .7rem var(--head);color:var(--mut2)}
+.tile2.pri{background:linear-gradient(140deg,#22b5b9,#0f7377);border-color:rgba(255,255,255,.5);color:#fff;flex-direction:row;align-items:center;justify-content:center;font:700 1.02rem var(--head);box-shadow:0 14px 34px rgba(29,78,216,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.tile2.pri b{font-size:1.02rem}
+.foot2{margin-top:18px;text-align:center;font:500 .72rem var(--head);color:var(--mut2)}
+/* phones: stack the panels under the model, keep the glass */
+@media (max-width:900px){
+ .hero2{min-height:0}
+ .ttl{position:relative;top:auto;right:auto;margin:6px 4px 0}
+ .model{margin-top:-10px}
+ .p-occ,.p-map,.p-list{position:relative;inset:auto;width:auto}
+ .side{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-70px;position:relative;z-index:3}
+ .p-list{margin-top:10px}
+ .tiles2{grid-template-columns:repeat(3,1fr);margin-top:10px;padding:0}
+ .tile2{padding:12px;min-height:84px}
+ .tile2.pri{grid-column:span 3;min-height:64px}
+ .p-map .mm{height:110px}
+}
+@media (max-width:420px){.p-occ .big b{font-size:2rem}.tnav .logo span{display:none}}
+</style>
+
+<div class="stage">
+ <header class="tnav glass">
+  <span class="logo"><i>✦</i><span>مسيرة الأئمة</span></span>
+  <nav class="its">
+   <a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>استكشف</a>
+   <a href="imam.html?w=prophet"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L21 9.3l-4.6 4.3 1.2 6.2L12 16.8 6.4 19.8l1.2-6.2L3 9.3l6.4-.7z"/></svg>الأعلام</a>
+   <a href="proto-map.html"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>الخريطة</a>
+   <a href="calendar.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>التقويم</a>
+   <a href="library.html"><svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>المكتبة</a>
+  </nav>
+ </header>
+
+ <section class="hero2">
+  <div class="ttl"><small>استكشف</small><h1 id="cn">المدينة المنورة</h1>
+   <div class="pl"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="cp">يثرب · الحجاز · من 1 هـ</span></div>
+  </div>
+  <div class="model" role="img" aria-label="مجسّم المدينة المنورة في القرن الأول"></div>
+  <div class="side">
+   <div class="p-occ glass" id="occ"><small>المناسبة القادمة</small><div class="big"><b id="od">—</b><span id="ou">يوماً</span></div><div class="t" id="ot">…</div><div class="d" id="odt"></div></div>
+   <a class="p-map glass" href="proto-map.html"><div class="hd"><span>خريطة المسيرة</span><span>←</span></div><div class="mm"><span class="pin" style="right:62%;top:52%"></span></div></a>
+  </div>
+  <div class="p-list glass">
+   <div class="hd"><span>محطات في المدينة</span><a href="imam.html?w=zahra">عرض الكل</a></div>
+   <a class="it" href="imam.html?w=prophet"><span class="th" style="background-image:url(media/story/zahra-mosque.jpg)"></span><span><b>مسجد النبي (ص)</b><small>1 هـ · <i>★</i> بداية الدولة</small></span></a>
+   <a class="it" href="imam.html?w=zahra"><span class="th" style="background-image:url(media/stage/zahra-3.jpg)"></span><span><b>بيت علي وفاطمة (ع)</b><small>2 هـ · <i>★</i> الزواج المبارك</small></span></a>
+   <a class="it" href="imam.html?w=zahra#s-story"><span class="th" style="background-image:url(media/story/zahra-saqifa.jpg)"></span><span><b>السقيفة وما بعدها</b><small>11 هـ · <i>★</i> الحراك السياسي</small></span></a>
+   <a class="it" href="imam.html?w=hasan"><span class="th" style="background-image:url(media/stage/zahra-5.jpg)"></span><span><b>البقيع</b><small>مثوى أربعة أئمة</small></span></a>
+  </div>
+ </section>
+
+ <div class="tiles2">
+  <a class="tile2 glass" href="calendar.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>التقويم</b><small id="tc">مناسبات المعصومين</small></a>
+  <a class="tile2 glass" href="library.html"><svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><b>المكتبة</b><small>16 مجلداً وبحث</small></a>
+  <a class="tile2 glass" href="ask.html"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><b>المساعد</b><small>اسأل وخذ الصفحة</small></a>
+  <a class="tile2 glass pri" href="slider.html"><b>ابدأ المسيرة ←</b></a>
+ </div>
+ <p class="foot2">نموذج أولي للواجهة · المجسّم تصوير فني تقريبي بلا وجوه · مشروع تعليمي مستقل</p>
+</div>
+
+<script src="assets/common.js?v=1797064816"></script>
+<script src="assets/hijri.js?v=1797064816"></script>
+<script>
+Hijri.load().then(()=>{const n=Hijri.next(Hijri.midday(new Date()));if(!n)return;
+ $("#od").textContent=n.days||"اليوم";$("#ou").textContent=n.days?(n.days===1?"يوم":n.days===2?"يومان":n.days<=10?"أيام":"يوماً"):"";
+ $("#ot").textContent=n.o.t;$("#odt").textContent=`${n.o.d} ${Hijri.MONTHS[n.o.m-1]} · ${Hijri.KIND[n.o.kind]}`}).catch(()=>{});
+</script>
+</html>

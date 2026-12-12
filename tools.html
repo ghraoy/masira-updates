@@ -1,0 +1,79 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064816"></script><script src="assets/hijri-core.js?v=1797064816"></script><script src="assets/mood.js?v=1797064816"></script><script src="assets/live-update.js?v=1797064816"></script><script src="assets/notices.js?v=1797064816"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أدوات المؤمن</title>
+<script>(function(d){d.classList.add("tl-page");var t="day";try{t=localStorage.getItem("theme2")||"day"}catch(e){}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="_ext/f-e860dd77c2.css">
+<link rel="stylesheet" href="assets/tools.css?v=1797064816">
+<style>
+.hello{margin:16px 4px 12px}
+.hello h1{font:700 1.8rem/1.3 var(--serif)}
+.hello p{color:var(--muted);font:500 .84rem/1.8 var(--head)}
+/* today at a glance: one panel, four lines, each opens its tool */
+.day{border-radius:24px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.day .dt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 8px 4px}
+.pill{display:inline-flex;padding:5px 11px;border-radius:99px;background:var(--cell);border:1px solid var(--edge);font:600 .76rem var(--head)}
+.pill.t{background:var(--chip);color:var(--chipT);border-color:transparent}
+.day a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:var(--cell);min-width:0}
+.day a i{width:44px;height:44px;border-radius:14px;background:center/cover;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.day a div{min-width:0}
+.day a small{display:block;font:600 .7rem var(--head);color:var(--muted)}
+.day a b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font:800 .86rem/1.45 var(--head);color:var(--accentT);overflow:hidden}
+/* each tool: picture, what it is, and what is inside it */
+.tl{display:grid;gap:12px;margin-top:6px}
+.tool{border-radius:26px;overflow:hidden}
+.tool .top{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:170px;padding:16px;color:#fff;isolation:isolate}
+.tool .top>i{position:absolute;inset:0;z-index:-2;background:center/cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tool .top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,20,28,0) 30%,rgba(6,20,28,.88))}
+.tool .top:hover>i{transform:scale(1.05)}
+.tool .top b{font:700 1.7rem/1.2 var(--serif);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.tool .top .lv{font:700 .86rem var(--head);color:#ffe2b0;text-shadow:0 1px 8px rgba(0,0,0,.7);min-height:1.2em}
+.tool .top .go{position:absolute;top:14px;left:14px;padding:7px 14px;border-radius:99px;font:800 .78rem var(--head);color:#2a1a05;background:linear-gradient(140deg,#ffe2a8,#e0a85a);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.tool .bd{padding:12px 14px 14px}
+.tool .bd p{font:500 .84rem/1.8 var(--head);color:var(--muted);margin-bottom:10px}
+.tool .bd h3{font:800 .72rem var(--head);color:var(--accentT);letter-spacing:.02em;margin-bottom:6px}
+.inl{display:flex;flex-wrap:wrap;gap:6px}
+.inl a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:var(--cell);border:1px solid var(--edge);font:700 .78rem var(--head)}
+.inl a::after{content:"←";color:var(--accentT);font-weight:800}
+.foot{margin:18px 6px;color:var(--muted);font:500 .74rem/1.8 var(--head)}
+@media (min-width:640px){.tl{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){.day{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="gl">
+  <a class="ic" href="home.html" aria-label="الرئيسية">→</a>
+  <div class="tt"><b>أدوات المؤمن</b><small>الأذان · القبلة · التسبيح · الزيارات والأدعية</small></div>
+  <a class="ic" href="calendar.html" aria-label="التقويم">۞</a>
+ </header>
+ <section class="hello"><h1>رفيقك في يومك</h1><p>أربع أدوات تحفظ اختياراتك على جهازك. ابدأ من «يومك» أدناه، أو افتح أي أداة واذهب مباشرة إلى ما تريده فيها.</p></section>
+ <h2>يومك</h2>
+ <section class="day gl" id="day"><div class="dt" id="today"></div></section>
+ <section id="daily" hidden></section>
+ <h2>الأدوات وما فيها</h2>
+ <div class="tl" id="tl"></div>
+ <p class="foot">المرجع الذي تختاره في «الأذان» يحدّد بداية الأشهر الهجرية في الموقع كله. في تطبيق أندرويد يُرفع الأذان في وقته، وتتحدّث التقاويم من الخادم بصمت.</p>
+</div>
+<script src="assets/nav2.js?v=4"></script>
+<script src="assets/hijri.js?v=1797064816"></script>
+<script src="assets/praytimes.js"></script>
+<script src="assets/tools.js?v=1797064816"></script>
+<script src="assets/daily.js?v=1797064816"></script>
+<script src="assets/nudge.js?v=1797064816" defer></script>
+<script>
+(function(){
+ const T=Tools.TOOLS, $=s=>document.querySelector(s);
+ const SUB={adhan:"الصلاة القادمة",qibla:"اتجاه القبلة",tasbih:"التسبيح",duas:"المناسبة القادمة"};
+ $("#day").insertAdjacentHTML("beforeend",T.map(x=>`<a href="${x.href}"><i style="background-image:url(${x.ic})"></i><div><small>${SUB[x.id]}</small><b data-lv="${x.id}">…</b></div></a>`).join(""));
+ $("#tl").innerHTML=T.map(x=>`<article class="tool gl"><a class="top" href="${x.href}"><i style="background-image:url(${x.ic})"></i><span class="go">افتح ←</span><b>${x.t}</b><span class="lv" data-lv="${x.id}"></span></a>
+  <div class="bd"><p>${x.ds}</p><h3>ما فيها</h3><div class="inl">${x.in.map(([t,h])=>`<a href="${/\.html/.test(h)?h:x.href+h}">${t}</a>`).join("")}</div></div></article>`).join("");
+ const fill=async()=>{const set=(id,t)=>document.querySelectorAll(`[data-lv="${id}"]`).forEach(e=>e.textContent=t),L=Tools.lines;
+  set("qibla",L.qibla());set("tasbih",L.tasbih());set("adhan",await L.adhan());set("duas",await L.duas())};
+ fill();setInterval(fill,30000);
+ Daily.mount($("#daily"));
+ Hijri.load().then(()=>{const h=Hijri.of(Hijri.midday(new Date()));let S=null;try{S=JSON.parse(localStorage.getItem("masira.adhan")||"null")}catch(e){}
+  $("#today").innerHTML=`<span class="pill t">${Tools.AR(Hijri.label(h))}</span><span class="pill">${new Intl.DateTimeFormat("ar-IQ",{weekday:"long",day:"numeric",month:"long"}).format(new Date())}</span>${S&&S.loc?`<span class="pill">📍 ${S.loc.name}</span>`:""}`}).catch(()=>{});
+})();
+</script>
+</body>
+</html>

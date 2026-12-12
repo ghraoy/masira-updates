@@ -1,0 +1,119 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064816"></script><script src="assets/hijri-core.js?v=1797064816"></script><script src="assets/mood.js?v=1797064816"></script><script src="assets/live-update.js?v=1797064816"></script><script src="assets/notices.js?v=1797064816"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الإمام الحسين (ع) — مسرى</title>
+<link rel="stylesheet" href="_ext/f-27cf2ede94.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064816">
+<style>
+/* Imam Husayn's section: his colour is green. Shown by level: map+games, then the full sira, then the sources. */
+:root{--hg:#2f8f6b;--hg2:#58b890;--hgT:#9fe0bd;--hgS:rgba(88,184,144,.16)}
+:root[data-theme="day"]{--hg:#1f6b4f;--hg2:#2f8f6b;--hgT:#17603f;--hgS:rgba(31,107,79,.1)}
+.hh{position:relative;margin-top:12px;border-radius:28px;overflow:hidden;color:#fff;isolation:isolate;border:1px solid var(--edge);box-shadow:var(--shadow)}
+.hh>i{position:absolute;inset:0;z-index:-2;background:#23483a url(media/husayn/camp.jpg) center 60%/cover;animation:hhd 26s ease-in-out infinite alternate}
+@keyframes hhd{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+.hh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,44,32,.12) 0,rgba(10,44,32,.3) 40%,rgba(8,40,29,.93) 86%)}
+.hh-in{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:min(62vh,520px);justify-content:flex-end;padding:20px 18px 16px}
+.hh .tag{padding:4px 12px;border-radius:99px;font:700 .68rem var(--head);background:rgba(255,255,255,.92);color:#1f6b4f}
+.hh small.k{font:600 .78rem var(--head);color:#cfe9dc;margin-top:6px}
+.hh h1{font:700 clamp(2.2rem,8.5vw,3.6rem)/1.2 var(--serif);margin:0}
+.hh p{font:500 .92rem/1.8 var(--head);color:rgba(255,255,255,.93);max-width:46ch}
+.hh .cta{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;font:700 .9rem var(--head);color:#fff;background:linear-gradient(140deg,#3aa37c,#1f6b4f);box-shadow:0 10px 24px rgba(20,90,62,.5),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s,box-shadow .2s}
+.hbtn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,90,62,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.hbtn:active{transform:scale(.97)}
+.hbtn.g{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hh .nt{font:500 .7rem var(--head);color:rgba(255,255,255,.78);margin-top:4px}
+/* the road: six places */
+.road{position:relative;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:12px;padding:6px 2px 4px}
+.road::-webkit-scrollbar{display:none}
+.rp{flex:1 0 104px;text-align:center}
+.rp i{display:block;height:92px;border-radius:52px 52px 14px 14px;background:#27484d center/cover;border:2px solid var(--hg2);box-shadow:0 6px 16px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rp:hover i{transform:translateY(-4px)}
+.rp b{display:block;margin-top:6px;font:700 .8rem var(--head)}
+.rp small{display:block;font:600 .64rem var(--head);color:var(--muted)}
+.rp em{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-top:-11px;position:relative;border-radius:50%;background:var(--hg);color:#fff;font:800 .62rem var(--head);font-style:normal;border:2px solid var(--paper)}
+/* the three levels as tabs (cumulative) */
+.hd{margin-top:18px;padding:8px;border-radius:26px}
+.hd .fdt button{min-height:54px;flex-direction:column;gap:1px}
+.hd .fdt button b{display:flex;align-items:center;gap:7px;font-size:.9rem}
+.hd .fdt button small{background:none;padding:0;font:600 .64rem var(--head);opacity:.85}
+.hd .fdt button[aria-selected="true"]{background:linear-gradient(140deg,var(--hg2),var(--hg));color:#fff;box-shadow:0 8px 20px rgba(20,90,62,.35)}
+.hpane{padding:12px 6px 6px;animation:fdin .4s ease}
+.hpane .ds{font:500 .9rem/1.8 var(--head);color:var(--muted);margin:0 4px 12px;max-width:62ch}
+.hpane .ds b{color:var(--hgT)}
+.hmain{position:relative;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:12px;border-radius:22px;border:1px solid var(--hg2);background:var(--hgS);transition:transform .25s,box-shadow .25s}
+.hmain:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,90,62,.22)}
+.hmain:active{transform:scale(.99)}
+.hmain>i{display:block;height:150px;border-radius:16px;background:#27484d center/cover}
+.hmain small.k{display:flex;align-items:center;gap:7px;font:700 .72rem var(--head);color:var(--hgT)}
+.hmain b{display:block;font:700 1.5rem/1.35 var(--serif);margin:2px 0}
+.hmain p{font:500 .84rem/1.75 var(--head);color:var(--muted)}
+.hmain .hbtn{margin-top:10px;padding:10px 16px;font-size:.84rem}
+.hsub{display:flex;align-items:center;gap:10px;margin:18px 4px 8px;font:700 .8rem var(--head);color:var(--hgT)}
+.hsub::after{content:"";flex:1;height:1px;background:var(--line)}
+.hpane .dcard:hover{box-shadow:0 22px 46px rgba(20,90,62,.28)}
+.hnote{margin:14px 4px 0;padding:10px 14px;border-radius:16px;font:500 .76rem/1.8 var(--head);color:var(--muted);background:var(--cell);border:1px dashed var(--line)}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pn2 a{padding:12px 14px;border-radius:18px;transition:transform .2s,border-color .2s}
+.pn2 a:hover{transform:translateY(-2px);border-color:var(--hg2)}
+.pn2 a small{display:block;font:600 .68rem var(--head);color:var(--muted)}
+.pn2 a b{font:700 1.05rem var(--serif)}
+.pn2 a:last-child{text-align:left}
+@media (max-width:560px){.hmain{grid-template-columns:1fr}.hmain>i{height:150px}.hh-in{min-height:400px}}
+@media (prefers-reduced-motion:reduce){.hh>i{animation:none}}
+</style>
+
+<div class="wrap">
+ <header class="topbar gl">
+  <a class="ic" href="home.html" aria-label="الرئيسية">→</a>
+  <div class="tt"><b>الإمام <i>الحسين (ع)</i></b><small>سيد الشهداء · ٤ – ٦١ هـ</small></div>
+  <button class="ic t" id="themeB" aria-label="تبديل الوضع">☀</button>
+ </header>
+ <div id="figbar"></div>
+
+ <section class="hh" aria-labelledby="hhT">
+  <i aria-hidden="true"></i>
+  <div class="hh-in">
+   <span class="tag">القسم النموذجي</span>
+   <small class="k">سيد الشهداء · ٤ – ٦١ هـ · المدينة وكربلاء</small>
+   <h1 id="hhT">مسيرة الإمام الحسين (ع)</h1>
+   <p>من ليلة المدينة إلى كربلاء فالشام: إحدى وثلاثون مرحلة في ستة أماكن.</p>
+   <div class="cta">
+    <a class="hbtn" href="/site/game-live/index.html" target="_blank" rel="noopener">العب المسيرة ↗</a>
+    <a class="hbtn g" href="atlas/index.html?from=site&fig=husayn">خارطة الأحداث</a>
+   </div>
+   <span class="nt">↗ اللعبة تُفتح في صفحة جديدة. وما في الأسفل يعمل داخل الموقع.</span>
+  </div>
+ </section>
+
+ <div class="road" id="road" aria-label="أماكن المسيرة الستة"></div>
+
+ <section class="hd gl" aria-label="أقسام الإمام الحسين">
+  <div class="hpane" id="hPane"></div>
+ </section>
+
+ <div class="pn2" data-lv="l">
+  <a class="gl" href="imam.html?w=hasan"><small>→ السابق</small><b>الإمام الحسن المجتبى (ع)</b></a>
+  <a class="gl" href="imam.html?w=sajjad"><small>التالي ←</small><b>الإمام زين العابدين (ع)</b></a>
+ </div>
+ <p class="note">مشروع تعليمي مستقل وغير رسمي. الصور تصوير فني تقريبي للأماكن، ولا تُصوَّر وجوه المعصومين.</p>
+</div>
+
+<script src="assets/common.js?v=1797064816"></script>
+<script>
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+mountFigBar($("#figbar"),"husayn",{tabsOnly:1});
+/* the six places of the journey, in order (as in the journey itself) */
+$("#road").innerHTML=[["المدينة","medina","البداية"],["مكّة","mecca","الخروج"],["الطريق","road","المنازل"],["كربلاء","tent","الطفّ"],["الكوفة","kufa","بعد الواقعة"],["الشام","sham","الختام"]]
+ .map(([n,im,s],i)=>`<div class="rp"><i style="background-image:url(media/husayn/${im}.jpg)" role="img" aria-label="مجسّم ${n}"></i><em>${AR(i+1)}</em><b>${n}</b><small>${s}</small></div>`).join("");
+/* what each LEVEL shows here (cumulative): عصارة = the game + الشاهد + the maps; متعلّم adds the biography and the five steps;
+   باحث adds the scanned book, the extracted text, search and the assistant */
+const GT={e:"الخارطة واللعب",l:"السيرة كاملة",r:"المصادر والتحقيق"};
+const FB={"السيرة التفصيلية":"media/story/husayn-5.jpg","الخطوات الخمس":"media/story/husayn-2.jpg","نصّ الجزء الخامس":"media/husayn/page.jpg","ابحث في الكتب":"media/study/zahra-desk.jpg","اسأل المساعد":"media/plinth/karbala.jpg"};
+/* the game and the events map are the two buttons of the hero above: not repeated in the cards */
+const HERO=x=>x.u===EXT.game||/^atlas\//.test(x.u);
+function draw(){const G=figShown("husayn").map(g=>({k:g.k,items:g.items.filter(x=>!HERO(x))})).filter(g=>g.items.length);
+ $("#hPane").innerHTML=(Depth.vis()==="r"?G:G.slice().reverse()).map((g,n)=>`<div class="hsub">${layIcon(Depth.KEYS.indexOf(g.k)+1)}${g.k==="r"&&!n?"المواضيع والتحقيق":g.k==="r"?"الكتب والمصادر":GT[g.k]}</div>
+  <div class="dgrid">${g.items.map(x=>`<a class="dcard" href="${x.u}"${x.x?' target="_blank" rel="noopener"':""}><i style="background-image:url(${x.im||FB[x.t]||"media/plinth/karbala.jpg"})"></i>${x.x?'<span class="ext" aria-hidden="true">↗</span>':""}<b>${esc(x.t)}</b><small>${esc(x.s||"")}${x.x?" · صفحة جديدة":""}</small></a>`).join("")}</div>`).join("")}
+draw();addEventListener("depthchange",draw);
+</script>
+</html>

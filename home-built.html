@@ -1,0 +1,223 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<title>خيط الـ250</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<style>
+/* Layout: a mobile-first app. Header, swipeable station cards, a draggable timeline, flip cards, a daily challenge and a map tile; each station opens as a full sheet. */
+:root{color-scheme:dark;--bg:#070d1a;--bg2:#0d1730;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16);--text:#f3f6fb;--muted:#9fb0c9;--teal:#3ad1c3;--gold:#f0c674;--rose:#ff7a8a;
+ --head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;direction:rtl;background:radial-gradient(120% 60% at 80% 0%,#15305a 0%,var(--bg) 55%) fixed,var(--bg);color:var(--text);font:400 16px/1.7 var(--body);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.gl{background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.3)}
+.app{max-width:1100px;margin-inline:auto;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.app>*{min-width:0}
+
+/* Header */
+.head{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:url(media/narrator/narrator.jpg) center 20%/cover;border:2px solid var(--teal)}
+.hi small{display:block;color:var(--muted);font:500 .8rem var(--head)}
+.hi b{font:800 1.15rem var(--head)}
+.ring{margin-inline-start:auto;position:relative;width:52px;height:52px}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:700 .8rem var(--head)}
+.hero h1{font:800 clamp(1.7rem,6vw,2.6rem)/1.25 var(--head)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{color:var(--muted);margin-top:6px;max-width:34em}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sec h2{font:800 1.2rem var(--head)}
+.sec small{color:var(--muted);font:500 .8rem var(--head)}
+
+/* Station carousel */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.st{flex:0 0 min(78vw,340px);scroll-snap-align:center;border-radius:26px;overflow:hidden;position:relative;aspect-ratio:3/4;text-align:start;transform-style:preserve-3d;transition:transform .25s}
+.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.st:hover img{transform:scale(1.05)}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,13,26,.95) 6%,rgba(7,13,26,.1) 55%,transparent)}
+.st .chip{position:absolute;top:12px;right:12px;z-index:2;padding:4px 11px;border-radius:99px;font:600 .78rem var(--head)}
+.st .done{position:absolute;top:12px;left:12px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#05221f;font-weight:800}
+.st .info{position:absolute;inset:auto 12px 12px;z-index:2;padding:12px 14px;border-radius:18px;display:grid;gap:2px}
+.st .info small{color:var(--teal);font:600 .78rem var(--head)}
+.st .info b{font:800 1.35rem var(--head)}
+.st .info span{color:var(--muted);font-size:.86rem}
+
+/* Bento grid */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{border-radius:24px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.t-time{grid-column:span 6}.t-flip{grid-column:span 3}.t-daily{grid-column:span 3}.t-map{grid-column:span 6}
+.tile .k{font:600 .78rem var(--head);color:var(--teal);letter-spacing:.04em}
+.tile h3{font:800 1.15rem var(--head)}
+
+/* Timeline */
+.tl{position:relative;padding-top:6px}
+.track{position:relative;height:42px;border-radius:14px;background:rgba(0,0,0,.25);overflow:hidden;touch-action:none;cursor:grab}
+.seg{position:absolute;top:0;bottom:0;border-inline-start:1px solid rgba(255,255,255,.12);display:grid;place-items:center;font:600 .66rem var(--head);color:var(--muted);overflow:hidden}
+.seg.on{background:linear-gradient(180deg,rgba(58,209,195,.35),rgba(58,209,195,.12));color:var(--text)}
+.knob{position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px var(--gold);pointer-events:none}
+.yr{display:flex;justify-content:space-between;font:500 .72rem var(--head);color:var(--muted);margin-top:4px}
+.now{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;border-radius:18px;padding:12px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.now .yrb{font:800 1.6rem var(--head);color:var(--gold);min-width:3.2em;text-align:center;line-height:1.1}
+.now .yrb small{display:block;font:500 .7rem var(--head);color:var(--muted)}
+.now b{font:700 1.05rem var(--head)}
+.now p{color:var(--muted);font-size:.9rem}
+
+/* Flip cards */
+.flip{perspective:900px;height:190px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.card.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:14px;display:grid;align-content:center;gap:6px;text-align:center;border:1px solid var(--edge)}
+.front{background:linear-gradient(140deg,rgba(58,209,195,.28),rgba(58,209,195,.05))}
+.front b{font:800 1.25rem var(--head)}
+.front small{color:var(--muted);font:500 .78rem var(--head)}
+.back{transform:rotateY(180deg);background:linear-gradient(140deg,rgba(240,198,116,.22),rgba(240,198,116,.04));font-size:.92rem}
+.back small{color:var(--muted);font:500 .74rem var(--head)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav button{width:34px;height:34px;border-radius:11px;border:1px solid var(--edge);background:var(--glass);font-weight:700}
+.nav span{font:600 .8rem var(--head);color:var(--muted)}
+
+/* Daily challenge */
+.q{font:600 1rem/1.7 var(--head)}
+.op{display:block;width:100%;text-align:start;border:1px solid var(--edge);background:var(--glass);border-radius:14px;padding:9px 12px;margin-bottom:7px;transition:border-color .2s,background .2s}
+.op:hover{border-color:var(--teal)}
+.op.ok{border-color:var(--teal);background:rgba(58,209,195,.18)}
+.op.no{border-color:var(--rose);background:rgba(255,122,138,.12)}
+.why{font-size:.88rem;color:#dfe6f2}
+.why b{color:var(--teal)}
+.ref{font:500 .74rem var(--head);color:var(--muted)}
+
+/* Map tile */
+.maptile{position:relative;border-radius:24px;overflow:hidden;min-height:200px;display:grid;align-content:end;padding:16px;background:#0d1a33}
+.maptile svg{position:absolute;inset:0;width:100%;height:100%}
+.maptile .land{fill:#d7bd8c;stroke:rgba(0,0,0,.2);stroke-width:1;vector-effect:non-scaling-stroke}
+.maptile .rt{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;animation:dash 2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.maptile .pt{fill:var(--teal);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.maptile .cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#63e8db,#2bb3a7);color:#04211e;border-radius:14px;padding:9px 18px;font:700 .95rem var(--head);box-shadow:0 10px 24px rgba(58,209,195,.28)}
+.btn2{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--edge);background:var(--glass);border-radius:14px;padding:8px 16px;font:600 .9rem var(--head)}
+
+/* Station sheet */
+.sheet{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--bg);transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.cover{position:relative;height:min(56vh,460px);overflow:hidden}
+.cover img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transition:transform .15s}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,transparent 55%)}
+.cover .back{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top,0px));right:16px;width:42px;height:42px;border-radius:14px;font-weight:800}
+.cover .title{position:absolute;z-index:2;inset:auto 16px 10px}
+.cover .title small{color:var(--teal);font:600 .85rem var(--head)}
+.cover .title h2{font:800 clamp(1.8rem,7vw,2.6rem) var(--head)}
+.body{max-width:760px;margin-inline:auto;padding:0 16px 40px;display:grid;gap:14px}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06);position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:3;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs button{flex:1;padding:8px 6px;border-radius:12px;font:600 .9rem var(--head);color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:var(--text)}
+.pane{border-radius:22px;padding:16px;display:grid;gap:12px}
+.beat{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.beat i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(58,209,195,.18);color:var(--teal);font:800 .85rem var(--head);font-style:normal}
+.beat p{font-size:1.02rem}
+.beat.dim{opacity:.35}
+.sum{display:grid;gap:10px}
+.sum div{border-radius:16px;padding:12px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.sum small{color:var(--gold);font:600 .78rem var(--head)}
+.sum b{display:block;font:800 1.1rem var(--head)}
+@media (min-width:820px){.t-time{grid-column:span 4}.t-daily{grid-column:span 2;grid-row:span 2}.t-flip{grid-column:span 2}.t-map{grid-column:span 2}.st{flex-basis:300px}}
+@media (max-width:520px){.t-flip,.t-daily{grid-column:span 6}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+ <header class="head">
+  <div class="av" role="img" aria-label="الراوي"></div>
+  <div class="hi"><small>رحلة في كتاب «إنسان بعمر 250 سنة»</small><b>خيط الـ250</b></div>
+  <div class="ring" title="تقدمك"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle id="ringC" cx="26" cy="26" r="22" fill="none" stroke="#3ad1c3" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><span id="ringT">0/4</span></div>
+ </header>
+
+ <section class="hero"><h1>مئتان وخمسون عاماً <em>في خيط واحد</em></h1><p>اسحب بين المحطات، وحرّك الخيط الزمني، واقلب بطاقات المعرفة، وأجب عن تحدي اليوم.</p></section>
+
+ <section><div class="sec"><h2>المحطات</h2><small>اسحب للتنقل</small></div><div class="rail" id="rail"></div></section>
+
+ <section class="bento">
+  <div class="tile gl t-time"><span class="k">الخيط الزمني</span><h3>اسحب على الخيط</h3><div class="tl"><div class="track" id="track"><div class="knob" id="knob"></div></div><div class="yr"><span>11 هـ</span><span>260 هـ</span></div></div><div class="now" id="now"></div></div>
+  <div class="tile gl t-daily"><span class="k">تحدي اليوم</span><div id="daily"></div></div>
+  <div class="tile gl t-flip"><span class="k">بطاقات المعرفة</span><div class="flip"><div class="card" id="fc" tabindex="0" role="button" aria-label="اقلب البطاقة"><div class="face front" id="ff"></div><div class="face back" id="fb"></div></div></div><div class="nav"><button id="fp" aria-label="السابقة">›</button><span id="fn"></span><button id="fx" aria-label="التالية">‹</button></div></div>
+  <a class="tile t-map maptile" href="slider.html"><svg id="mini" viewBox="210 120 700 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="cta gl"><div><span class="k">مدن المسير</span><h3>من المدينة إلى سامراء</h3></div><span class="btn">افتح</span></div></a>
+ </section>
+</div>
+
+<article class="sheet" id="sheet" aria-live="polite"></article>
+
+<script src="land.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const ST=[
+ {id:"ali",city:"المدينة",y:"11 هـ",t:"بداية المسيرة",img:"medina",s:"الإمام علي",
+  story:["بعد رحيل النبي، يبدأ ما يسميه الكتاب مرحلة السكوت والتعاون.","يرى الكتاب أن المجتمع الإسلامي كان فتياً ومحاطاً بالأخطار، فقدّم الإمام حفظه.","في الشورى، أجاب الإمام بأنه يعمل بكتاب الله وسنة النبي، ولو خسر الحكم بذلك.","امتدت هذه المرحلة نحو خمس وعشرين سنة، حتى تولى الإمام الخلافة سنة 35 هـ."],
+  sum:[["قبل","مجتمع فتي"],["الموقف","السكوت والتعاون"],["المدة","25 سنة"]],
+  q:{q:"ما المرحلة الأولى من مسيرة الإمامة بحسب الكتاب؟",o:["مرحلة الحكم","مرحلة السكوت والتعاون","مرحلة الصلح"],a:1,w:"كان المجتمع الإسلامي فتياً ومحاطاً بالأخطار، فقدّم الإمام حفظه.",p:"ص 68–69"}},
+ {id:"hasan",city:"الكوفة",y:"41 هـ",t:"أعظم هدنة",img:"kufa",s:"الإمام الحسن",
+  story:["الكوفة، سنة إحدى وأربعين. الجيش منهك، والآراء منقسمة.","يذكر الكتاب أن الخصم امتلك المال والإعلام، وأن النصر العسكري لم يكن ممكناً.","يصف الكتاب الصلح بأنه صلح مفروض، ويذكر أن كثيرين اعترضوا عليه.","ويرى أن الصلح حفظ بقاء أهل البيت وأصحابهم للمراحل اللاحقة."],
+  sum:[["الظرف","جيش منهك"],["القرار","صلح مفروض"],["الأثر","حفظ الجماعة"]],
+  q:{q:"كيف يصف الكتاب صلح الإمام الحسن؟",o:["اختيار بلا ضغوط","صلح مفروض","نهاية الدعوة"],a:1,w:"كانت للصلح عوامله، ولم يكن تفاديه ممكناً بحسب الكتاب.",p:"ص 130 و136"}},
+ {id:"rida",city:"مرو",y:"201 هـ",t:"ولاية العهد",img:"merv",s:"الإمام الرضا",full:"rida.html",
+  story:["يدعو المأمون الإمام الرضا من المدينة إلى خراسان، فيُظهر الإمام كراهيته للرحلة عند الوداع.","في مرو، يعرض المأمون ولاية العهد، فيرفضها الإمام صراحة.","يقبل تحت التهديد بشرط ألا يتدخل في شؤون الحكم.","يرى الكتاب أن هذا الشرط أفشل خطة المأمون، وأتاح للإمام منبراً لنشر فكر الإمامة."],
+  sum:[["الخطة","احتواء المعارضة"],["القرار","قبول بشرط"],["الأثر","منبر جديد"]],
+  q:{q:"ما الشرط الذي ذكره الكتاب لقبول ولاية العهد؟",o:["قيادة الجيش","عدم التدخل في شؤون الحكم","تولي الخلافة فوراً"],a:1,w:"قبل الإمام تحت الضغط، واشترط ألا يتدخل في الحكم.",p:"ص 343–344"}},
+ {id:"end",city:"سامراء",y:"260 هـ",t:"الخيط الكامل",img:"samarra",s:"الإمام الهادي والإمام العسكري",
+  story:["في سامراء، ينتهي الخيط سنة مئتين وستين للهجرة.","يعرض الكتاب مواجهة الإمامين للسلطة، وانتشار الشيعة في العالم الإسلامي.","ويرى الكتاب حياة الأئمة كلها مسيرة واحدة، كأنها حياة إنسان عاش 250 سنة."],
+  sum:[["البداية","11 هـ"],["النهاية","260 هـ"],["الفكرة","إنسان واحد"]],
+  q:{q:"ما الفكرة المركزية في الكتاب؟",o:["سير منفصلة لكل إمام","مسيرة واحدة متصلة الهدف","تاريخ الخلفاء"],a:1,w:"يقرأ الكتاب حياة الأئمة كأنها إنسان واحد عاش 250 سنة.",p:"ص 6–9"}}
+];
+const ERA=[["الإمام علي",11,40],["الإمام الحسن",40,50],["الإمام الحسين",50,61],["الإمام السجاد",61,95],["الإمام الباقر",95,114],["الإمام الصادق",114,148],["الإمام الكاظم",148,183],["الإمام الرضا",183,203],["الإمام الجواد",203,220],["الإمام الهادي",220,254],["الإمام العسكري",254,260]];
+const ERA_NOTE=["مدرسة الإمام علي، والسكوت والتعاون، ثم مرحلة الخلافة.","أعظم هدنة في التاريخ، وصراع الحق والباطل.","مخاطر المرحلة، وأهداف ثورة الإمام الحسين.","الظروف بعد كربلاء، وتحذير الخواص من الدنيا.","مرحلة البناء الفكري، والمواجهة الثقافية.","الدعوة إلى الإمامة، والمواجهة السياسية.","ظروف تولي الإمامة، ومواجهة هارون.","ولاية العهد، وخطة مواجهة المأمون.","الإمام الجواد، وبداية مرحلة جديدة.","مواجهة السلطة، وانتشار الشيعة في العالم.","نهاية المسيرة الظاهرة، ثم عصر الغيبة."];
+const CARDS=[["السكوت والتعاون","المرحلة الأولى","يسمي الكتاب السنوات الأولى بعد النبي مرحلة السكوت والتعاون، ويرى أن هدفها حفظ المجتمع الفتي.","ص 68"],["المراحل الأربع","مسيرة الإمامة","السكوت والتعاون، ثم الحكم، ثم العمل قصير المدى بعد الصلح، ثم البرنامج بعيد المدى.","ص 68–71"],["الصلح المفروض","الإمام الحسن","يرى الكتاب أن الصلح كانت له عوامله، ولم يكن تفاديه ممكناً.","ص 130 و136"],["القبول بشرط","الإمام الرضا","قبل الإمام ولاية العهد تحت التهديد، بشرط ألا يتدخل في شؤون الحكم.","ص 343–344"],["الإنسان الواحد","فكرة الكتاب","يقرأ الكتاب حياة الأئمة من 11 إلى 260 هـ كأنها حياة إنسان واحد.","ص 6–9"]];
+const st={get(){try{return JSON.parse(localStorage.getItem("h250"))||{}}catch(e){return{}}},set(v){try{localStorage.setItem("h250",JSON.stringify(v))}catch(e){}}};
+let S=Object.assign({done:{}},st.get());
+
+function ring(){const n=Object.keys(S.done).length;$("#ringC").setAttribute("stroke-dashoffset",138.2*(1-n/4));$("#ringT").textContent=`${n}/4`;st.set(S)}
+function rail(){$("#rail").innerHTML=ST.map((s,i)=>`<button class="st" data-i="${i}" aria-label="${s.t}"><img src="media/diorama/${s.img}.jpg" alt=""><span class="chip gl">${s.y}</span>${S.done[s.id]?'<span class="done">✓</span>':""}<span class="info gl"><small>المحطة ${i+1} · ${s.city}</small><b>${s.t}</b><span>${s.s}</span></span></button>`).join("");
+ document.querySelectorAll(".st").forEach(b=>{b.onclick=()=>open(+b.dataset.i);b.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`};b.onpointerleave=()=>b.style.transform=""})}
+
+/* Timeline */
+const Y0=11,Y1=260,pct=y=>(y-Y0)/(Y1-Y0)*100;
+function tl(){$("#track").insertAdjacentHTML("afterbegin",ERA.map((e,i)=>`<div class="seg" data-i="${i}" style="right:${pct(e[1])}%;width:${pct(e[2])-pct(e[1])}%">${e[2]-e[1]>=29?e[0].replace("الإمام ",""):""}</div>`).join(""));
+ const tr=$("#track");let drag=false;const set=y=>{y=Math.round(Math.max(Y0,Math.min(Y1,y)));const i=ERA.findIndex(e=>y>=e[1]&&y<e[2]),k=i<0?ERA.length-1:i;$("#knob").style.right=`calc(${pct(y)}% - 2px)`;document.querySelectorAll(".seg").forEach(s=>s.classList.toggle("on",+s.dataset.i===k));
+  $("#now").innerHTML=`<div class="yrb">${y}<small>هـ</small></div><div><b>${ERA[k][0]}</b><p>${ERA_NOTE[k]}</p></div>`};
+ const at=e=>{const r=tr.getBoundingClientRect();return Y0+(r.right-e.clientX)/r.width*(Y1-Y0)};
+ tr.onpointerdown=e=>{drag=true;tr.setPointerCapture(e.pointerId);set(at(e))};tr.onpointermove=e=>{if(drag)set(at(e))};tr.onpointerup=()=>drag=false;set(41)}
+
+/* Flip cards */
+let fi=0;function flip(){const c=CARDS[fi];$("#fc").classList.remove("on");$("#ff").innerHTML=`<small>${c[1]}</small><b>${c[0]}</b><small>اضغط لتقلب البطاقة</small>`;$("#fb").innerHTML=`<p>${c[2]}</p><small>إنسان بعمر 250 سنة، ${c[3]}</small>`;$("#fn").textContent=`${fi+1} من ${CARDS.length}`}
+$("#fc").onclick=()=>$("#fc").classList.toggle("on");$("#fc").onkeydown=e=>{if(e.key==="Enter")$("#fc").classList.toggle("on")};
+$("#fx").onclick=()=>{fi=(fi+1)%CARDS.length;flip()};$("#fp").onclick=()=>{fi=(fi-1+CARDS.length)%CARDS.length;flip()};
+
+/* Daily challenge rotates by day */
+function quiz(el,q,done){el.innerHTML=`<p class="q">${q.q}</p><div>${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join("")}</div><p class="why" hidden></p><p class="ref">إنسان بعمر 250 سنة، ${q.p}</p>`;
+ el.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;el.querySelectorAll(".op").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add("ok")});if(k!==q.a)b.classList.add("no");const w=el.querySelector(".why");w.hidden=false;w.innerHTML=`<b>${k===q.a?"صحيح. ":"الجواب الصحيح: "+q.o[q.a]+". "}</b>${q.w}`;if(k===q.a&&done)done()})}
+function daily(){const d=Math.floor(Date.now()/864e5)%ST.length;quiz($("#daily"),ST[d].q)}
+
+/* Mini map */
+function mini(){const KX=25,KY=KX/Math.cos(Math.PI/6),P=(lo,la)=>[(lo-28)*KX,(43-la)*KY],pts=[[39.6,24.47],[44.4,32.03],[43.87,34.2],[61.83,37.66]].map(p=>P(...p));let r="";for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];r+=`<path class="rt" d="M${a} Q${(a[0]+b[0])/2} ${Math.min(a[1],b[1])-50} ${b}"/>`}
+ $("#mini").innerHTML=`<path class="land" d="${LAND.d}"/>${r}${pts.map(p=>`<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="7"/>`).join("")}`}
+
+/* Station sheet */
+let cur=0;
+function open(i){cur=i;const s=ST[i];$("#sheet").innerHTML=`<div class="cover"><img id="cimg" src="media/diorama/${s.img}.jpg" alt=""><button class="back gl" id="cl" aria-label="رجوع">→</button><div class="title"><small>المحطة ${i+1} · ${s.city} · ${s.y}</small><h2>${s.t}</h2></div></div><div class="body"><div class="tabs" role="group" aria-label="أقسام المحطة"><button data-t="story" aria-pressed="true">القصة</button><button data-t="sum" aria-pressed="false">الخلاصة</button><button data-t="q" aria-pressed="false">التحدي</button>${s.full?'<button data-t="comic" aria-pressed="false">المصورة</button>':""}</div><div class="pane gl" id="pane"></div><div style="display:flex;gap:8px;flex-wrap:wrap">${i<ST.length-1?'<button class="btn" id="nx">المحطة التالية</button>':""}<a class="btn2" href="slider.html#${s.id}">على الخريطة</a></div></div>`;
+ $("#sheet").classList.add("on");$("#sheet").scrollTop=0;document.body.style.overflow="hidden";$("#cl").onclick=close;if($("#nx"))$("#nx").onclick=()=>open(i+1);
+ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="comic"){location.href=s.full;return}document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));pane(b.dataset.t)});pane("story");
+ $("#sheet").onscroll=()=>{const y=$("#sheet").scrollTop;$("#cimg").style.transform=`translateY(${y*.35}px) scale(${1+y/2000})`}}
+function pane(t){const s=ST[cur],p=$("#pane");
+ if(t==="story"){let k=0;const draw=()=>{p.innerHTML=s.story.map((x,j)=>`<div class="beat ${j>k?"dim":""}"><i>${j+1}</i><p>${x}</p></div>`).join("")+(k<s.story.length-1?'<button class="btn" id="more">التالي</button>':'<button class="btn" id="toq">إلى التحدي</button>');if($("#more"))$("#more").onclick=()=>{k++;draw()};if($("#toq"))$("#toq").onclick=()=>document.querySelector('.tabs [data-t="q"]').click()};draw()}
+ if(t==="sum")p.innerHTML=`<div class="sum">${s.sum.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join("")}</div><p class="ref">ملخص من إنسان بعمر 250 سنة</p>`;
+ if(t==="q")quiz(p,s.q,()=>{S.done[s.id]=1;ring();rail()})}
+function close(){$("#sheet").classList.remove("on");document.body.style.overflow=""}
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+ring();rail();tl();flip();daily();mini();
+const hi=ST.findIndex(x=>"#"+x.id===location.hash);if(hi>=0)open(hi);
+</script>
+</html>

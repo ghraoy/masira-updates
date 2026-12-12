@@ -1,0 +1,85 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064816"></script><script src="assets/hijri-core.js?v=1797064816"></script><script src="assets/mood.js?v=1797064816"></script><script src="assets/live-update.js?v=1797064816"></script><script src="assets/notices.js?v=1797064816"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القبلة</title>
+<script>(function(d){d.classList.add("tl-page");var t="day";try{t=localStorage.getItem("theme2")||"day"}catch(e){}d.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<link rel="stylesheet" href="assets/tools.css?v=1797064816">
+<style>
+.hero{position:relative;margin-top:12px;border-radius:28px;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;isolation:isolate}
+.hero>i{position:absolute;inset:0;z-index:-2;background:url(media/tools/qibla.jpg) center 40%/cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,20,28,.1),rgba(6,20,28,.92))}
+.hero b{font:800 2.4rem/1 var(--head);color:var(--gold)}
+.hero span{font:600 .86rem var(--head);color:rgba(255,255,255,.9);margin-top:6px}
+.dialw{display:grid;place-items:center;margin:22px 0 6px}
+.dial{position:relative;width:min(300px,78vw);aspect-ratio:1}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .25s ease-out}
+.dial .ka{position:absolute;inset:0;transition:transform .25s ease-out}
+.dial .ka i{position:absolute;top:-6%;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:16px;background:#151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='9' width='28' height='24' rx='2' fill='%23111'/%3E%3Crect x='6' y='14' width='28' height='4' fill='%23E0A85A'/%3E%3C/svg%3E") center/80% no-repeat;border:2px solid var(--gold);box-shadow:0 0 0 0 rgba(224,168,90,.6)}
+.dial.on .ka i{animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 14px rgba(224,168,90,0)}}
+.dial .me{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(31,162,166,.25)}
+.dial .up{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border:9px solid transparent;border-bottom:14px solid var(--text);opacity:.85}
+.state{text-align:center;font:700 .95rem var(--head);min-height:1.6em}
+.state.ok{color:var(--gold)}
+.box{border-radius:22px;padding:14px 16px;margin-top:14px}
+.box p{font:500 .84rem/1.9 var(--head);color:var(--text)}
+.box p small{color:var(--muted)}
+.btn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:16px;background:var(--teal);color:var(--onTeal);font:800 .92rem var(--head)}
+.btn.g{background:var(--cell);color:var(--text);border:1px solid var(--edge)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="gl">
+  <a class="ic" href="tools.html" aria-label="أدوات المؤمن">→</a>
+  <div class="tt"><b>القبلة</b><small id="sub">…</small></div>
+  <a class="ic" href="adhan.html" aria-label="المكان والمواقيت">📍</a>
+ </header>
+ <section class="hero"><i></i><b id="deg">—</b><span id="km"></span></section>
+ <div class="dialw"><div class="dial" id="dial" role="img" aria-label="بوصلة القبلة">
+  <span class="up" aria-hidden="true"></span>
+  <svg viewBox="0 0 200 200" id="rose" aria-hidden="true" style="color:var(--text)">
+   <circle cx="100" cy="100" r="96" style="fill:var(--dial);stroke:var(--line)"/>
+   <circle cx="100" cy="100" r="70" fill="none" style="stroke:var(--line)"/>
+   <g id="ticks"></g>
+   <text x="100" y="24" text-anchor="middle" style="fill:var(--gold)" font-size="15" font-weight="800" font-family="Alexandria">ش</text>
+   <text x="100" y="186" text-anchor="middle" style="fill:var(--text)" font-size="13" font-family="Alexandria">ج</text>
+   <text x="183" y="105" text-anchor="middle" style="fill:var(--text)" font-size="13" font-family="Alexandria">ق</text>
+   <text x="17" y="105" text-anchor="middle" style="fill:var(--text)" font-size="13" font-family="Alexandria">غ</text>
+  </svg>
+  <div class="ka" id="ka"><i></i></div>
+  <span class="me" aria-hidden="true"></span>
+ </div></div>
+ <p class="state" id="state"></p>
+ <div class="box gl" id="help"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="assets/tools.js?v=1797064816"></script>
+<script src="assets/nudge.js?v=1797064816" defer></script>
+<script>
+const $=s=>document.querySelector(s),AR=Tools.AR;
+let S=null;try{S=JSON.parse(localStorage.getItem("masira.adhan")||"null")}catch(e){}
+$("#ticks").innerHTML=Array.from({length:72},(_,i)=>{const a=i*5,l=i%6?6:12;return `<line x1="100" y1="${6}" x2="100" y2="${6+l}" stroke="currentColor" stroke-opacity="${i%6?.3:.7}" stroke-width="${i%18?1:2}" transform="rotate(${a} 100 100)"/>`}).join("");
+if(!S||!S.loc){$("#sub").textContent="حدّد مكانك أولاً";$("#help").innerHTML=`<p>القبلة تُحسب من مكانك. اختر مدينتك أو موقعك في صفحة الأذان.</p><a class="btn" href="adhan.html">اختر مكانك</a>`}
+else{
+ const q=Tools.qibla(S.loc.lat,S.loc.lng),B=q.bearing;
+ $("#sub").textContent=S.loc.name;
+ $("#deg").textContent=`${AR(B.toFixed(1))}°`;
+ $("#km").textContent=`اتجاه الكعبة المشرّفة من ${S.loc.name}، من الشمال باتجاه عقارب الساعة · المسافة ${AR(Math.round(q.km).toLocaleString("en"))} كم`;
+ // without a compass: north up, the Kaaba at its angle
+ const draw=h=>{$("#rose").style.transform=`rotate(${-h}deg)`;$("#ka").style.transform=`rotate(${B-h}deg)`;
+  const off=((B-h)%360+540)%360-180,ok=Math.abs(off)<4;$("#dial").classList.toggle("on",ok);
+  $("#state").className="state"+(ok?" ok":"");$("#state").textContent=ok?"أنت باتجاه القبلة":`أدِر الهاتف ${off>0?"يميناً":"يساراً"} ${AR(Math.round(Math.abs(off)))}°`;
+  if(ok&&!draw.v){draw.v=1;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}if(!ok)draw.v=0};
+ draw(0);$("#state").textContent="";
+ $("#help").innerHTML=`<p>ضع الهاتف مستوياً وبعيداً عن المعادن، وأدِره حتى يتوهّج رمز الكعبة في أعلى الدائرة.<br><small>إن لم تتحرّك البوصلة فجهازك أو المتصفّح لا يعطي اتجاه الشمال؛ وجّه علامة «ش» إلى الشمال، فالكعبة حيث رمزها.</small></p><button class="btn" id="go">شغّل البوصلة</button>`;
+ let live=false;
+ const onOri=e=>{let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
+  if(!live){live=true;$("#go").textContent="البوصلة تعمل";$("#go").className="btn g"}draw(h)};
+ $("#go").onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+  window.addEventListener("deviceorientationabsolute",onOri);window.addEventListener("deviceorientation",onOri);
+  setTimeout(()=>{if(!live){const t=$("#toast");t.textContent="لا تصل قراءة البوصلة هنا؛ استعمل علامة الشمال، أو افتح الأداة في التطبيق.";t.hidden=false;setTimeout(()=>t.hidden=true,4200)}},2500)};
+}
+</script>
+</body>
+</html>

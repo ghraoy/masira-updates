@@ -1,0 +1,162 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064815"></script><script src="assets/hijri-core.js?v=1797064815"></script><script src="assets/mood.js?v=1797064815"></script><script src="assets/live-update.js?v=1797064815"></script><script src="assets/notices.js?v=1797064815"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مساعد مسرى</title>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064815">
+<style>
+body{display:flex;flex-direction:column;min-height:100vh}
+.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.intro{margin-top:14px;padding:18px;border-radius:24px;text-align:center}
+.intro .mark{width:54px;height:54px;margin:0 auto 8px;border-radius:18px;display:grid;place-items:center;font-size:26px;background:linear-gradient(140deg,var(--gold),var(--teal));color:#fff}
+.intro h1{font:800 1.3rem var(--head)}
+.intro p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.sugg button{padding:7px 12px;border-radius:14px;font:600 .8rem var(--head);background:var(--chip);color:var(--chipT)}
+.chat{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-bottom:110px}
+.msg{max-width:92%;padding:12px 16px;border-radius:20px;white-space:pre-wrap;font-size:.96rem;line-height:1.95}
+.msg.u{align-self:flex-start;background:var(--teal);color:#fff;border-bottom-left-radius:6px}
+.msg.a{align-self:stretch;border-bottom-right-radius:6px}
+.msg.a .st{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.msg.a .st span{font:600 .7rem var(--head);padding:2px 9px;border-radius:99px;background:var(--cell);color:var(--muted)}
+.msg.a .st span.on{color:var(--chipT);background:var(--chip)}
+.msg.a h3{font:800 .95rem var(--head);margin:.4em 0 .2em}
+.msg.a .refs{margin-top:8px;padding-top:8px;border-top:1px dashed var(--edge);display:flex;flex-wrap:wrap;gap:4px;align-items:center;font:600 .72rem var(--head);color:var(--muted)}
+.think{display:inline-flex;gap:4px;align-items:center;color:var(--muted);font:600 .82rem var(--head)}
+.think i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:b 1.2s infinite}
+.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}
+@keyframes b{50%{opacity:.25;transform:translateY(-3px)}}
+.box{position:fixed;left:0;right:0;bottom:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));z-index:20}
+.box form{max-width:860px;margin:0 auto;display:flex;gap:8px;align-items:flex-end;padding:6px;border-radius:22px}
+.box textarea{flex:1;min-height:44px;max-height:140px;resize:none;border:0;background:none;padding:10px;font:500 1rem/1.6 var(--body);color:var(--text);outline:none}
+.box textarea::placeholder{color:var(--muted)}
+.box .send{width:46px;height:46px;border-radius:16px;background:var(--teal);color:#fff;font-size:20px;display:grid;place-items:center}
+.box .send.stop{background:#a8504f}
+.mode{display:flex;gap:6px;justify-content:center;margin:6px auto 0;max-width:860px;font:600 .7rem var(--head);color:var(--muted)}
+.mode label{display:flex;gap:4px;align-items:center;cursor:pointer}
+.off{margin-top:12px;padding:14px;border-radius:18px;text-align:center;font-size:.9rem}
+
+.sugg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px!important;text-align:start}
+.sugg button{display:flex!important;gap:10px;align-items:center;padding:12px 14px!important;border-radius:18px!important;font:600 .84rem/1.5 var(--head)!important;color:var(--text)!important;text-align:start}
+.sugg button i{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:var(--chip);color:var(--chipT)}
+.sugg button em{margin-inline-start:auto;font-style:normal;color:var(--acc2)}
+.intro h1{font:700 1.6rem/1.4 var(--serif)!important}
+</style>
+
+<div class="wrap wrap">
+ <header class="topbar gl">
+  <a class="ic" href="home.html" aria-label="الرئيسية">→</a>
+  <div class="tt"><b>مساعد <i>المسير</i></b><small>يجيب من الكتب الثلاثة فقط، مع الصفحات</small></div>
+  <a class="ic" href="library.html" aria-label="المكتبة">📚</a>
+  <button class="ic t" id="themeB" aria-label="تبديل الوضع">☀</button>
+ </header>
+ <section class="intro gl" id="intro">
+  <div class="mark">✦</div>
+  <h1>اسأل عن أي حدث أو موقف في مسيرة المعصومين</h1>
+  <p>يبحث المساعد في «أعلام الهداية» (14 جزءاً)، وكتاب الشهيد الصدر، و«إنسان بعمر 250 سنة»، ثم يجيب بالعربية ويذكر الصفحة لكل معلومة. يفهم السياق، فيمكنك أن تتابع بسؤال بعد سؤال.</p>
+  <div class="sugg" id="sugg"></div>
+ </section>
+ <div class="chat" id="chat"></div>
+</div>
+<div class="box">
+ <form class="gl" id="f"><textarea id="t" rows="1" placeholder="اكتب سؤالك… مثلاً: لماذا قبل الإمام الرضا ولاية العهد؟"></textarea><button class="send" id="send" type="submit" aria-label="إرسال">↑</button></form>
+ <div class="mode"><label><input type="checkbox" id="deep"> إجابة معمّقة (أبطأ وأدق)</label></div>
+</div>
+
+<script src="assets/common.js?v=1797064815"></script>
+<script src="assets/search.js?v=1797064815"></script>
+<script>
+const SUGG=["لماذا صالح الإمام الحسن معاوية؟","ما معنى «أخلاقية الهزيمة» عند الشهيد الصدر؟","كيف تعامل الإمام الرضا مع ولاية العهد؟","ما المراحل الثلاث لحياة الأئمة عند الصدر، والأربع عند الخامنئي؟","ماذا فعل الإمام السجاد بعد كربلاء؟","ما هي الغيبة الصغرى والسفراء الأربعة؟"];
+const SIC=["☮","✎","♛","◔","☾","✦"];$("#sugg").innerHTML=SUGG.map((s,i)=>`<button class="gl tilt"><i>${SIC[i%6]}</i><span>${s}</span><em>←</em></button>`).join("");
+$("#sugg").onclick=e=>{const b=e.target.closest("button");if(b){$("#t").value=b.textContent;ask()}};
+const turns=[];let ctl=null,sample=null,busy=false;
+const RULES=`أنت «مساعد مسرى»، باحث متخصص في سيرة النبي (ص) والأئمة الاثني عشر (ع) والسيدة الزهراء (ع).
+مصادرك الوحيدة: ثلاثة كتب تصل إليها بالأداتين search_books و read_page:
+1) «أعلام الهداية» (المجمع العالمي لأهل البيت، 14 جزءاً، المعرّفات aalam01…aalam14: 01 النبي، 02 علي، 03 الزهراء، 04 الحسن، 05 الحسين، 06 السجاد، 07 الباقر، 08 الصادق، 09 الكاظم، 10 الرضا، 11 الجواد، 12 الهادي، 13 العسكري، 14 المهدي) — للوقائع والتفاصيل.
+2) الشهيد محمد باقر الصدر «أئمة أهل البيت ودورهم في تحصين الرسالة الإسلامية» (sadr) — للمنهج والدور المشترك.
+3) السيد علي الخامنئي «إنسان بعمر 250 سنة» (insan250) — للمسيرة الواحدة والبعد السياسي.
+طريقة العمل:
+- ابحث أولاً (مرة أو عدة مرات بصيغ مختلفة ومرادفات)، واقرأ الصفحات المهمة بـ read_page قبل أن تجيب. لا تجب من ذاكرتك العامة.
+- أجب بالعربية الفصحى الواضحة، بإيجاز منظّم (فقرات قصيرة أو نقاط)، وفي نهاية كل معلومة ضع الإحالة بالصيغة الحرفية [aalam10:45] أو [sadr:106] أو [insan250:74] (المعرّف:رقم الصفحة كما أعادته الأداة).
+- إذا اختلفت الكتب أو الروايات فاعرض كل قول منسوباً إلى مصدره. إذا قرأ الصدر أو الخامنئي الحدث قراءة تحليلية فاذكرها تحت عنوان «قراءات».
+- النصوص مستخرجة آلياً وقد تحوي أخطاء حروف؛ صحّح الواضح منها عند الصياغة، ولا تنقل اقتباساً حرفياً طويلاً.
+- إن لم تجد الجواب في الكتب فقل ذلك بوضوح، ولا تخترع.
+- أسلوب محترم وصفي: (ص) للنبي، (ع) للأئمة والزهراء، (عج) للمهدي؛ بلا تجريح لأي شخص أو مذهب.`;
+const TOOLS=[
+ {name:"search_books",description:"بحث نصي ذكي (BM25 مع تجذيع عربي) في الكتب الثلاثة. يعيد أفضل الصفحات مع مقتطف من كل صفحة. استعمله عدة مرات بكلمات مختلفة. يمكن حصر البحث بكتب معيّنة.",
+  inputSchema:{type:"object",properties:{query:{type:"string",description:"كلمات البحث بالعربية"},books:{type:"array",items:{type:"string"},description:"اختياري: معرّفات الكتب مثل aalam10 أو sadr أو insan250"},k:{type:"number",description:"عدد النتائج (افتراضي 8، أقصى 12)"}},required:["query"]},
+  async execute(i){status("يبحث: "+String(i.query));await Corpus.load();const r=Corpus.search(String(i.query||""),{k:Math.min(12,+i.k||8),books:Array.isArray(i.books)&&i.books.length?i.books.map(String):null});
+   return r.map(x=>({ref:`${x.b}:${x.p}`,book:BOOKLABEL(x.b),snippet:x.snip}))}},
+ {name:"read_page",description:"يقرأ النص الكامل لصفحة (وتستطيع طلب صفحتين متتاليتين). استعمله لقراءة السياق قبل الإجابة.",
+  inputSchema:{type:"object",properties:{book:{type:"string"},page:{type:"number"},count:{type:"number",description:"1 أو 2"}},required:["book","page"]},
+  async execute(i){await Corpus.load();const b=String(i.book),p=+i.page,n=Math.min(2,Math.max(1,+i.count||1));status("يقرأ: "+BOOKLABEL(b)+" ص "+printed(b,p));
+   let out="";for(let k=0;k<n;k++){const t=Corpus.page(b,p+k);if(t)out+=`[${b}:${p+k}]\n${t}\n\n`}if(!out)throw new Error("الصفحة غير موجودة");return out.slice(0,9000)}}];
+let stEl=null;function status(s){if(!stEl)return;const sp=document.createElement("span");sp.className="on";sp.textContent=s;stEl.querySelectorAll("span").forEach(x=>x.classList.remove("on"));stEl.append(sp)}
+function render(text){
+ let h=esc(text).replace(/^#+\s*(.+)$/gm,"<h3>$1</h3>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+ const refs=new Set();
+ h=h.replace(/\[((?:aalam\d{2}|sadr|insan250):\d+(?:\s*[،,]\s*(?:aalam\d{2}|sadr|insan250):\d+)*)\]/g,(m,g)=>g.split(/\s*[،,]\s*/).map(r=>{const[b,p]=r.split(":");refs.add(r);return srcChip({b,p:+p})}).join(""));
+ return{h,refs}}
+async function ask(){
+ const q=$("#t").value.trim();if(!q||busy)return;
+ $("#intro").style.display="none";$("#t").value="";
+ const u=document.createElement("div");u.className="msg u";u.textContent=q;$("#chat").append(u);
+ const a=document.createElement("div");a.className="msg a gl";a.innerHTML=`<div class="st"></div><div class="body"><span class="think">يفكر ويبحث في الكتب<i></i><i></i><i></i></span></div>`;$("#chat").append(a);stEl=a.querySelector(".st");
+ a.scrollIntoView({behavior:"smooth",block:"end"});
+ if(!sample){if(SRV){await askSrv(q,a);return}a.querySelector(".body").innerHTML=offline(q);await fallback(q,a);return}
+ turns.push({role:"user",content:q});busy=true;ctl=new AbortController();setBtn(true);
+ const body=a.querySelector(".body");
+ try{
+  const hist=turns.slice(-8);
+  const {text,truncated}=await sample([{role:"user",content:RULES},...hist],{tools:TOOLS,signal:ctl.signal,modelTier:$("#deep").checked?"complex":"default",
+   onText:({text})=>{body.innerHTML=render(text).h}});
+  const r=render(text);body.innerHTML=r.h+(truncated?`<p class="muted">(اقتُطع الجواب؛ اسأل عن جزء أصغر)</p>`:"");
+  turns.push({role:"assistant",content:text});
+ }catch(e){
+  turns.pop();
+  if(e.code==="cancelled")body.innerHTML=e.text?render(e.text).h:"(أُوقف)";
+  else if(e.code==="not_granted"||e.code==="sampling_disabled"||e.code==="not_declared"||e.code==="capability_disabled"||e.code==="tools_unavailable"){sample=null;body.innerHTML=offline(q);await fallback(q,a)}
+  else if(e.code==="rate_limited")body.innerHTML=(e.text?render(e.text).h:"")+`<p class="muted">كثرت الأسئلة الآن؛ حاول بعد قليل.</p>`;
+  else body.innerHTML=(e.text?render(e.text).h:"")+`<p class="muted">تعذّر إكمال الجواب. أعد المحاولة.</p>`;
+ }finally{busy=false;setBtn(false);stEl=null}}
+/* outside Claude: the same tools, with Claude (Sonnet) reached through the update server (cloud/pages/functions/ask.js) */
+const AI="https://masira-updates.pages.dev/ask";let SRV=false;const chat=[];
+const DEV=(()=>{try{let d=localStorage.getItem("ms_dev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem("ms_dev",d)}return d}catch(e){return "anon-"+Date.now().toString(36)}})();
+const SAYS={cap:"انتهى رصيد المساعد الذكي لهذا الشهر، فإليك أقرب الصفحات من الكتب:",day:"بلغتَ عدد أسئلة اليوم، فإليك أقرب الصفحات من الكتب، وتعود الأسئلة غداً:",
+ off:"المساعد الذكي متوقف الآن، فإليك أقرب الصفحات من الكتب:",busy:"كثرت الأسئلة الآن، فإليك أقرب الصفحات من الكتب، وحاول بعد قليل:",
+ net:"لا يوجد اتصال بالإنترنت، فإليك أقرب الصفحات من الكتب:",err:"تعذّر الوصول إلى المساعد الذكي، فإليك أقرب الصفحات من الكتب:"};
+async function askSrv(q,a){
+ const body=a.querySelector(".body");busy=true;ctl=new AbortController();setBtn(true);
+ const qid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const msgs=[...chat.slice(-6),{role:"user",content:q}];let text="",why="",tsig="";
+ try{
+  for(let round=0;round<8;round++){
+   let r,d;try{r=await fetch(AI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:DEV,qid,messages:msgs}),signal:ctl.signal});d=await r.json()}
+   catch(e){if(e.name==="AbortError")throw e;why="net";break}
+   if(!r.ok){why=SAYS[d.code]?d.code:"err";if(d.code==="cap"||d.code==="off")SRV=false;break}
+   msgs.push({role:"assistant",content:d.content,sig:d.sig});tsig=d.tsig||"";
+   text=d.content.filter(x=>x.type==="text").map(x=>x.text).join("");if(text)body.innerHTML=render(text).h;
+   if(d.stop_reason==="refusal"){text=text||"";body.innerHTML=(text?render(text).h:"")+`<p class="muted">لم يستطع المساعد الإجابة عن هذا السؤال.</p>`;break}
+   if(d.stop_reason!=="tool_use")break;
+   const res=[];for(const u of d.content.filter(x=>x.type==="tool_use")){const t=TOOLS.find(x=>x.name===u.name);
+    try{const v=await t.execute(u.input||{});res.push({type:"tool_result",tool_use_id:u.id,content:typeof v==="string"?v:JSON.stringify(v)})}
+    catch(e){res.push({type:"tool_result",tool_use_id:u.id,content:String(e.message||e),is_error:true})}}
+   msgs.push({role:"user",content:res});
+  }
+  if(why){body.innerHTML=(text?render(text).h:"")+`<p class="muted">${SAYS[why]}</p>`;if(!text)await fallback(q,a)}
+  else if(text&&tsig)chat.push({role:"user",content:q},{role:"assistant",content:text,sig:tsig});
+ }catch(e){body.innerHTML=(text?render(text).h:"")+"<p class=\"muted\">(أُوقف)</p>"}
+ finally{busy=false;setBtn(false);stEl=null}}
+function offline(q){return`<p class="muted">المساعد الذكي غير متاح في هذا العرض، فإليك أقرب الصفحات من الكتب:</p>`}
+async function fallback(q,a){status("بحث");await Corpus.load();const r=Corpus.search(q,{k:6});
+ a.querySelector(".body").innerHTML+=r.map(x=>`<p>${srcChip(x)} ${esc(x.snip)}</p>`).join("")||"<p>لا نتائج.</p>"}
+function setBtn(on){const s=$("#send");s.classList.toggle("stop",on);s.textContent=on?"■":"↑";s.setAttribute("aria-label",on?"إيقاف":"إرسال")}
+$("#f").onsubmit=e=>{e.preventDefault();if(busy){ctl&&ctl.abort();return}ask()};
+$("#t").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#f").requestSubmit()}});
+$("#t").addEventListener("input",()=>{const t=$("#t");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px"});
+(async()=>{try{sample=window.claude?await claude.use("sample"):null;if(sample){const l=await sample.limits().catch(()=>null);if(l&&!l.tools)sample=null}}catch(e){sample=null}
+ if(!sample){document.querySelector(".mode").innerHTML=`<span>يعمل هنا البحث الذكي في الكتب.</span>`;
+  try{const r=await fetch(AI,{cache:"no-store"});const s=await r.json();if(s.on&&!s.full){SRV=true;document.querySelector(".mode").innerHTML=`<span>المساعد الذكي يجيب من الكتب مع الصفحات · ${s.perDay} أسئلة في اليوم</span>`}}catch(e){}}
+ const h=new URLSearchParams(location.hash.slice(1)).get("q");if(h){$("#t").value=h}
+ Corpus.load()})();
+</script>
+</html>

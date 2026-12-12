@@ -1,0 +1,132 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064816"></script><script src="assets/hijri-core.js?v=1797064816"></script><script src="assets/mood.js?v=1797064816"></script><script src="assets/live-update.js?v=1797064816"></script><script src="assets/notices.js?v=1797064816"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلتي — مسرى</title>
+<link rel="stylesheet" href="_ext/f-27cf2ede94.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064816">
+<style>
+/* the journey: pick any figure, then go step by step; one thing at a time */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.st{padding:10px;border-radius:18px;text-align:center}
+.st b{display:block;font:800 1.5rem/1.1 var(--head)}
+.st small{font:600 .66rem var(--head);color:var(--muted)}
+.st.fire b{color:#e0873a}.st.xp b{color:var(--acc2)}
+.hero3{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;margin-top:12px;border-radius:28px;overflow:hidden;color:#F4EFE6;text-align:start}
+.hero3 .bg{position:absolute;inset:0;background:center/cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero3::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,.05),rgba(8,22,32,.25) 35%,rgba(8,22,32,.94))}
+.hero3 .in{position:relative;z-index:2;padding:18px}
+.hero3 .why{display:inline-flex;gap:6px;align-items:center;padding:4px 11px;border-radius:99px;font:700 .7rem var(--head);background:rgba(224,168,90,.28);border:1px solid rgba(224,168,90,.7);color:#ffe2b0}
+.hero3 .why i{width:8px;height:8px;border-radius:50%;background:#ffd59a;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.hero3 h1{font:700 clamp(1.6rem,6.5vw,2.4rem)/1.25 var(--serif);margin:8px 0 4px}
+.hero3 p{font:600 .9rem/1.7 var(--head);color:rgba(244,239,230,.88)}
+.hero3 .tz{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(8,22,32,.5);border:1px solid rgba(255,255,255,.15);font:500 .9rem/1.8 var(--body);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero3 .tz small{display:block;font:700 .66rem var(--head);color:var(--gold)}
+.hero3 .go{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.dots5{display:flex;gap:4px;margin-top:10px}
+.dots5 i{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.22)}
+.dots5 i.on{background:var(--acc2)}
+.sect{display:flex;justify-content:space-between;align-items:flex-end;margin:22px 4px 8px}
+.sect h2{font:700 1.35rem var(--serif)}.sect small{font:600 .72rem var(--head);color:var(--muted)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.unit{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-align:start;color:var(--text);transition:transform .25s}
+.unit:hover{transform:translateY(-3px)}
+.unit .im{height:110px;background:center/cover;position:relative}
+.unit .im .pc{position:absolute;top:8px;left:8px;width:36px;height:36px}
+.unit .tx{padding:8px 10px 10px}
+.unit b{display:block;font:700 1.05rem/1.3 var(--serif)}
+.unit small{display:block;font:600 .64rem/1.5 var(--head);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.unit .d5{display:flex;gap:3px;margin-top:6px}.unit .d5 i{flex:1;height:4px;border-radius:4px;background:var(--line)}.unit .d5 i.on{background:var(--acc2)}
+.unit.full::after{content:"✓ مكتملة";position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:99px;font:700 .62rem var(--head);background:var(--teal);color:#fff}
+/* unit sheet: the 5 steps, the next one glowing, later ones teased */
+dialog.us{border:0;padding:0;margin:auto auto 0;width:min(620px,100%);max-height:88vh;border-radius:28px 28px 0 0;background:var(--paper);color:var(--text);box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+dialog.us::backdrop{background:rgba(30,50,60,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog.us[open]{animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.us .im{height:170px;background:center/cover;position:relative}
+.us .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--paper))}
+.us .x{position:absolute;top:12px;left:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff}
+.us .bd{padding:0 18px 20px;margin-top:-40px;position:relative;z-index:2}
+.us h3{font:700 1.7rem/1.3 var(--serif)}.us .hk{font:600 .86rem/1.7 var(--head);color:var(--muted);margin:2px 0 12px}
+.stp{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:18px;margin-bottom:8px;background:var(--cell);border:1px solid var(--line);color:var(--text);text-align:start;width:100%}
+.stp .n{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 .95rem var(--head);background:var(--glass);border:1px solid var(--edge)}
+.stp b{display:block;font:800 .9rem var(--head)}
+.stp p{font:500 .84rem/1.7 var(--body);color:var(--muted);margin-top:2px}
+.stp.done .n{background:var(--teal);color:#fff;border-color:transparent}
+.stp.now{border-color:rgba(31,162,166,.6);box-shadow:0 0 0 3px rgba(31,162,166,.18)}
+.stp.now .n{background:linear-gradient(140deg,var(--acc2),var(--acc));color:#fff;border-color:transparent;animation:gp 1.8s ease-in-out infinite}
+@keyframes gp{50%{box-shadow:0 0 0 8px rgba(31,162,166,.15)}}
+.stp.lock{opacity:.7}.stp.lock p{filter:blur(2.5px);user-select:none}
+.stp.lock .n::after{content:"🔒";font-size:.8rem}.stp.lock .n span{display:none}
+.us .free{display:block;text-align:center;margin-top:8px;font:600 .74rem var(--head);color:var(--muted)}
+.remind{display:flex;gap:12px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:22px;width:100%;text-align:start;color:var(--text)}
+.remind .ic5{flex:0 0 48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.4rem;background:linear-gradient(140deg,#e0a85a,#c9822f);color:#fff}
+.remind b{display:block;font:800 .95rem var(--head)}.remind small{font:500 .78rem/1.6 var(--head);color:var(--muted)}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:60;padding:12px 18px;border-radius:18px;font:800 .95rem var(--head);color:#fff;background:linear-gradient(140deg,var(--acc2),var(--acc));box-shadow:0 14px 34px rgba(18,128,132,.45);animation:ts 3.2s ease forwards}
+@keyframes ts{0%{opacity:0;transform:translate(-50%,-14px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+</style>
+
+<div class="wrap">
+ <header class="topbar gl">
+  <a class="ic" href="home.html" aria-label="الرئيسية">→</a>
+  <div class="tt"><b>رحلتي <i>في المسيرة</i></b><small>اختر من تشاء، وتقدّم خطوة خطوة</small></div>
+  <button class="ic t" id="themeB" aria-label="تبديل الوضع">☀</button>
+ </header>
+ <div class="stats"><div class="st fire gl"><b id="sS">0</b><small>🔥 أيام متتالية</small></div><div class="st xp gl"><b id="sX">0</b><small>✦ نقاط</small></div><div class="st gl"><b id="sU">0/14</b><small>محطات مكتملة</small></div></div>
+ <a class="hero3" id="hero3" href="#"></a>
+ <div id="cont"></div>
+ <div class="sect"><h2>ابدأ بمن تشاء</h2><small>14 محطة · 5 خطوات قصيرة لكل محطة · <span id="gateN">تنفتح الخطوات بالتدريج</span></small></div>
+ <div class="units" id="units"></div>
+ <button class="remind gl" id="rem"><span class="ic5">🔔</span><span><b>ذكّرني على هاتفي</b><small>أضف المناسبات وتذكيراً يومياً بدرسك إلى تقويم هاتفك، فيصلك التنبيه تلقائياً</small></span></button>
+ <p class="note">التقدّم يُحفظ في هذا المتصفح. مشروع تعليمي مستقل وغير رسمي.</p>
+</div>
+<dialog class="us" id="us"></dialog>
+
+<script src="assets/common.js?v=1797064816"></script>
+<script src="assets/hijri.js?v=1797064816"></script>
+<script>
+const MOM={prophet:"prophet-0",ali:"ali-1",zahra:"zahra-mosque",hasan:"hasan-6",husayn:"husayn-5",sajjad:"sajjad-2",baqir:"baqir-3",sadiq:"sadiq-4",kazim:"kazim-8",rida:"rida-4",jawad:"jawad-4",hadi:"hadi-6",askari:"askari-2",mahdi:"mahdi-zuhur"};
+const img=id=>`media/story/${MOM[id]||"zahra-mosque"}.jpg`;
+const S=Path.STEPS;let IDX={};
+const ring=(done)=>{const n=done.filter(Boolean).length,C=2*Math.PI*14;return`<svg class="pc" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="rgba(8,22,32,.55)" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle cx="18" cy="18" r="14" fill="none" stroke="#22b5b9" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*n/5).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${n}/5</text></svg>`};
+const stepUrl=(id,k)=>`imam.html?w=${id}&focus=${k}`;
+const FREE=()=>Depth.get()==="r";/* مستوى الباحث: كلّ الخطوات مفتوحة */
+function stats(){const j=Path.get();$("#sS").textContent=Path.streakAlive();$("#sX").textContent=j.xp;$("#sU").textContent=FIG.filter(f=>Path.stepsDone(f.id).every(Boolean)).length+"/14"}
+function units(){$("#units").innerHTML=FIG.map(f=>{const d=Path.stepsDone(f.id),full=d.every(Boolean);return`<button class="unit gl${full?" full":""}" data-id="${f.id}"><span class="im" style="background-image:url(${img(f.id)})">${ring(d)}</span><span class="tx"><b>${esc(f.n.replace(/^(الإمام|السيدة|النبي) /,""))} ${esc(f.h)}</b><small>${esc((IDX[f.id]||{}).hook||f.years)}</small><span class="d5">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></span></button>`}).join("")}
+function sheet(id){const f=figById(id),d=Path.stepsDone(id),nx=Path.nextStep(id),T=(IDX[id]||{}).steps||[];
+ const dl=$("#us");dl.innerHTML=`<div class="im" style="background-image:url(${img(id)})"><button class="x" aria-label="إغلاق">✕</button></div><div class="bd"><h3>${esc(f.n)} ${esc(f.h)}</h3><div class="hk">${esc((IDX[id]||{}).hook||"")}</div>
+  ${S.map(([k,l,g],i)=>{const st=d[i]?"done":i+1===nx?"now":(i>0&&!d[i-1]&&!FREE()?"lock":"");return`<a class="stp ${st}" ${st==="lock"?"":`href="${stepUrl(id,i+1)}"`}><span class="n"><span>${d[i]?"✓":g}</span></span><span><b>${i+1}. ${l}${st==="now"?" · التالية":""}</b><p>${esc(T[i]||"")}</p></span></a>`}).join("")}
+  <a class="free" href="imam.html?w=${id}">أو تصفّح الصفحة كاملة بحرية ←</a></div>`;
+ dl.querySelector(".x").onclick=()=>dl.close();dl.showModal()}
+function hero(f,why){const id=f.id,nx=Path.nextStep(id),T=(IDX[id]||{}).steps||[],d=Path.stepsDone(id);
+ $("#hero3").href=stepUrl(id,nx);
+ $("#hero3").innerHTML=`<span class="bg" style="background-image:url(${img(id)})"></span><span class="in"><span class="why"><i></i>${esc(why)}</span><h1>${esc(f.n)} ${esc(f.h)}</h1><p>${esc((IDX[id]||{}).hook||"")}</p>
+  <span class="tz" style="display:block"><small>الخطوة ${nx} من 5 · ${S[nx-1][1]}</small>${esc(T[nx-1]||"")}</span>
+  <span class="dots5">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span>
+  <span class="go"><span class="btn">${d.some(Boolean)?"تابع":"ابدأ"} الخطوة ${nx} ←</span></span></span>`}
+$("#units").onclick=e=>{const b=e.target.closest(".unit");if(b)sheet(b.dataset.id)};
+const gateN=()=>{$("#gateN").textContent=FREE()?"مستوى الباحث: كلّ الخطوات مفتوحة بلا أقفال":"تنفتح الخطوات بالتدريج"};gateN();addEventListener("depthchange",()=>{gateN();if($("#us").open)$("#us").close()});
+$("#us").onclick=e=>{if(e.target.id==="us")$("#us").close()};
+/* phone reminders: an .ics file with the next year's occasions and a daily evening reminder */
+async function ics(){await Hijri.load();const now=new Date(),pad=n=>String(n).padStart(2,"0"),dt=g=>g.getFullYear()+pad(g.getMonth()+1)+pad(g.getDate());
+ const ev=[],stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",esc2=t=>String(t).replace(/[,;\\]/g,m=>"\\"+m);
+ for(let i=0;i<365;i++){const g=Hijri.addDays(now,i),h=Hijri.of(g);for(const o of Hijri.on(h.m,h.d)){if(!o.who)continue;
+  ev.push(`BEGIN:VEVENT\r\nUID:occ-${dt(g)}-${o.who}-${o.kind}@masira\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${dt(g)}\r\nSUMMARY:${esc2(o.t)}\r\nDESCRIPTION:${esc2(Hijri.KIND[o.kind]+" · "+o.d+" "+Hijri.MONTHS[o.m-1])}\r\nBEGIN:VALARM\r\nTRIGGER:-PT15H\r\nACTION:DISPLAY\r\nDESCRIPTION:${esc2("غداً: "+o.t)}\r\nEND:VALARM\r\nEND:VEVENT`)}}
+ const t=Hijri.addDays(now,1);
+ ev.push(`BEGIN:VEVENT\r\nUID:daily-lesson@masira\r\nDTSTAMP:${stamp}\r\nDTSTART:${dt(t)}T200000\r\nDURATION:PT10M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:${esc2("رحلتي في مسرى: خطوة اليوم")}\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:${esc2("خمس دقائق مع خطوة جديدة")}\r\nEND:VALARM\r\nEND:VEVENT`);
+ const data="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//masira//ar\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:مسرى\r\n"+ev.join("\r\n")+"\r\nEND:VCALENDAR\r\n";
+ try{const dn=window.claude?await claude.use("downloads"):null;if(dn){await dn.save({filename:"masira-reminders.ics",data});return}}catch(e){if(e&&e.code==="cancelled")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/calendar"}));a.download="masira-reminders.ics";document.body.append(a);a.click();a.remove()}
+$("#rem").onclick=()=>ics().catch(()=>{});
+if(location.hash==="#remind")setTimeout(()=>{$("#rem").scrollIntoView({block:"center"});$("#rem").classList.add("pulse")},600);
+fetch("data/path.json").then(r=>r.json()).then(x=>{IDX=x;units();
+ const j=Path.get(),q=new URLSearchParams(location.search);
+ if(q.get("just")){const [id,k]=q.get("just").split("-");const t=document.createElement("div");t.className="toast";t.textContent=k==="5"?"🏅 أكملت محطة "+figById(id).n+"!":"✓ أحسنت! +20 ✦";document.body.append(t);history.replaceState(null,"","path.html");sheet(id)}
+ /* suggestion: the nearest occasion's figure, else where you stopped */
+ Hijri.load().then(()=>{const n=Hijri.next(Hijri.midday(new Date()));const occ=n&&figById(n.o.who);
+  const cur=j.cur&&figById(j.cur)&&!Path.stepsDone(j.cur).every(Boolean)?figById(j.cur):null;
+  if(occ)hero(occ,n.days?`${Hijri.KIND[n.o.kind]} بعد ${n.days} ${n.days===1?"يوم":n.days===2?"يومين":n.days<=10?"أيام":"يوماً"} · اقتراحنا لك`:"مناسبة اليوم · اقتراحنا لك");else if(cur)hero(cur,"تابع من حيث توقفت");else hero(FIG[0],"ابدأ من هنا");
+  if(cur&&occ&&cur.id!==occ.id){const nx=Path.nextStep(cur.id);$("#cont").innerHTML=`<a class="remind gl" href="${stepUrl(cur.id,nx)}" style="margin-top:10px"><span class="ic5" style="background:linear-gradient(140deg,var(--acc2),var(--acc))">↺</span><span><b>تابع ${esc(cur.n)} ${esc(cur.h)}</b><small>الخطوة ${nx} من 5: ${S[nx-1][1]}</small></span></a>`}}).catch(()=>hero(FIG[0],"ابدأ من هنا"));
+ stats()});
+</script>
+</html>

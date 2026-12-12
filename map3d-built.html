@@ -1,0 +1,204 @@
+<!doctype html><html lang="ar"><head>
+<meta charset="utf-8">
+<title>خريطة الخيط</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<script src="_ext/1aecfa5a-three.min.js"></script>
+<script src="_ext/47bad10d-OrbitControls.js"></script>
+<style>
+/* Layout: a tabletop map. Soft terrain on a plinth with modelled landmarks; glass chrome on top; a sheet for the chosen place. */
+:root{color-scheme:dark;--edge:rgba(255,255,255,.18);--text:#f3f6fb;--muted:#a7b5cc;--teal:#3ad1c3;--gold:#f0c674;
+ --head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;direction:rtl;background:radial-gradient(90% 70% at 50% 30%,#24467a,#0d1a33 55%,#070d1a);color:var(--text);font:400 16px/1.7 var(--body);overflow:hidden}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+h2,p{margin:0}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#gl{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.15),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 40px rgba(0,0,0,.3)}
+.top{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:18px}
+.back{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800}
+.ttl b{display:block;font:800 1rem var(--head)}
+.ttl small{color:var(--muted);font:500 .74rem var(--head)}
+.sp{margin-inline-start:auto}
+.pill{border-radius:12px;padding:7px 12px;font:600 .82rem var(--head)}
+.legend{position:fixed;z-index:5;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:16px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.legend button{display:flex;align-items:center;gap:6px;white-space:nowrap;border-radius:11px;padding:6px 11px;font:600 .8rem var(--head);color:var(--muted)}
+.legend button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:var(--text)}
+.legend i{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:var(--teal);color:#05221f;font:800 .72rem var(--head);font-style:normal}
+.tag{position:fixed;z-index:3;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity .3s}
+.tag .c{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:12px;white-space:nowrap;transition:transform .2s}
+.tag:hover .c{transform:scale(1.06)}
+.tag .c b{font:700 .82rem var(--head)}
+.tag .c i{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:var(--teal);color:#05221f;font:800 .7rem var(--head);font-style:normal}
+.tag .stem{width:2px;height:16px;background:linear-gradient(rgba(255,255,255,.7),transparent)}
+.tag.city .c{padding:3px 9px;background:rgba(11,19,36,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+.tag.city .c b{font-weight:600;font-size:.74rem}
+.tag.sel .c{border-color:var(--teal);box-shadow:0 0 0 2px rgba(58,209,195,.45)}
+.tag.off{opacity:0;pointer-events:none}
+.region{position:fixed;z-index:2;transform:translate(-50%,-50%);font:800 .78rem var(--head);letter-spacing:.32em;color:rgba(255,255,255,.75);text-shadow:0 1px 8px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
+.sheet{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right,0px));top:calc(max(12px,env(safe-area-inset-top,0px)) + 64px);width:min(360px,calc(100vw - 24px));border-radius:22px;overflow:hidden;transform:translateX(115%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.sheet .img{aspect-ratio:16/10;background:#13213b center/cover}
+.sheet .in{padding:14px;display:grid;gap:8px}
+.k{font:600 .78rem var(--head);color:var(--teal)}
+.sheet h2{font:800 1.4rem/1.3 var(--head)}
+.sheet p{color:#e3e8f1;font-size:.95rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.go{background:linear-gradient(135deg,#63e8db,#2bb3a7);color:#04211e;border-radius:12px;padding:8px 16px;font:700 .9rem var(--head)}
+.ghost{border:1px solid var(--edge);border-radius:12px;padding:7px 14px;font:600 .88rem var(--head);background:rgba(255,255,255,.06)}
+.x{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:10px;font-weight:800}
+.ref{font:500 .74rem var(--head);color:var(--muted)}
+.load{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0b1324;font:600 1rem var(--head);color:var(--muted);transition:opacity .6s}
+@media (max-width:760px){.sheet{top:auto;bottom:0;right:0;left:0;width:auto;border-radius:22px 22px 0 0;transform:translateY(110%)}.sheet .img{aspect-ratio:16/8}.ttl small{display:none}.tag .c b{font-size:.74rem}.tag.city .c b{font-size:.68rem}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
+</head><body>
+
+<canvas id="gl" aria-label="خريطة مجسمة لمسار الرحلة"></canvas>
+<header class="top glass">
+  <a class="back glass" href="index.html" aria-label="رجوع">→</a>
+  <div class="ttl"><b>خريطة الخيط</b><small>من الحجاز إلى خراسان · 11–260 هـ</small></div>
+  <span class="sp"></span>
+  <button class="pill glass" id="reset">المشهد الكامل</button>
+</header>
+<nav class="legend glass" id="legend" aria-label="المحطات"></nav>
+<aside class="sheet glass" id="sheet" aria-live="polite"></aside>
+<div class="load" id="load">يجري تجهيز المجسم…</div>
+
+<script src="land.js"></script>
+<script>
+const W3=40,H3=W3*LAND.h/LAND.w,KX=1000/40,KY=KX/Math.cos(Math.PI/6);
+const px=(lon,lat)=>[(lon-28)*KX,(43-lat)*KY];
+const ST=[
+ {id:"ali",n:1,name:"المدينة",ll:[39.61,24.47],y:"11 هـ",t:"بداية المسيرة",img:"medina",lm:"mosque",d:"يقرأ الكتاب السنوات الأولى بعد رحيل النبي مرحلةً يسميها السكوت والتعاون، امتدت خمساً وعشرين سنة.",pg:"ص 68–69"},
+ {id:"hasan",n:2,name:"الكوفة",ll:[44.4,32.03],y:"41 هـ",t:"أعظم هدنة",img:"kufa",lm:"kufa",d:"يرى الكتاب أن الصلح كان مفروضاً، وأنه حفظ بقاء أهل البيت وأصحابهم للمراحل اللاحقة.",pg:"ص 127–137"},
+ {id:"rida",n:3,name:"مرو",ll:[61.83,37.66],y:"201 هـ",t:"ولاية العهد",img:"merv",lm:"citadel",d:"يرى الكتاب أن شرط عدم التدخل أفشل خطة المأمون، وأتاح للإمام منبراً لنشر فكر الإمامة.",pg:"ص 335–345",full:"rida.html"},
+ {id:"end",n:4,name:"سامراء",ll:[43.87,34.2],y:"260 هـ",t:"الخيط الكامل",img:"samarra",lm:"malwiya",d:"هنا ينتهي الخيط. يرى الكتاب الأئمة مسيرة واحدة، كأنها حياة إنسان عاش مئتين وخمسين سنة.",pg:"ص 353–368"}
+];
+const PLACES=[
+ {name:"مكة",ll:[39.83,21.42],lm:"kaaba",d:"في الحجاز، وفيها الكعبة."},
+ {name:"بغداد",ll:[44.36,33.31],lm:"round",d:"عاصمة العباسيين، بُنيت مدينةً مدورة على دجلة."},
+ {name:"دمشق",ll:[36.29,33.51],lm:"umayyad",d:"عاصمة الأمويين في الشام."},
+ {name:"طوس",ll:[59.6,36.3],lm:"palms",d:"في خراسان، قرب مشهد اليوم."},
+ {name:"الري",ll:[51.43,35.59],lm:"town",d:"في إقليم الجبال، قرب طهران اليوم."},
+ {name:"البصرة",ll:[47.8,30.5],lm:"palms",d:"على شط العرب في العراق."}
+];
+const REGIONS=[["الحجاز",41.4,22.4],["العراق",45.8,31.2],["الشام",37.4,35.2],["فارس",53.4,29.5],["خراسان",59.6,34.4],["الجبال",48.6,33.4]];
+const RIDGES=[[[44.5,37.2],[46.5,35],[48.5,32.8],[51,30.5],[54,28.6],[57,27.4]],[[48.8,37.4],[51,36.2],[53.5,36.3],[56,36.9],[58.5,37.3]],[[35.2,29],[37,26.8],[38.8,24],[40.6,20.6],[42.6,17],[43.4,15]],[[31,37],[34,37.2],[36.6,37.7],[39.5,38.4],[42.5,38.7],[44.3,39.3]],[[55.6,38.3],[58,37.6],[60.8,36.6]],[[61.5,34.3],[64,34.8],[66.5,35.3],[68,35.6]],[[35.6,33],[36.3,34.2],[36.6,35.2]],[[55.8,24.6],[57,23.4],[58.6,22.8],[59.6,22.4]],[[39,43],[42.5,42.8],[45.5,42.2],[48.5,41.4]],[[50.5,34],[53,32],[56,30.2]]];
+const RH=[1,.85,.65,.75,.55,.9,.45,.5,1,.4];
+const RIVERS=[[[38.6,38],[39.3,36.6],[40.3,35.4],[41.4,34.4],[42.6,34.2],[43.7,33.3],[44.3,32.6],[45.3,31.5],[46.5,31],[47.6,30.6],[48.4,30.2]],[[40.3,37.9],[41.6,37.2],[42.6,36.4],[43.2,35.4],[43.9,34.2],[44.4,33.3],[45.5,32.6],[46.6,31.9],[47.4,31.1],[47.9,30.6]]];
+
+/* Height map: soft relief, smooth coast */
+const N=384,M=Math.round(N*LAND.h/LAND.w),s=N/LAND.w;
+const cvs=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+const mk=cvs(N,M),mx=mk.getContext("2d");mx.scale(s,s);mx.filter="blur(2.5px)";mx.fillStyle="#fff";mx.fill(new Path2D(LAND.d));
+const hk=cvs(N,M),hx=hk.getContext("2d");hx.fillStyle="#000";hx.fillRect(0,0,N,M);hx.scale(s,s);hx.lineCap=hx.lineJoin="round";
+hx.filter="blur(22px)";RIDGES.forEach((r,i)=>{hx.strokeStyle=`rgba(255,255,255,${RH[i]})`;hx.lineWidth=70;hx.beginPath();r.forEach((q,k)=>{const p=px(...q);k?hx.lineTo(...p):hx.moveTo(...p)});hx.stroke()});
+const md=mx.getImageData(0,0,N,M).data,hd=hx.getImageData(0,0,N,M).data;
+const rnd=(x,y)=>{const v=Math.sin(x*12.9898+y*78.233)*43758.5453;return v-Math.floor(v)};
+const noise=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,a=rnd(ix,iy),b=rnd(ix+1,iy),c=rnd(ix,iy+1),d=rnd(ix+1,iy+1),u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const fbm=(x,y)=>{let t=0,a=.5,f=1;for(let i=0;i<4;i++){t+=a*noise(x*f,y*f);a*=.5;f*=2}return t};
+const H=new Float32Array(N*M),L=new Float32Array(N*M);
+for(let y=0;y<M;y++)for(let x=0;x<N;x++){const i=y*N+x,land=md[i*4+3]/255,r=hd[i*4]/255,n=fbm(x/16,y/16);L[i]=land;H[i]=land*(.05+r*r*(.5+.9*n)+n*.035)-(1-land)*.22}
+
+/* Colour: calm, painterly */
+const T=2,tc=cvs(N*T,M*T),tx=tc.getContext("2d"),im=tx.createImageData(N*T,M*T);
+const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*Math.max(0,Math.min(1,t)));
+const SAND=[246,206,140],DUNE=[232,168,98],HILL=[196,120,70],ROCK=[120,86,66],SNOW=[255,252,248],SEA=[24,170,196],DEEP=[10,82,140],SHORE=[120,226,222];
+for(let y=0;y<M*T;y++)for(let x=0;x<N*T;x++){const i=(y/T|0)*N+(x/T|0),h=H[i],l=L[i],n=fbm(x/14,y/14);let c;
+ if(l<.5)c=mix(SHORE,mix(SEA,DEEP,n),(.5-l)*3.2);
+ else{c=mix(mix(SAND,DUNE,fbm(x/50+3,y/50)*1.3-.3),HILL,(h-.06)/.16);if(h>.22)c=mix(c,ROCK,(h-.22)/.15);if(h>.4)c=mix(c,SNOW,(h-.4)/.12)}
+ const k=(y*N*T+x)*4,sh=.94+n*.12;im.data[k]=c[0]*sh;im.data[k+1]=c[1]*sh;im.data[k+2]=c[2]*sh;im.data[k+3]=255}
+for(let y=0;y<M*T;y++)for(let x=0;x<N*T;x++){const X=x/T|0,Y=y/T|0,i=Y*N+X;if(L[i]<.5)continue;const hx2=(H[Y*N+Math.min(N-1,X+1)]-H[Y*N+Math.max(0,X-1)])*14,hy2=(H[Math.min(M-1,Y+1)*N+X]-H[Math.max(0,Y-1)*N+X])*14,shade=Math.max(.55,Math.min(1.35,1+(-hx2*.7+hy2*.7)));const k=(y*N*T+x)*4;im.data[k]*=shade;im.data[k+1]*=shade;im.data[k+2]*=shade}
+tx.putImageData(im,0,0);tx.scale(N*T/LAND.w,N*T/LAND.w);tx.lineCap=tx.lineJoin="round";
+const line=r=>{tx.beginPath();r.forEach((q,k)=>{const p=px(...q);k?tx.lineTo(...p):tx.moveTo(...p)})};
+tx.filter="blur(10px)";tx.strokeStyle="rgba(96,170,86,.75)";tx.lineWidth=34;RIVERS.forEach(r=>{line(r);tx.stroke()});
+tx.filter="none";tx.strokeStyle="#22b6e0";tx.lineWidth=3;RIVERS.forEach(r=>{line(r);tx.stroke()});
+
+/* Scene */
+const cv=document.getElementById("gl"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,300);
+const ctl=new THREE.OrbitControls(cam,cv);Object.assign(ctl,{enableDamping:true,dampingFactor:.08,minDistance:6,maxDistance:85,minPolarAngle:.35,maxPolarAngle:1.05,minAzimuthAngle:-.55,maxAzimuthAngle:.55,screenSpacePanning:false});
+scene.add(new THREE.HemisphereLight(0xdfeeff,0x4a3a2a,.55));scene.fog=new THREE.Fog(0x1a3560,52,110);
+const sun=new THREE.DirectionalLight(0xffe2b8,2.1);sun.position.set(-20,15,-6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-24,right:24,top:20,bottom:-20,near:1,far:70});sun.shadow.bias=-.0006;scene.add(sun);
+const ZS=2.5,geo=new THREE.PlaneGeometry(W3,H3,N-1,M-1);geo.rotateX(-Math.PI/2);const pa=geo.attributes.position;for(let i=0;i<pa.count;i++)pa.setY(i,H[i]*ZS);geo.computeVertexNormals();
+const water=new THREE.Mesh(new THREE.PlaneGeometry(W3,H3),new THREE.MeshStandardMaterial({color:0x19d0e6,emissive:0x05414f,transparent:true,opacity:.58,roughness:.08,metalness:.25}));water.rotation.x=-Math.PI/2;water.position.y=-.03;scene.add(water);
+const tex=new THREE.CanvasTexture(tc);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+const ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,roughness:.95}));ground.receiveShadow=true;scene.add(ground);
+const plinth=new THREE.Mesh(new THREE.BoxGeometry(W3+.6,1.4,H3+.6),new THREE.MeshStandardMaterial({color:0x14243f,roughness:.5,metalness:.2}));plinth.position.y=-1.02;scene.add(plinth);
+const rim=new THREE.Mesh(new THREE.BoxGeometry(W3+.8,.08,H3+.8),new THREE.MeshStandardMaterial({color:0xf0c674,metalness:.6,roughness:.35}));rim.position.y=-1.76;scene.add(rim);
+const hAt=(lon,lat)=>{const p=px(lon,lat),x=Math.max(0,Math.min(N-1,Math.round(p[0]*s))),y=Math.max(0,Math.min(M-1,Math.round(p[1]*s)));return Math.max(0,H[y*N+x])*ZS};
+const v3=(lon,lat,lift=0)=>{const p=px(lon,lat);return new THREE.Vector3(p[0]/LAND.w*W3-W3/2,hAt(lon,lat)+lift,p[1]/LAND.h*H3-H3/2)};
+
+/* Landmarks from simple solids, exaggerated in scale for legibility */
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+const mud=new THREE.MeshStandardMaterial({color:0xe2b878,emissive:0x3a1f05,roughness:.75}),mudD=mat(0xb98d55),stone=mat(0xe6d3b0),green=mat(0x4f8f4a),trunk=mat(0x7a5634),dark=mat(0x1b1b1f),wood=mat(0x8a6340),teal=mat(0x2f9e8f),roof=mat(0x8b9a54);
+const gold=new THREE.MeshStandardMaterial({color:0xd8b25a,metalness:.7,roughness:.35});
+function box(w,h,d,m,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);o.castShadow=o.receiveShadow=true;return o}
+function cyl(r1,r2,h,m,x=0,y=0,z=0,seg=16){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m);o.position.set(x,y+h/2,z);o.castShadow=true;return o}
+function palm(x,z,h=.42){const g=new THREE.Group();g.add(cyl(.018,.026,h,trunk,x,0,z,6));for(let k=0;k<6;k++){const l=new THREE.Mesh(new THREE.ConeGeometry(.05,.22,4),green);l.position.set(x,h,z);l.rotation.set(Math.PI/2.4,k*Math.PI/3,0,"YXZ");l.translateY(.09);l.castShadow=true;g.add(l)}return g}
+const BUILD={
+ mosque(){const g=new THREE.Group();g.add(box(.9,.1,.9,mudD));[[0,-.41,.9,.08],[0,.41,.9,.08],[-.41,0,.08,.9],[.41,0,.08,.9]].forEach(w=>g.add(box(w[2],.22,w[3],mud,w[0],.1,w[1])));for(let k=-3;k<=3;k++)g.add(cyl(.018,.018,.22,trunk,k*.1,.1,-.3,6));g.add(box(.82,.03,.18,roof,0,.32,-.3));[[-.72,.3],[.72,-.2],[-.62,-.62],[.66,.56],[.2,.76]].forEach(p=>g.add(palm(...p)));return g},
+ kaaba(){const g=new THREE.Group();g.add(box(1.1,.04,1.1,stone));g.add(box(.34,.42,.3,dark,0,.04,0));g.add(box(.346,.05,.306,gold,0,.33,0));return g},
+ kufa(){const g=new THREE.Group();g.add(box(.7,.1,.6,mudD));for(let i=0;i<9;i++)g.add(box(.14,.12+((i*37)%5)*.02,.14,mud,(i%3-1)*.2,.1,(Math.floor(i/3)-1)*.18));[[-.6,.4],[-.5,-.4],[.55,.5],[.6,-.3],[-.75,0],[0,.62]].forEach(p=>g.add(palm(...p)));g.add(box(.26,.05,.08,wood,.82,0,.1));return g},
+ citadel(){const g=new THREE.Group();g.add(box(1.1,.1,1.1,mudD));[[0,-.5,1.1,.12],[0,.5,1.1,.12],[-.5,0,.12,1.1],[.5,0,.12,1.1]].forEach(w=>g.add(box(w[2],.32,w[3],mud,w[0],.1,w[1])));[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(p=>g.add(cyl(.1,.12,.44,mud,p[0],.1,p[1],10)));g.add(box(.3,.2,.3,stone,0,.1,0));return g},
+ malwiya(){const g=new THREE.Group();g.add(box(1,.06,.6,stone,0,0,.35));for(let k=0;k<6;k++)g.add(cyl(.34-k*.05,.36-k*.05,.14,mud,0,.06+k*.14,0,24));g.add(cyl(.04,.04,.14,mud,0,.9,0,8));for(let k=0;k<5;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.35-k*.05,.012,4,40),mudD);r.rotation.x=Math.PI/2;r.position.y=.2+k*.14;g.add(r)}return g},
+ round(){const g=new THREE.Group();g.add(cyl(.42,.42,.04,mudD,0,0,0,40));const w=new THREE.Mesh(new THREE.TorusGeometry(.42,.06,8,40),mud);w.rotation.x=Math.PI/2;w.position.y=.08;w.castShadow=true;g.add(w);g.add(cyl(.12,.12,.08,stone,0,.04,0,20));const d=new THREE.Mesh(new THREE.SphereGeometry(.12,20,12,0,Math.PI*2,0,Math.PI/2),teal);d.position.y=.12;d.castShadow=true;g.add(d);return g},
+ umayyad(){const g=new THREE.Group();g.add(box(.9,.14,.6,stone));g.add(box(.9,.12,.2,mat(0xc9b088),0,.14,-.2));g.add(cyl(.05,.05,.5,stone,.38,.14,.24,8),cyl(.05,.05,.5,stone,-.38,.14,.24,8));return g},
+ palms(){const g=new THREE.Group();[[0,0],[-.25,.15],[.22,.2],[.1,-.25],[-.18,-.22]].forEach(p=>g.add(palm(...p,.36)));g.add(box(.26,.12,.2,mud,.35,0,0));return g},
+ town(){const g=new THREE.Group();for(let i=0;i<6;i++)g.add(box(.16,.1+((i*7)%3)*.04,.16,mud,(i%3-1)*.2,0,(Math.floor(i/3)-.5)*.22));return g}
+};
+function place(o,isSt){const g=BUILD[o.lm](),pos=v3(...o.ll);g.position.copy(pos);g.scale.setScalar(isSt?1.5:1.15);scene.add(g);o.pos=pos;
+ if(isSt){o.glow=new THREE.Mesh(new THREE.RingGeometry(1.1,1.24,56),new THREE.MeshBasicMaterial({color:0x3ad1c3,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));o.glow.rotation.x=-Math.PI/2;o.glow.position.copy(pos).add(new THREE.Vector3(0,.03,0));scene.add(o.glow)}}
+ST.forEach(o=>place(o,true));PLACES.forEach(o=>place(o,false));
+
+/* Journey thread */
+const order=[0,1,3,2],arcs=[];
+for(let k=1;k<order.length;k++){const a=ST[order[k-1]].pos.clone(),b=ST[order[k]].pos.clone();a.y+=.2;b.y+=.2;const m=a.clone().add(b).multiplyScalar(.5);m.y+=Math.min(3,a.distanceTo(b)*.18)+.6;
+ const c=new THREE.QuadraticBezierCurve3(a,m,b);scene.add(new THREE.Mesh(new THREE.TubeGeometry(c,80,.045,8,false),new THREE.MeshStandardMaterial({color:0xf0c674,emissive:0x8a6512,metalness:.4,roughness:.4})));
+ const sp=new THREE.Mesh(new THREE.SphereGeometry(.1,14,14),new THREE.MeshBasicMaterial({color:0xfff4d1}));scene.add(sp);arcs.push({c,sp,o:k*.33})}
+
+/* Soft clouds */
+const ct=(()=>{const c=cvs(128,128),x=c.getContext("2d"),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const clouds=[];for(let i=0;i<9;i++){const g=new THREE.Group();for(let j=0;j<4;j++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ct,transparent:true,opacity:.5,depthWrite:false}));sp.scale.set(2.6+(j%2)*1.2,1.2,1);sp.position.set(j*.9,(j%2)*.2,(j%3)*.3);g.add(sp)}g.position.set(-W3/2+((i*13)%10)/10*W3,5+(i%3)*.5,-H3/2+((i*7)%10)/10*H3);scene.add(g);clouds.push(g)}
+
+/* Labels */
+const tags=[];
+function tag(o,isSt){const e=document.createElement("button");e.className="tag"+(isSt?"":" city");e.innerHTML=`<span class="c glass">${isSt?`<i>${o.n}</i>`:""}<b>${isSt?o.t:o.name}</b></span><span class="stem"></span>`;e.onclick=()=>open(o,isSt);document.body.append(e);tags.push({e,o,isSt,lift:isSt?(o.lm==="malwiya"?1.75:1.05):.7})}
+ST.forEach(o=>tag(o,true));PLACES.forEach(o=>tag(o,false));
+const regs=REGIONS.map(r=>{const e=document.createElement("div");e.className="region";e.textContent=r[0];document.body.append(e);return{e,v:v3(r[1],r[2],.05)}});
+const tmp=new THREE.Vector3();
+function project(v,el){tmp.copy(v).project(cam);const vis=tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;el.style.display=vis?"":"none";if(vis){el.style.left=(tmp.x*.5+.5)*innerWidth+"px";el.style.top=(-tmp.y*.5+.5)*innerHeight+"px"}}
+
+/* Camera */
+const HOME={p:new THREE.Vector3(1,20,24),t:new THREE.Vector3(2,0,-1.5)};let fly=null;
+const flyTo=(p,t,ms=1300)=>fly={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now(),ms};
+function home(){flyTo(HOME.p.clone(),HOME.t.clone());closeSheet()}
+document.getElementById("reset").onclick=home;
+
+/* Sheet */
+const sheet=document.getElementById("sheet");let sel=null;
+function open(o,isSt){sel=o;tags.forEach(t=>t.e.classList.toggle("sel",t.o===o));const m=innerWidth<760;
+ flyTo(o.pos.clone().add(new THREE.Vector3(m?0:2,m?9:6.5,m?9.5:7)),o.pos.clone().add(new THREE.Vector3(m?0:2.2,0,m?2.2:0)));
+ sheet.innerHTML=`<button class="x glass" id="x" aria-label="إغلاق">✕</button>${isSt?`<div class="img" style="background-image:url(media/diorama/${o.img}.jpg)"></div>`:""}<div class="in"><span class="k">${isSt?`المحطة ${o.n} · ${o.name} · ${o.y}`:"معلم على الطريق"}</span><h2>${isSt?o.t:o.name}</h2><p>${o.d}</p>${isSt?`<div class="row"><a class="go" href="index.html#${o.id}">ادخل المحطة</a>${o.full?`<a class="ghost" href="${o.full}">القصة المصورة</a>`:""}</div><p class="ref">إنسان بعمر 250 سنة، ${o.pg}</p>`:""}</div>`;
+ sheet.classList.add("on");document.getElementById("x").onclick=home;legend()}
+function closeSheet(){sel=null;sheet.classList.remove("on");tags.forEach(t=>t.e.classList.remove("sel"));legend()}
+function legend(){const L=document.getElementById("legend");L.innerHTML=ST.map(o=>`<button aria-pressed="${sel===o}" data-id="${o.id}"><i>${o.n}</i>${o.name}</button>`).join("");L.querySelectorAll("button").forEach(b=>b.onclick=()=>open(ST.find(o=>o.id===b.dataset.id),true))}
+
+/* Loop */
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?55:38;cam.updateProjectionMatrix();if(cam.aspect<1){HOME.p.set(2.6,68,30);HOME.t.set(2.6,0,-1)}else{HOME.p.set(1,20,24);HOME.t.set(2,0,-1.5)}}
+addEventListener("resize",size);size();cam.position.set(4,52,46);ctl.target.copy(HOME.t);flyTo(HOME.p.clone(),HOME.t.clone(),2400);legend();
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function frame(t){requestAnimationFrame(frame);
+ if(fly){const k=Math.min(1,(t-fly.s)/fly.ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(fly.p0,fly.p,e);ctl.target.lerpVectors(fly.t0,fly.t,e);if(k>=1)fly=null}
+ ctl.update();
+ if(!still){arcs.forEach(a=>a.sp.position.copy(a.c.getPoint(((t/4200)+a.o)%1)));ST.forEach((o,i)=>{const k=1+.12*Math.sin(t/500+i);o.glow.scale.set(k,k,k)});clouds.forEach((c,i)=>{c.position.x+=.004+i*.0004;if(c.position.x>W3/2+3)c.position.x=-W3/2-3})}
+ const far=cam.position.distanceTo(ctl.target)>34;
+ tags.forEach(t=>{project(t.o.pos.clone().setY(t.o.pos.y+t.lift),t.e);t.e.classList.toggle("off",!t.isSt&&far)});regs.forEach(r=>project(r.v,r.e));
+ R.render(scene,cam)}
+requestAnimationFrame(frame);setTimeout(()=>{const l=document.getElementById("load");l.style.opacity=0;setTimeout(()=>l.remove(),700)},250);
+</script>
+</body></html>

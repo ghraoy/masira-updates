@@ -1,0 +1,116 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064816"></script><script src="assets/hijri-core.js?v=1797064816"></script><script src="assets/mood.js?v=1797064816"></script><script src="assets/live-update.js?v=1797064816"></script><script src="assets/notices.js?v=1797064816"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خريطة المسيرة — نموذج</title>
+<link rel="stylesheet" href="_ext/f-27cf2ede94.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064816">
+<style>
+/* illustrated antique map on a desk, raised miniature cities, glowing routes (design/refs/map-ref.jpg) */
+html,body{background:#2a1d14!important;color:#F4EFE6}
+body{background:radial-gradient(120% 70% at 50% 30%,#4a3322,#21160f 70%)!important;min-height:100vh}
+.wrap2{max-width:980px;margin:0 auto;padding:10px 12px 30px}
+.glass{background:rgba(255,248,236,.16);border:1px solid rgba(255,240,215,.35);border-radius:22px;box-shadow:0 16px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.top a.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#F4EFE6}
+.top b{flex:1;font:700 1.35rem "Amiri",serif}
+.top small{display:block;font:600 .68rem var(--head);color:#e9cf9f}
+.jr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 8px;padding-bottom:2px}
+.jr::-webkit-scrollbar{display:none}
+.jr button{flex:0 0 auto;padding:8px 13px;border-radius:99px;font:700 .74rem var(--head);background:rgba(255,248,236,.12);border:1px solid rgba(255,240,215,.3);color:#f1e3c8}
+.jr button.on{background:#E0A85A;border-color:#E0A85A;color:#2a1d14;box-shadow:0 0 18px rgba(224,168,90,.6)}
+.mapw{position:relative;width:100%;aspect-ratio:1529/2048;border-radius:22px;overflow:hidden;background:#3a2a1c url(media/proto/map-desk2.jpg) center/cover;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.mapw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route.glow{stroke:#bfe6ff;stroke-width:9;opacity:.35;filter:blur(3px)}
+.route.core{stroke:#fff6dc;stroke-width:3}
+.route.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drw 1.6s ease forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+.city{position:absolute;transform:translate(50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer}
+.city .dot{width:16px;height:16px;border-radius:50%;background:#fff6dc;box-shadow:0 0 0 4px rgba(224,168,90,.55),0 0 22px 6px rgba(255,230,170,.7);animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(224,168,90,.18),0 0 26px 10px rgba(255,230,170,.5)}}
+.city .lb{font:700 clamp(.82rem,2.6vw,1.12rem)/1 "Amiri",serif;color:#3b2412;padding:3px 9px 5px;border-radius:9px;background:rgba(246,232,200,.86);border:1px solid rgba(120,80,40,.35);box-shadow:0 3px 10px rgba(0,0,0,.25);white-space:nowrap}
+.city.dim{opacity:.8}.city.dim .dot{animation:none;box-shadow:0 0 0 3px rgba(224,168,90,.35)}
+.city.on .lb{background:#E0A85A;color:#2a1d14}
+.city.on .dot{background:#E0A85A}
+/* leg card for the selected journey */
+.leg{margin-top:10px;padding:14px 16px}
+.leg small{font:700 .7rem var(--head);color:#E0A85A}
+.leg h3{font:700 1.3rem/1.4 "Amiri",serif;margin:2px 0 4px}
+.leg p{font-size:.95rem;line-height:1.85;color:rgba(244,239,230,.9)}
+.leg .nv{display:flex;gap:8px;align-items:center;margin-top:10px}
+.leg .nv .sp{flex:1;text-align:center;font:600 .7rem var(--head);color:rgba(244,239,230,.7)}
+.leg .steps2{display:flex;gap:4px;margin-top:10px}
+.leg .steps2 i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}
+.leg .steps2 i.on{background:#E0A85A}
+/* city sheet */
+dialog.cs{border:0;padding:0;margin:auto auto 0;width:min(640px,100%);max-height:84vh;border-radius:26px 26px 0 0;background:rgba(40,28,18,.82);color:#F4EFE6;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,240,215,.35)}
+dialog.cs::backdrop{background:rgba(10,6,3,.55)}
+dialog.cs[open]{animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.cs .im{height:190px;background:center/cover;position:relative}
+.cs .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(40,28,18,.95))}
+.cs .x{position:absolute;top:12px;left:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff}
+.cs .bd{padding:0 18px 22px;margin-top:-40px;position:relative;z-index:2}
+.cs h3{font:700 1.8rem/1.2 "Amiri",serif}
+.cs .sub{font:600 .76rem var(--head);color:#e9cf9f;margin:2px 0 10px}
+.cs .who{display:flex;flex-direction:column;gap:6px}
+.cs .who a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,248,236,.1);border:1px solid rgba(255,240,215,.2);color:#F4EFE6}
+.cs .who a b{font:700 .88rem var(--head)}
+.cs .who a small{display:block;font:500 .74rem var(--head);color:rgba(244,239,230,.75)}
+.cs .who a i{font-style:normal;margin-inline-start:auto;color:#E0A85A}
+.note2{margin-top:14px;text-align:center;font:500 .72rem var(--head);color:rgba(244,239,230,.6)}
+</style>
+
+<div class="wrap2">
+ <header class="top glass"><a class="ic" href="proto-home.html" aria-label="الرئيسية">→</a><b>خريطة المسيرة<small>من مكة إلى طوس · اضغط على مدينة أو اختر رحلة</small></b></header>
+ <div class="jr" id="jr"></div>
+ <div class="mapw" id="map"><svg id="svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+ <div class="leg glass" id="leg"></div>
+ <p class="note2">نموذج أولي للخريطة · المجسّمات تصوير فني تقريبي لا يطابق المقياس الجغرافي · بلا وجوه</p>
+</div>
+<dialog class="cs" id="cs"></dialog>
+
+<script src="assets/common.js?v=1797064816"></script>
+<script>
+/* city positions in % of the map image (x from the left, y from the top) */
+const C={
+ mecca:{n:"مكة المكرمة",x:24.1,y:62,img:"mecca",sub:"البعثة والولادة",who:[["prophet","ولد فيها وبُعث نبياً"],["zahra","ولدت فيها"],["husayn","مرّ بها في طريقه إلى العراق سنة 60 هـ"]]},
+ medina:{n:"المدينة المنورة",x:29.5,y:47.5,img:"medina",sub:"دار الهجرة والبقيع",who:[["prophet","هاجر إليها وأقام الدولة"],["zahra","عاشت فيها وفيها قبرها"],["hasan","مدفون في البقيع"],["sajjad","مدفون في البقيع"],["baqir","مدفون في البقيع"],["sadiq","مدفون في البقيع"]]},
+ kufa:{n:"الكوفة",x:56.9,y:39.5,img:"kufa",sub:"عاصمة أمير المؤمنين",who:[["ali","اتخذها عاصمة واستشهد في مسجدها 40 هـ"],["hasan","بويع فيها بالخلافة"]]},
+ karbala:{n:"كربلاء",x:51.2,y:33.2,img:"camp",sub:"الطف 61 هـ",who:[["husayn","استشهد فيها يوم عاشوراء"]]},
+ damascus:{n:"الشام",x:33.5,y:22.5,img:"damascus",sub:"عاصمة الأمويين",who:[["sajjad","حُمل إليها أسيراً بعد كربلاء"]]},
+ samarra:{n:"سامراء",x:57.9,y:21,img:"samarra",sub:"العسكر",who:[["hadi","أُشخص إليها وفيها قبره"],["askari","عاش فيها تحت الرقابة وفيها قبره"],["mahdi","وُلد فيها 255 هـ"]]},
+ baghdad:{n:"بغداد",x:67.6,y:30,img:"baghdad",sub:"عاصمة العباسيين",who:[["kazim","سُجن فيها واستشهد 183 هـ"],["jawad","استشهد فيها 220 هـ"]]},
+ tus:{n:"طوس (مشهد)",x:89,y:34.5,img:"tus",sub:"خراسان",who:[["rida","استشهد فيها 203 هـ وفيها مرقده"]]}};
+/* journeys: ordered stops with a sentence for each leg, so the line always comes with its explanation */
+const J=[
+ {t:"هجرة النبي (ص)",s:["mecca","medina"],legs:["من مكة إلى يثرب سنة 1 هـ، فصارت «المدينة» وقامت فيها الدولة الأولى."]},
+ {t:"مسير الحسين (ع)",s:["medina","mecca","karbala"],legs:["خرج من المدينة رافضاً بيعة يزيد سنة 60 هـ ونزل مكة.","ثم خرج من مكة إلى العراق، فحوصر في كربلاء واستشهد يوم العاشر من المحرم 61 هـ."]},
+ {t:"ركب السبايا",s:["karbala","kufa","damascus","medina"],legs:["حُمل السبايا ومعهم الإمام السجاد (ع) من كربلاء إلى الكوفة.","ثم إلى الشام حيث مجلس يزيد وخطبة السيدة زينب (ع).","ثم عادوا إلى المدينة."]},
+ {t:"علي (ع) إلى الكوفة",s:["medina","kufa"],legs:["انتقل أمير المؤمنين (ع) من المدينة إلى الكوفة سنة 36 هـ فصارت عاصمته."]},
+ {t:"الكاظم (ع) إلى بغداد",s:["medina","baghdad"],legs:["حُمل الإمام الكاظم (ع) من المدينة إلى سجون بغداد حتى استشهد فيها."]},
+ {t:"الرضا (ع) إلى خراسان",s:["medina","baghdad","tus"],legs:["استقدمه المأمون من المدينة عبر العراق.","إلى خراسان لولاية العهد، واستشهد في طوس سنة 203 هـ."]},
+ {t:"الهادي (ع) إلى سامراء",s:["medina","samarra"],legs:["أشخصه المتوكل من المدينة إلى سامراء ليبقى تحت الرقابة، وفيها عاش ابنه العسكري (ع)."]}];
+const map=$("#map"),svg=$("#svg");
+map.insertAdjacentHTML("beforeend",Object.entries(C).map(([k,c])=>`<button class="city" data-k="${k}" style="right:${(100-c.x).toFixed(1)}%;top:${c.y}%"><span class="dot"></span><span class="lb">${c.n}</span></button>`).join(""));
+$("#jr").innerHTML=J.map((j,i)=>`<button data-i="${i}">${j.t}</button>`).join("");
+let cur=-1,step=0;
+const path=(a,b)=>{const p=C[a],q=C[b],mx=(p.x+q.x)/2,my=(p.y+q.y)/2,dx=q.x-p.x,dy=q.y-p.y;return`M${p.x} ${p.y} Q${mx-dy*.18} ${my+dx*.18} ${q.x} ${q.y}`};
+const draw=()=>{const j=J[cur];
+ svg.innerHTML=j.s.slice(0,step+2).map((k,i,a)=>i?`<path class="route glow" vector-effect="non-scaling-stroke" d="${path(a[i-1],k)}"/><path pathLength="1" class="route core${i===step+1?" draw":""}" vector-effect="non-scaling-stroke" d="${path(a[i-1],k)}"/>`:"").join("");
+ 
+ $$(".city").forEach(c=>{c.classList.toggle("dim",!j.s.includes(c.dataset.k));c.classList.toggle("on",c.dataset.k===j.s[step+1])});
+ $("#leg").innerHTML=`<small>${j.t} · المرحلة ${step+1} من ${j.legs.length}</small><h3>${C[j.s[step]].n} ← ${C[j.s[step+1]].n}</h3><p>${esc(j.legs[step])}</p>
+  <div class="steps2">${j.legs.map((_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>
+  <div class="nv"><button class="btn g sm" data-d="-1"${step?"":" disabled"}>→ السابقة</button><span class="sp">اضغط على المدينة لتعرف من عاش فيها</span><button class="btn sm" data-d="1"${step<j.legs.length-1?"":" disabled"}>التالية ←</button></div>`};
+const pick=i=>{cur=i;step=0;$$("#jr button").forEach((b,k)=>b.classList.toggle("on",k===i));draw()};
+$("#jr").onclick=e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)};
+$("#leg").onclick=e=>{const b=e.target.closest("[data-d]");if(b){step+=+b.dataset.d;draw()}};
+const cs=$("#cs");
+map.onclick=e=>{const b=e.target.closest(".city");if(!b)return;const c=C[b.dataset.k];
+ cs.innerHTML=`<div class="im" style="background-image:url(media/photo/${c.img}.jpg)"><button class="x" aria-label="إغلاق">✕</button></div><div class="bd"><h3>${c.n}</h3><div class="sub">${c.sub}</div>
+  <div class="who">${c.who.map(([id,t])=>{const f=figById(id);return`<a href="imam.html?w=${id}"><span><b>${f.n} ${f.h}</b><small>${t}</small></span><i>←</i></a>`}).join("")}</div></div>`;
+ cs.querySelector(".x").onclick=()=>cs.close();cs.showModal()};
+cs.onclick=e=>{if(e.target===cs)cs.close()};
+pick(1);
+</script>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064815"></script><script src="assets/hijri-core.js?v=1797064815"></script><script src="assets/mood.js?v=1797064815"></script><script src="assets/live-update.js?v=1797064815"></script><script src="assets/notices.js?v=1797064815"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استكشف — مسرى</title>
+<link rel="stylesheet" href="_ext/f-27cf2ede94.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064815">
+<style>
+.hi{margin:14px 4px 4px}.hi h1{font:700 2rem/1.3 var(--serif)!important}.hi p{font:500 .9rem var(--body);color:var(--muted)}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(min-width:760px){.doors{grid-template-columns:repeat(3,1fr)}}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:14px;border-radius:26px;overflow:hidden;color:#F4EFE6}
+.door.big{grid-column:span 2;min-height:230px}
+.door .bg{position:absolute;inset:0;background:center/cover;transition:transform .6s}
+.door:hover .bg{transform:scale(1.06)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,.05),rgba(8,22,32,.85))}
+.door>*:not(.bg){position:relative;z-index:2}
+.door small{font:700 .68rem var(--head);color:var(--gold)}
+.door b{font:700 1.45rem/1.3 var(--serif)}
+.door em{font:500 .78rem/1.5 var(--head);font-style:normal;color:rgba(244,239,230,.85)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.fg{border-radius:18px;overflow:hidden;color:var(--text);text-align:center}
+.fg .im{height:80px;background:center/cover}.fg b{display:block;padding:6px 4px 8px;font:700 .86rem/1.3 var(--serif)}
+.sect{margin:22px 4px 0;font:700 1.3rem var(--serif)}
+.old{display:block;text-align:center;margin:22px 0 4px;font:600 .74rem var(--head);color:var(--muted)}
+</style>
+<div class="wrap">
+ <header class="topbar gl">
+  <a class="ic" href="home.html" aria-label="اليوم">→</a>
+  <div class="tt"><b>استكشف <i>المسيرة</i></b><small>كل المحتوى في مكان واحد</small></div>
+  <button class="ic t" id="themeB" aria-label="تبديل الوضع">☀</button>
+ </header>
+ <div class="hi"><h1>إلى أين اليوم؟</h1><p>اختر باباً، وادخل منه على مهل.</p></div>
+ <div class="doors">
+  <a class="door big" href="map.html"><span class="bg" style="background-image:url(media/proto/map-desk2.jpg)"></span><small>الخريطة المصوّرة</small><b>رحلات الأئمة بين المدن</b><em>مسير الحسين، ركب السبايا، الرضا إلى خراسان…</em></a>
+  <a class="door" href="slider.html"><span class="bg" style="background-image:url(media/plinth/samarra.jpg);background-position:50% 62%"></span><small>المسيرة</small><b>من مكة إلى سامراء</b><em>13 محطة بمجسّمات المدن</em></a>
+  <a class="door" href="calendar.html"><span class="bg" style="background-image:url(media/plinth/mecca.jpg);background-position:50% 62%"></span><small>التقويم</small><b>مناسبات المعصومين</b><em>مع تذكير على هاتفك</em></a>
+  <a class="door" href="library.html"><span class="bg" style="background-image:url(media/study/zahra-desk.jpg)"></span><small>المكتبة</small><b>الكتب الثلاثة كاملة</b><em>اقرأ وابحث في 16 مجلداً</em></a>
+  <a class="door" href="curriculum.html"><span class="bg" style="background-image:url(media/plinth/kufa.jpg);background-position:50% 62%"></span><small>المنهج</small><b>14 وحدة دراسية</b><em>بثلاث قراءات متقابلة</em></a>
+ </div>
+ <h2 class="sect">الأربعة عشر</h2>
+ <div class="figs" id="figs"></div>
+ <a class="old" href="home-v1.html">↺ الواجهة السابقة</a>
+</div>
+<script src="assets/common.js?v=1797064815"></script>
+<script>
+const MOM={prophet:"prophet-0",ali:"ali-1",zahra:"zahra-mosque",hasan:"hasan-6",husayn:"husayn-5",sajjad:"sajjad-2",baqir:"baqir-3",sadiq:"sadiq-4",kazim:"kazim-8",rida:"rida-4",jawad:"jawad-4",hadi:"hadi-6",askari:"askari-2",mahdi:"mahdi-zuhur"};
+$("#figs").innerHTML=FIG.map(f=>`<a class="fg gl tilt" href="imam.html?w=${f.id}"><span class="im" style="display:block;background-image:url(media/story/${MOM[f.id]}.jpg)"></span><b>${esc(f.n.replace(/^(الإمام|السيدة|النبي) /,""))} ${f.h}</b></a>`).join("");
+</script>
+</html>

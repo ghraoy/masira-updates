@@ -1,0 +1,118 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="assets/i18n.js?v=1797064815"></script><script src="assets/hijri-core.js?v=1797064815"></script><script src="assets/mood.js?v=1797064815"></script><script src="assets/live-update.js?v=1797064815"></script><script src="assets/notices.js?v=1797064815"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المنهج المدمج</title>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<link rel="stylesheet" href="assets/theme.css?v=1797064815">
+<style>
+.lead{margin-top:14px;padding:16px 18px;border-radius:22px}
+.lead h1{font:800 1.35rem/1.35 var(--head)}
+.lead p{color:var(--muted);margin-top:6px;font-size:.92rem}
+.part{margin:20px 4px 8px;font:800 .82rem var(--head);color:var(--accentT);letter-spacing:.02em}
+.unit{border-radius:22px;padding:14px 16px;margin-bottom:8px}
+.unit .hd{display:flex;gap:12px;align-items:flex-start}
+.unit .n{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;font:800 1.05rem var(--head);background:linear-gradient(140deg,rgba(224,168,90,.25),rgba(31,162,166,.2));color:var(--accentT)}
+.unit h2{font:800 1.02rem/1.4 var(--head)}
+.unit .q{font:500 .84rem var(--body);color:var(--muted);margin-top:2px}
+.unit .w{font:600 .7rem var(--head);color:var(--chipT);margin-top:4px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.srcs a{display:flex;flex-direction:column;padding:7px 11px;border-radius:14px;background:var(--cell);border:1px solid var(--line);font:700 .76rem/1.4 var(--head)}
+.srcs a small{font:500 .66rem var(--head);color:var(--muted)}
+.srcs a.none{opacity:.45;pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.thr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.thread{padding:12px 14px;border-radius:18px}
+.thread b{display:block;font:800 .92rem var(--head)}
+.thread small{display:block;font:500 .76rem var(--body);color:var(--muted);margin-top:2px}
+.thread .acts a{font-size:.72rem;padding:5px 10px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.84rem}
+.cmp th{font:800 .78rem var(--head);color:var(--accentT);text-align:start;padding:4px 8px}
+.cmp td{background:var(--cell);padding:10px;vertical-align:top}
+.cmp td:first-child{border-radius:0 12px 12px 0;font:800 .8rem var(--head);color:var(--muted);width:28px;text-align:center}
+.cmp td:last-child{border-radius:12px 0 0 12px}
+
+.ptabs{position:sticky;top:calc(max(12px,env(safe-area-inset-top)) + 64px);z-index:12;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;padding:5px;border-radius:22px}
+.ptabs button{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:17px;color:var(--muted);transition:.25s}
+.ptabs b{font:700 1.15rem/1 var(--serif)}.ptabs small{font:600 .6rem/1.4 var(--head);text-align:center}
+.ptabs button.on{color:#fff;background:linear-gradient(140deg,var(--acc2),var(--acc));box-shadow:0 8px 20px rgba(18,128,132,.35)}
+.ppart{display:none;animation:fd .35s ease}.ppart.on{display:block}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+.unit{transition:transform .3s}.unit:hover{transform:translateY(-2px)}
+.pnext{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:14px 16px;border-radius:22px;text-align:start;color:var(--text)}
+.pnext i{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;color:#fff;background:linear-gradient(140deg,var(--acc2),var(--acc));box-shadow:0 8px 20px rgba(18,128,132,.35)}
+.pnext small{display:block;font:700 .7rem var(--head);color:var(--muted)}.pnext b{font:700 1.15rem var(--serif)}
+</style>
+
+<div class="wrap">
+ <header class="topbar gl">
+  <a class="ic" href="home.html" aria-label="الرئيسية">→</a>
+  <div class="tt"><b>المنهج <i>المدمج</i></b><small>14 وحدة · ثلاثة كتب · قراءات متقابلة</small></div>
+  <a class="ic" href="ask.html" aria-label="اسأل المساعد">✦</a>
+  <button class="ic t" id="themeB" aria-label="تبديل الوضع">☀</button>
+ </header>
+ <section class="lead gl">
+  <h1>كيف ندرس مسرى؟</h1>
+  <p>لكل وحدة ثلاث قراءات: «أعلام الهداية» للوقائع والتفاصيل، والشهيد الصدر للمنهج والدور المشترك، والخامنئي للمسيرة الواحدة وبعدها السياسي. اضغط <span data-lv="r">على أي مصدر لتفتح صفحته في المكتبة، أو </span>على اسم المعصوم لتقرأ سيرته المفصلة.</p>
+ </section>
+ <div id="units"></div>
+
+ <h2 class="sec-t">قراءتان للمراحل</h2>
+ <div class="card gl" style="overflow-x:auto">
+  <table class="cmp"><tr><th></th><th>الصدر — ثلاث مراحل</th><th>الخامنئي — أربع مراحل</th></tr>
+   <tr><td>1</td><td><b>تفادي صدمة الانحراف</b>: من وفاة النبي إلى الإمام السجاد <a class="src" href="library.html#b=sadr&p=124">الصدر ص 124</a></td><td><b>السكوت والتعاون</b> 11–35 هـ <a class="src" href="library.html#b=insan250&p=69">الخامنئي ص 68</a></td></tr>
+   <tr><td>2</td><td><b>بناء الكتلة الصالحة</b>: «شبه بداية» مع الإمام الباقر <a class="src" href="library.html#b=sadr&p=125">الصدر ص 125</a></td><td><b>الحكم</b> 35–41 هـ</td></tr>
+   <tr><td>3</td><td><b>التوسع والإعداد لتسلّم الحكم</b>: من زمن الإمام الكاظم <a class="src" href="library.html#b=sadr&p=126">الصدر ص 126</a></td><td><b>العمل قصير المدى</b> 41–61 هـ</td></tr>
+   <tr><td>4</td><td>—</td><td><b>البرنامج بعيد المدى</b> من 61 هـ إلى نهاية المسيرة <a class="src" href="library.html#b=insan250&p=71">الخامنئي ص 70</a></td></tr>
+  </table>
+  <p class="muted" style="font-size:.74rem;margin-top:6px">الجدول تلخيص من المحرر، وليس نصاً للمؤلفين.</p>
+ </div>
+
+ <h2 class="sec-t">خيوط عابرة</h2>
+ <div class="thr" id="threads"></div>
+ <p class="note">مسودة منهج للمراجعة. الصفحات تقريبية في بعض المواضع وتُضبط مع تحرير كل وحدة.</p>
+</div>
+
+<script src="assets/common.js?v=1797064815"></script>
+<script>
+/* a: [volumes of أعلام الهداية], s: [first,last] pages of al-Sadr, k: [first,last] printed pages of Khamenei */
+const PARTS=[
+ ["أ · المدخل والمنهج",[
+  {t:"كيف نقرأ حياة الأئمة؟",q:"لماذا ندرس الأئمة ككل مترابط، لا كل إمام وحده؟",a:[],s:[105,121],k:[5,18]},
+  {t:"الوحي والنبوة",q:"كيف أسّس النبي (ص) للمجتمع الإسلامي، وما معنى الوحي والتجديد في النبوة؟",w:["prophet"],a:[1],s:[63,104],k:[19,58]},
+  {t:"الإمامة ومراحلها",q:"ما المراحل التي مرّت بها مسرى؟ قراءتان: ثلاث مراحل وأربع.",a:[],s:[123,155],k:[59,72]}]],
+ ["ب · مرحلة التحصين",[
+  {t:"بعد وفاة النبي",q:"ماذا حدث بعد رحيل النبي (ص)، وكيف حُصّنت الرسالة؟",w:["zahra"],a:[3],s:[155,265],k:[109,124]},
+  {t:"الإمام علي في الحكم",q:"كيف حكم الإمام علي (ع)، وما الفرق بين حكومته وحكومة النبي (ص)؟",w:["ali"],a:[2],s:[265,383],k:[73,108]},
+  {t:"الإمام الحسن",q:"لماذا صالح الإمام الحسن (ع)، وماذا حفظ الصلح؟",w:["hasan"],a:[4],s:[383,439],k:[125,154]},
+  {t:"الإمام الحسين",q:"لماذا رفض الإمام الحسين (ع) البيعة؟ وما «أخلاقية الهزيمة» و«أخلاقية الإرادة»؟",w:["husayn"],a:[5],s:[439,567],k:[155,202]},
+  {t:"الإمام السجاد",q:"كيف بنى الإمام السجاد (ع) الأمة بعد كربلاء بالدعاء والتعليم؟",w:["sajjad"],a:[6],s:[567,582],k:[203,248]}]],
+ ["ج · مرحلة البناء",[
+  {t:"الإمام الباقر",q:"كيف حدّد الإمام الباقر (ع) ملامح التشيع فكرياً وتنظيمياً؟",w:["baqir"],a:[7],s:[581,610],k:[249,276]},
+  {t:"الإمام الصادق",q:"كيف اتسعت مدرسة الإمام الصادق (ع)، ولماذا يكتنف سيرته الغموض؟",w:["sadiq"],a:[8],s:null,k:[277,310]}]],
+ ["د · مرحلة التوسع والمواجهة",[
+  {t:"الإمام الكاظم",q:"لماذا سُجن الإمام الكاظم (ع) سنوات طويلة؟",w:["kazim"],a:[9],s:[126,127],k:[311,332]},
+  {t:"الإمام الرضا",q:"لماذا قبل الإمام الرضا (ع) ولاية العهد، وكيف أفشل خطة المأمون؟",w:["rida"],a:[10],s:[609,638],k:[333,352]},
+  {t:"الإمام الجواد والإمامة المبكرة",q:"كيف تولّى الإمام الجواد (ع) الإمامة صغيراً، ثم الهادي والعسكري (ع)؟",w:["jawad","hadi","askari"],a:[11,12,13],s:[637,656],k:[353,368]},
+  {t:"المهدي والانتظار",q:"ما الغيبة، وما معنى الانتظار ومسؤولية عصر الغيبة؟",w:["mahdi"],a:[14],s:null,k:[369,390]}]]];
+let n=0;
+$("#units").innerHTML=`<div class="ptabs gl" id="ptabs">${PARTS.map(([pt],k)=>`<button data-p="${k}"><b>${pt.split(" · ")[0]}</b><small>${pt.split(" · ")[1]||""}</small></button>`).join("")}</div>`+PARTS.map(([pt,us],k)=>`<div class="ppart" data-p="${k}"><div class="part">${pt}</div>`+us.map(u=>{const i=n++;
+ const aal=u.a.map(v=>`<a href="library.html#b=aalam${String(v).padStart(2,"0")}&p=1">أعلام الهداية ج${v}<small>${(figById(FIG[v-1].id)||{}).short||""}</small></a>`).join("");
+ const sd=u.s?`<a href="library.html#b=sadr&p=${u.s[0]}">الصدر<small>ص ${u.s[0]}–${u.s[1]}</small></a>`:`<a class="none">الصدر<small>لا يتناولها مباشرة</small></a>`;
+ const kh=u.k?`<a href="library.html#b=insan250&p=${u.k[0]+1}">الخامنئي<small>ص ${u.k[0]}–${u.k[1]}</small></a>`:"";
+ return`<article class="unit gl"><div class="hd"><span class="n">${i}</span><div><h2>${u.t}</h2><div class="q">${u.q}</div></div></div>
+ <div class="srcs">${aal}${sd}${kh}</div>
+ <div class="acts">${(u.w||[]).map(w=>`<a class="btn" href="imam.html?w=${w}">${figById(w).n}</a>`).join("")}<a class="btn g" href="ask.html#q=${encodeURIComponent(u.q)}">✦ اسأل المساعد</a></div></article>`}).join("")+(k<PARTS.length-1?`<button class="pnext gl" data-to="${k+1}"><i>←</i><span><small>أنهيت هذا الجزء · التالي</small><b>${PARTS[k+1][0]}</b></span></button>`:"")+`</div>`).join("");
+const part=(k,sc)=>{$$("#ptabs button").forEach(b=>b.classList.toggle("on",+b.dataset.p===k));$$(".ppart").forEach(p=>p.classList.toggle("on",+p.dataset.p===k));if(sc)scrollTo({top:$("#ptabs").getBoundingClientRect().top+scrollY-80,behavior:"smooth"})};
+$("#ptabs").onclick=e=>{const b=e.target.closest("button");if(b)part(+b.dataset.p,1)};
+$$(".pnext").forEach(b=>b.onclick=()=>part(+b.dataset.to,1));part(0);
+const TH=[["النظرة الكلية / الإنسان الواحد","الأئمة ككل مترابط، تختلف الأدوار والهدف واحد","النظرة الكلية"],
+ ["الانحراف وتحصين الرسالة","عنوان كتاب الصدر نفسه، ومحور المرحلة الأولى","تحصين الرسالة"],
+ ["الكتلة الصالحة والتشكيلات","بناء الجماعة المؤمنة بزعامة أهل البيت","الكتلة الصالحة"],
+ ["أخلاقية الهزيمة وأخلاقية الإرادة","قراءة الصدر لثورة الحسين وأثرها","أخلاقية الهزيمة"],
+ ["الصلح والهدنة","صلح الإمام الحسن: الظروف والثمار","صلح الحسن"],
+ ["المواجهة الهادئة وولاية العهد","موقف الرضا من خطة المأمون","ولاية العهد"],
+ ["الإمامة المبكرة","إمامة الجواد صغير السن","الإمامة المبكرة"],
+ ["التقية","حفظ الجماعة في ظروف الشدة","التقية"],
+ ["الانتظار","الأمل والعمل في عصر الغيبة","الانتظار"]];
+$("#threads").innerHTML=TH.map(([t,d,q])=>`<div class="thread gl"><b>${t}</b><small>${d}</small><div class="acts"><a class="btn g" href="library.html#q=${encodeURIComponent(q)}">ابحث في الكتب</a><a class="btn g" href="ask.html#q=${encodeURIComponent("اشرح مفهوم «"+t+"» كما في الكتب الثلاثة")}">✦ اشرح</a></div></div>`).join("");
+</script>
+</html>

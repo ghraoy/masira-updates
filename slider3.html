@@ -1,0 +1,167 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدن المسير</title>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<style>
+:root{--head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif;--sw:74vw;--sh:min(50vh,118vw);
+ --gold:#E0A85A;--gold2:#B9822F;--teal:#1FA2A6;--kashi:#1C5B7A;--lapis:#132A3A;--ivory:#F4EFE6}
+/* night (lazuli) is the default */
+:root{color-scheme:dark;--bg:radial-gradient(120% 80% at 70% 0%,#1d4157 0%,#132A3A 45%,#0a1822 100%);--text:#F4EFE6;--muted:rgba(244,239,230,.68);
+ --glass:rgba(19,42,58,.58);--edge:rgba(224,168,90,.28);--shadow:0 18px 44px rgba(0,8,14,.45);--chip:rgba(31,162,166,.18);--chipT:#7fe0e0;--ambOp:.55;--ambF:blur(50px) saturate(1.2) brightness(.45);--track:rgba(244,239,230,.16);--dot:#20394a;--accentT:#E0A85A}
+:root[data-theme="day"]{color-scheme:light;--bg:radial-gradient(120% 80% at 70% 0%,#fffaf1 0%,#F4EFE6 50%,#ece3d3 100%);--text:#132A3A;--muted:rgba(19,42,58,.62);
+ --glass:rgba(255,252,246,.82);--edge:rgba(185,130,47,.32);--shadow:0 16px 38px rgba(60,45,20,.16);--chip:rgba(31,162,166,.13);--chipT:#127a7d;--ambOp:.28;--ambF:blur(60px) saturate(1.1) brightness(1.15);--track:rgba(19,42,58,.14);--dot:#e6dccb;--accentT:#B9822F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{direction:rtl;color:var(--text);background:var(--bg);font:400 15px/1.75 var(--body);display:flex;flex-direction:column;transition:background .5s,color .5s}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.gl{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--shadow)}
+.amb{position:fixed;inset:-60px;background-size:cover;background-position:center;filter:var(--ambF);opacity:0;transition:opacity 1s;z-index:-1}
+.amb.on{opacity:var(--ambOp)}
+header{flex:0 0 auto;margin:max(12px,env(safe-area-inset-top)) 12px 0;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:20px;z-index:3}
+header .back{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--chip);color:var(--chipT);font-size:19px}
+header .tt{flex:1;min-width:0}
+header b{display:block;font:800 1rem/1.3 var(--head)}
+header b i{font-style:normal;color:var(--accentT)}
+header small{color:var(--muted);font:500 .72rem var(--head);white-space:nowrap}
+.theme{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--chip);color:var(--accentT);font-size:17px}
+.mini{position:relative;width:92px;height:62px;border-radius:12px;overflow:hidden;flex:0 0 auto;box-shadow:0 0 0 1px var(--edge)}
+.mini img{position:absolute;width:100%;left:0;top:50%;transform:translateY(-50%)}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:relative;flex:0 0 auto;margin-top:12px}
+.track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px calc((100vw - var(--sw))/2) 10px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 var(--sw);height:var(--sh);scroll-snap-align:center;padding:0 6px;perspective:900px}
+.card3d{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);transform-origin:50% 60%;will-change:transform,filter;cursor:pointer}
+.card3d::before{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 1px rgba(224,168,90,.5);z-index:2;pointer-events:none}
+.card3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.08));transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+.slide.on .card3d img{--z:1.0}
+.card3d::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,transparent 30%,transparent 52%,rgba(8,22,32,.8) 100%)}
+.card3d .num{position:absolute;top:12px;right:12px;z-index:3;padding:3px 11px;border-radius:99px;font:700 .74rem var(--head);color:#F4EFE6;background:rgba(19,42,58,.55);border:1px solid rgba(224,168,90,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.card3d .cap{position:absolute;bottom:14px;right:16px;left:16px;z-index:3;color:#F4EFE6}
+.card3d .cap b{display:block;font:800 clamp(1.5rem,6.5vw,2.4rem)/1.1 var(--head);text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.card3d .cap span{font:600 .8rem var(--head);color:var(--gold)}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;display:none;place-items:center;font-size:20px;z-index:2;transition:opacity .3s;color:var(--accentT)}
+.arr:disabled{opacity:.25}
+.arr.r{right:max(16px,calc((100vw - var(--sw))/2 - 70px))}.arr.l{left:max(16px,calc((100vw - var(--sw))/2 - 70px))}
+.tl{flex:0 0 auto;position:relative;margin:4px 0 0;overflow-x:auto;scrollbar-width:none;padding:6px calc(50vw - 40px) 4px}
+.tl::-webkit-scrollbar{display:none}
+.tl ol{list-style:none;display:flex;gap:0;position:relative}
+.tl ol::before{content:"";position:absolute;top:13px;left:40px;right:40px;height:2px;background:var(--track)}
+.tl li{flex:0 0 80px;text-align:center;position:relative}
+.tl button{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:2px 0;color:var(--muted);font:600 .7rem/1.2 var(--head);transition:color .3s}
+.tl i{width:12px;height:12px;border-radius:50%;background:var(--dot);border:2px solid var(--track);margin-top:7px;transition:all .35s}
+.tl li.past i{background:var(--teal);border-color:var(--teal)}
+.tl li.on button{color:var(--text)}
+.tl li.on i{width:18px;height:18px;margin-top:4px;background:var(--gold);border-color:var(--ivory);box-shadow:0 0 0 5px rgba(31,162,166,.3)}
+.info{position:relative;flex:1 1 auto;min-height:0;margin:8px 12px max(12px,env(safe-area-inset-bottom));border-radius:24px;padding:14px 18px;overflow:auto}
+.info::after{content:"";position:absolute;top:12px;left:12px;width:30px;height:30px;opacity:.4;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23E0A85A' stroke-width='1.2'%3E%3Crect x='9' y='9' width='22' height='22'/%3E%3Crect x='9' y='9' width='22' height='22' transform='rotate(45 20 20)'/%3E%3Ccircle cx='20' cy='20' r='4' stroke='%231FA2A6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.info .in{transition:opacity .35s,transform .35s}
+.info.swap .in{opacity:0;transform:translateY(8px)}
+.info .yr{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--chip);color:var(--chipT);font:700 .74rem var(--head)}
+.info .yr.g{background:rgba(224,168,90,.16);color:var(--accentT)}
+.info h2{font:800 1.25rem/1.35 var(--head);margin-top:6px}
+.info .who{color:var(--accentT);font:600 .84rem var(--head)}
+.info p{margin-top:6px;font-size:.94rem;opacity:.92}
+.info .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.info .src{color:var(--muted);font-size:.72rem;flex:1;min-width:140px}
+.btn{padding:9px 16px;border-radius:14px;font:700 .84rem var(--head);background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(31,162,166,.3)}
+.btn.dis{background:var(--chip);color:var(--muted);box-shadow:none}
+.note{position:absolute;left:16px;bottom:-4px;font:500 .62rem var(--head);color:var(--muted);z-index:3}
+@media (min-width:900px){
+ :root{--sw:min(34vw,520px);--sh:min(56vh,650px)}
+ header{margin:16px auto 0;width:min(760px,92vw)}
+ .mini{width:120px;height:80px}
+ .arr{display:grid}
+ .info{flex:0 0 auto;width:min(760px,92vw);margin:10px auto 18px;padding:18px 24px}
+ .info h2{font-size:1.5rem}
+ .tl{padding-inline:calc(50vw - 45px)}.tl li{flex-basis:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+
+<div class="amb" id="ambA"></div><div class="amb" id="ambB"></div>
+<header class="gl">
+ <a class="back" href="home.html" aria-label="الرئيسية">→</a>
+ <div class="tt"><b>مدن <i>المسير</i></b><small id="sub">المحطة 1 من 9</small></div>
+ <button class="theme" id="themeB" aria-label="تبديل الوضع">☀</button>
+ <div class="mini" aria-hidden="true"><img src="media/photo/map-s.jpg" alt=""><svg id="msvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+</header>
+<div class="stage">
+ <div class="note">المجسّمات تصوير فنّي تقريبي</div>
+ <div class="track" id="track" aria-label="محطات المسير"></div>
+ <button class="arr r gl" id="prevB" aria-label="المحطة السابقة">→</button>
+ <button class="arr l gl" id="nextB" aria-label="المحطة التالية">←</button>
+</div>
+<nav class="tl" id="tl" aria-label="الخط الزمني"><ol></ol></nav>
+<section class="info gl" id="info" aria-live="polite"><div class="in" id="infoIn"></div></section>
+
+<script>
+const P={medina:{n:"المدينة",m:"الحجاز",ll:[39.61,24.47]},kufa:{n:"الكوفة",m:"العراق",ll:[44.4,32.03]},karbala:{n:"كربلاء",m:"العراق",ll:[44.02,32.62]},
+ baghdad:{n:"بغداد",m:"العراق",ll:[44.36,33.31]},merv:{n:"مرو",m:"خراسان",ll:[61.83,37.6]},tus:{n:"طوس",m:"خراسان",ll:[59.6,36.3]},samarra:{n:"سامراء",m:"العراق",ll:[43.88,34.2]}};
+const S=[
+ {p:"medina",img:"medina",y:"11 هـ",yy:"11",t:"بداية المسيرة",who:"الإمام علي",d:"يقرأ الكتاب السنوات الأولى بعد رحيل النبي مرحلةً يسميها السكوت والتعاون، امتدت خمساً وعشرين سنة.",src:"«إنسان بعمر 250 سنة» ص 68–69",link:"home.html#ali"},
+ {p:"kufa",img:"kufa",y:"41 هـ",yy:"41",t:"أعظم هدنة",who:"الإمام الحسن",d:"يرى الكتاب أن الصلح كان مفروضاً، وأنه حفظ بقاء أهل البيت وأصحابهم للمراحل اللاحقة.",src:"«إنسان بعمر 250 سنة» ص 127–137",link:"home.html#hasan"},
+ {p:"karbala",img:"camp",y:"61 هـ",yy:"61",t:"النهضة",who:"الإمام الحسين",d:"سنة 61 هـ، واقعة كربلاء واستشهاد الإمام الحسين وأصحابه.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"medina",img:"medina2",y:"61–148 هـ",yy:"61–148",t:"زمن البناء",who:"الإمام السجاد · الباقر · الصادق",d:"عاش الأئمة الثلاثة في المدينة، وفيها تكوّنت مدرسة علمية واسعة.",src:"محطة الكتاب قيد الإعداد",note:"المدينة من جديد، بعد ستين سنة"},
+ {p:"baghdad",img:"baghdad",y:"183 هـ",yy:"183",t:"السجن الطويل",who:"الإمام الكاظم",d:"سُجن الإمام الكاظم في بغداد زمن هارون، وتوفي في سجنه سنة 183 هـ.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"merv",img:"merv",y:"201 هـ",yy:"201",t:"ولاية العهد",who:"الإمام الرضا",d:"يرى الكتاب أن شرط عدم التدخل أفشل خطة المأمون، وأتاح للإمام منبراً لنشر فكر الإمامة.",src:"«إنسان بعمر 250 سنة» ص 335–345",link:"rida.html"},
+ {p:"tus",img:"tus",y:"203 هـ",yy:"203",t:"طوس",who:"الإمام الرضا",d:"توفي الإمام الرضا في طوس سنة 203 هـ، وهي قرب مشهد اليوم.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"baghdad",img:"baghdad2",y:"220 هـ",yy:"220",t:"الإمام الشاب",who:"الإمام الجواد",d:"استُدعي الإمام الجواد إلى بغداد، وتوفي فيها سنة 220 هـ.",src:"محطة الكتاب قيد الإعداد",note:"بغداد مرة ثانية، بعد سبعٍ وثلاثين سنة"},
+ {p:"samarra",img:"samarra",y:"254–260 هـ",yy:"254–260",t:"الخيط الكامل",who:"الإمام الهادي والإمام العسكري",d:"هنا ينتهي الخيط. يرى الكتاب الأئمة مسيرة واحدة، كأنها حياة إنسان عاش مئتين وخمسين سنة.",src:"«إنسان بعمر 250 سنة» ص 353–368",link:"home.html#end"}];
+const $=s=>document.querySelector(s),track=$("#track"),tl=$("#tl");
+track.innerHTML=S.map((s,i)=>`<div class="slide" data-i="${i}"><div class="card3d" role="button" tabindex="-1" aria-label="${P[s.p].n} — ${s.t}">
+ <img src="media/photo/${s.img}.jpg" alt="مجسّم ${P[s.p].n}" draggable="false" loading="${i<3?"eager":"lazy"}"><span class="num gl">${i+1} / ${S.length}</span>
+ <div class="cap"><b>${P[s.p].n}</b><span>${s.y}</span></div></div></div>`).join("");
+tl.querySelector("ol").innerHTML=S.map((s,i)=>`<li><button data-i="${i}" aria-label="${s.t}"><i></i>${s.yy}</button></li>`).join("");
+const slides=[...track.children],cards=slides.map(s=>s.firstElementChild);
+
+/* mini map */
+const uvOf=(lon,lat)=>[((lon-28)*25-125)/750,((43-lat)*25/0.8660254-105)/562];
+function mm(ll){const u=uvOf(...ll),box=$(".mini"),W=box.clientWidth,H=box.clientHeight,ih=W/(3200/2389);return[u[0]*100,(u[1]*ih+(H-ih)/2)/H*100]}
+function drawMini(i){const pts=S.map(s=>mm(P[s.p].ll).map(v=>v.toFixed(1)));
+ $("#msvg").innerHTML=`<polyline points="${pts.slice(0,i+1).map(p=>p.join(",")).join(" ")}" fill="none" stroke="#E0A85A" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+ ${Object.values(P).map(p=>{const q=mm(p.ll);return`<circle cx="${q[0]}" cy="${q[1]}" r="1.8" fill="#fff" opacity=".75"/>`}).join("")}
+ <circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="4.2" fill="#1FA2A6" stroke="#F4EFE6" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`}
+
+/* coverflow: transform each card by its distance from the centre */
+let cur=-1,raf=0;
+function flow(){raf=0;const tr=track.getBoundingClientRect(),cx=tr.left+tr.width/2;let best=0,bd=1e9;
+ slides.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=(r.left+r.width/2-cx)/r.width,a=Math.min(1.6,Math.abs(d));
+  cards[i].style.transform=`translateX(${-d*18}%) rotateY(${Math.max(-1,Math.min(1,d))*-14}deg) scale(${1-.16*Math.min(1,a)})`;
+  cards[i].style.filter=`brightness(${1-.42*Math.min(1,a)}) saturate(${1-.3*Math.min(1,a)})`;s.style.zIndex=10-Math.round(a*4);
+  if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
+ setActive(best)}
+track.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(flow)},{passive:true});
+addEventListener("resize",()=>{flow();drawMini(cur)});
+function go(i){i=Math.max(0,Math.min(S.length-1,i));const r=slides[i].getBoundingClientRect(),tr=track.getBoundingClientRect();
+ track.scrollBy({left:r.left+r.width/2-(tr.left+tr.width/2),behavior:"smooth"})}
+let flip=0,swapT=null;
+function setActive(i){if(i===cur)return;cur=i;const s=S[i];
+ slides.forEach((e,j)=>e.classList.toggle("on",j===i));
+ [...tl.querySelectorAll("li")].forEach((li,j)=>{li.classList.toggle("on",j===i);li.classList.toggle("past",j<i)});
+ const li=tl.querySelectorAll("li")[i],lr=li.getBoundingClientRect(),tr=tl.getBoundingClientRect();tl.scrollBy({left:lr.left+lr.width/2-(tr.left+tr.width/2),behavior:"smooth"});
+ $("#sub").textContent=`${i+1} من ${S.length} · ${s.y}`;
+ const a=flip?$("#ambA"):$("#ambB"),b=flip?$("#ambB"):$("#ambA");flip^=1;a.style.backgroundImage=`url(media/photo/${s.img}.jpg)`;a.classList.add("on");b.classList.remove("on");
+ $("#prevB").disabled=i===0;$("#nextB").disabled=i===S.length-1;drawMini(i);
+ const info=$("#info");info.classList.add("swap");clearTimeout(swapT);
+ swapT=setTimeout(()=>{$("#infoIn").innerHTML=`<span class="yr">${s.y} · ${P[s.p].n}</span>${s.note?` <span class="yr g">${s.note}</span>`:""}
+  <h2>${s.t}</h2><div class="who">${s.who}</div><p>${s.d}</p>
+  <div class="row"><span class="src">${s.src}</span>${s.link?`<a class="btn" href="${s.link}">اقرأ المحطة</a>`:`<span class="btn dis">القصة قريباً</span>`}</div>`;info.classList.remove("swap")},180)}
+$("#prevB").onclick=()=>go(cur-1);$("#nextB").onclick=()=>go(cur+1);
+tl.onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
+track.onclick=e=>{const sl=e.target.closest(".slide");if(sl&&+sl.dataset.i!==cur)go(+sl.dataset.i)};
+addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(cur+1);if(e.key==="ArrowRight")go(cur-1)});
+addEventListener("scroll",()=>{if(scrollX||scrollY)scrollTo(0,0)});
+function setTheme(t){document.documentElement.dataset.theme=t;$("#themeB").textContent=t==="day"?"☾":"☀";try{localStorage.setItem("theme",t)}catch(e){}}
+let th="night";try{th=localStorage.getItem("theme")||"night"}catch(e){}setTheme(th);
+$("#themeB").onclick=()=>setTheme(document.documentElement.dataset.theme==="day"?"night":"day");
+/* mouse drag on desktop */
+let dx=null,sl0=0;track.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dx=e.clientX;sl0=track.scrollLeft;track.style.scrollSnapType="none"});
+addEventListener("pointermove",e=>{if(dx==null)return;track.scrollLeft=sl0-(e.clientX-dx)});
+addEventListener("pointerup",e=>{if(dx==null)return;const moved=e.clientX-dx;dx=null;track.style.scrollSnapType="";if(Math.abs(moved)>40)go(cur+(moved>0?1:-1));else go(cur)});
+const IDS=["ali","hasan","husayn","madrasa","kazim","rida","tus","jawad","end"],h=decodeURIComponent(location.hash.slice(1));flow();
+const hi=/^\d+$/.test(h)?+h-1:IDS.indexOf(h);if(hi>0)setTimeout(()=>{const r=slides[hi].getBoundingClientRect(),tr=track.getBoundingClientRect();track.scrollBy({left:r.left+r.width/2-(tr.left+tr.width/2),behavior:"instant"});flow()},120);
+</script>

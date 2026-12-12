@@ -1,0 +1,291 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خريطة المسير</title>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<style>
+:root{color-scheme:dark;--text:#fff;--muted:rgba(255,255,255,.72);--teal:#38d3c2;--gold:#ffb062;
+ --head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#2a2118}
+body{direction:rtl;color:var(--text);font:400 15px/1.7 var(--body);-webkit-user-select:none;user-select:none}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#map{touch-action:none;cursor:grab}#map.drag{cursor:grabbing}
+#scene{opacity:0;pointer-events:none;transition:opacity .9s ease}
+#scene.on{opacity:1;pointer-events:auto}
+.gl{background:rgba(22,18,14,.42);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 34px rgba(0,0,0,.28)}
+
+/* overlay: route + pins */
+#ov{position:fixed;inset:0;pointer-events:none;transition:opacity .6s}
+body.inscene #ov{opacity:0}
+#route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#route path{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:2 9;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;transition:opacity .35s}
+.pin .dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 4px 12px rgba(0,0,0,.45)}
+.pin .dot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.pin.minor .dot{left:-6px;top:-6px;width:12px;height:12px;background:#fff}
+.pin.minor .dot::after{display:none}
+.pin .tag{position:absolute;left:0;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:4px 12px 5px;border-radius:12px;font:700 14px/1.3 var(--head);text-align:center;transition:transform .25s}
+.pin:hover .tag{transform:translateX(-50%) translateY(-3px)}
+.pin .tag .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-inline-start:6px;border-radius:10px;background:var(--gold);color:#2b1700;font-size:11px;vertical-align:1px}
+.pin .tag small{display:none;font:500 11px var(--body);color:var(--muted)}
+.modern .pin .tag small{display:block}
+.pin.minor .tag{font-size:12px;padding:2px 9px 3px}
+.pin.off{opacity:0;pointer-events:none}
+.reg{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:800 15px var(--head);letter-spacing:.35em;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(40,20,0,.7),0 0 2px rgba(40,20,0,.6);white-space:nowrap;transition:opacity .4s}
+.reg.sea{font-weight:600;font-size:13px;letter-spacing:.2em;color:rgba(230,248,255,.95);text-shadow:0 2px 10px rgba(0,40,70,.8)}
+.reg.off{opacity:0}
+
+/* chrome */
+header{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:20px;z-index:5}
+header .back{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:20px}
+header .tt{flex:1;min-width:0}
+header b{display:block;font:800 1.02rem/1.3 var(--head)}
+header small{color:var(--muted);font:500 .74rem var(--head);white-space:nowrap}
+.tg{padding:7px 12px;border-radius:12px;font:600 .76rem var(--head);background:rgba(255,255,255,.14);white-space:nowrap}
+.tg[aria-pressed=true]{background:var(--teal);color:#05221f}
+.ctl{position:fixed;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:18px;z-index:5;transition:opacity .4s}
+.ctl button{width:42px;height:42px;border-radius:12px;font:700 19px var(--head);background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .2s,transform .15s}
+.ctl button:hover{background:rgba(255,255,255,.24)}.ctl button:active{transform:scale(.92)}
+body.inscene .ctl{opacity:0;pointer-events:none}
+.hint{position:fixed;left:50%;bottom:calc(128px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 14px;border-radius:99px;font:500 .78rem var(--head);z-index:4;transition:opacity .6s;white-space:nowrap}
+.hint.hide{opacity:0}
+.rail{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;padding:8px 12px 10px;z-index:5;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 14px;border-radius:18px;min-width:168px;text-align:right;transition:transform .25s,background .25s}
+.chip .n{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font:800 .95rem var(--head);background:rgba(255,255,255,.14)}
+.chip b{display:block;font:700 .9rem/1.3 var(--head)}
+.chip small{color:var(--muted);font:500 .74rem var(--head)}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:linear-gradient(140deg,#ffbf7a,#ff9248);color:#2b1700;transform:translateY(-4px)}
+.chip.on .n{background:#2b1700;color:#ffbf7a}.chip.on small{color:#4a2c0c}
+
+/* scene card */
+.card{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));border-radius:26px;padding:18px 18px 16px;transform:translateY(calc(100% + 160px));opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .5s;max-height:50vh;overflow:auto}
+.card.open{transform:none;opacity:1}
+.card .yr{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(56,211,194,.22);color:#8ff0e4;font:700 .74rem var(--head)}
+.card h2{font:800 clamp(1.35rem,4.5vw,1.9rem)/1.3 var(--head);margin-top:6px}
+.card .who{color:var(--gold);font:600 .85rem var(--head)}
+.card p{margin-top:10px;color:rgba(255,255,255,.9)}
+.card .src{margin-top:6px;color:var(--muted);font-size:.76rem}
+.card .act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{padding:10px 16px;border-radius:14px;font:700 .86rem var(--head);background:rgba(255,255,255,.16)}
+.btn.p{background:var(--teal);color:#05221f}
+.btn.dis{opacity:.5;pointer-events:none}
+.toMap{position:fixed;z-index:6;top:calc(max(12px,env(safe-area-inset-top)) + 66px);right:12px;padding:9px 16px;border-radius:14px;font:700 .85rem var(--head);opacity:0;pointer-events:none;transition:opacity .5s}
+body.inscene .toMap{opacity:1;pointer-events:auto}
+.note{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));font:500 .66rem var(--head);color:rgba(255,255,255,.6);z-index:4;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#2a2118;transition:opacity .9s}
+#load.done{opacity:0;pointer-events:none}
+#load div{text-align:center;font:700 1rem var(--head)}
+#load i{display:block;width:180px;height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin:12px auto 0;overflow:hidden}
+#load i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffbf7a,#38d3c2);transition:width .3s}
+@media (min-width:900px){
+ .card{left:auto;right:28px;top:110px;bottom:auto;width:400px;max-height:calc(100vh - 240px);transform:translateX(130%)}
+ .card.open{transform:none}
+ header{left:24px;right:24px;max-width:720px;margin-inline:auto}
+ .toMap{right:28px}
+ .rail{justify-content:safe center}
+ .ctl{left:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="map" aria-label="خريطة مجسّمة للمسير"></canvas>
+<div id="ov"><svg id="route" aria-hidden="true"><path id="rp"/></svg><div id="pins"></div></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="gl">
+ <a class="back" href="home.html" aria-label="الرئيسية">→</a>
+ <div class="tt"><b>خريطة المسير</b><small>المدينة ← سامراء · 250 سنة</small></div>
+ <button class="tg" id="modernBtn" aria-pressed="false">الأسماء الحديثة</button>
+</header>
+<div class="ctl gl"><button id="zin" aria-label="تقريب">+</button><button id="zout" aria-label="تبعيد">−</button><button id="home" aria-label="عرض الكل" style="font-size:16px">⤢</button></div>
+<button class="toMap gl" id="toMap">← الخريطة</button>
+<div class="hint gl" id="hint">اسحب للتنقل · قرّب بإصبعين · اضغط على أي مدينة</div>
+<nav class="rail" id="rail" aria-label="المحطات"></nav>
+<section class="card gl" id="card" aria-live="polite"></section>
+<div class="note">المجسّمات تصوير فنّي تقريبي</div>
+<div id="load"><div>نجهّز الخريطة…<i><b id="bar"></b></i></div></div>
+
+<script>
+const IMG_A=3200/2389; /* map aspect */
+const uvOf=(lon,lat)=>[((lon-28)*25-125)/750,((43-lat)*25/0.8660254-105)/562];
+const P={
+ medina:{n:"المدينة",m:"المدينة المنورة، السعودية",ll:[39.61,24.47],img:"medina"},
+ mecca:{n:"مكة",m:"مكة المكرمة، السعودية",ll:[39.83,21.42],img:"mecca",d:"في الحجاز، وفيها الكعبة."},
+ kufa:{n:"الكوفة",m:"قرب النجف، العراق",ll:[44.4,32.03],img:"kufa",lod:1.6},
+ karbala:{n:"كربلاء",m:"كربلاء، العراق",ll:[44.02,32.62],img:"camp",lod:1.6},
+ baghdad:{n:"بغداد",m:"بغداد، العراق",ll:[44.36,33.31],img:"baghdad"},
+ samarra:{n:"سامراء",m:"سامراء، العراق",ll:[43.88,34.2],img:"samarra",lod:1.6},
+ damascus:{n:"دمشق",m:"دمشق، سوريا",ll:[36.29,33.51],img:"damascus",d:"عاصمة الأمويين في الشام."},
+ merv:{n:"مرو",m:"قرب ماري، تركمانستان",ll:[61.83,37.6],img:"merv"},
+ tus:{n:"طوس",m:"قرب مشهد، إيران",ll:[59.6,36.3],img:"tus"},
+ basra:{n:"البصرة",m:"البصرة، العراق",ll:[47.8,30.5],d:"على شط العرب في العراق."},
+ qom:{n:"قم",m:"قم، إيران",ll:[50.88,34.64],d:"في إقليم الجبال، جنوب الري."},
+ rey:{n:"الري",m:"جنوب طهران، إيران",ll:[51.43,35.59],d:"في إقليم الجبال، قرب طهران اليوم."}
+};
+const S=[
+ {id:"ali",p:"medina",y:"11 هـ",t:"بداية المسيرة",who:"الإمام علي",d:"يقرأ الكتاب السنوات الأولى بعد رحيل النبي مرحلةً يسميها السكوت والتعاون، امتدت خمساً وعشرين سنة.",src:"«إنسان بعمر 250 سنة» ص 68–69",link:"home.html#ali"},
+ {id:"hasan",p:"kufa",y:"41 هـ",t:"أعظم هدنة",who:"الإمام الحسن",d:"يرى الكتاب أن الصلح كان مفروضاً، وأنه حفظ بقاء أهل البيت وأصحابهم للمراحل اللاحقة.",src:"«إنسان بعمر 250 سنة» ص 127–137",link:"home.html#hasan"},
+ {id:"husayn",p:"karbala",y:"61 هـ",t:"النهضة",who:"الإمام الحسين",d:"سنة 61 هـ، واقعة كربلاء واستشهاد الإمام الحسين وأصحابه.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"madrasa",p:"medina",y:"61–148 هـ",t:"زمن البناء",who:"الإمام السجاد · الباقر · الصادق",d:"عاش الأئمة الثلاثة في المدينة، وفيها تكوّنت مدرسة علمية واسعة.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"kazim",p:"baghdad",y:"183 هـ",t:"السجن الطويل",who:"الإمام الكاظم",d:"سُجن الإمام الكاظم في بغداد زمن هارون، وتوفي في سجنه سنة 183 هـ.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"rida",p:"merv",y:"201 هـ",t:"ولاية العهد",who:"الإمام الرضا",d:"يرى الكتاب أن شرط عدم التدخل أفشل خطة المأمون، وأتاح للإمام منبراً لنشر فكر الإمامة.",src:"«إنسان بعمر 250 سنة» ص 335–345",link:"rida.html"},
+ {id:"tus",p:"tus",y:"203 هـ",t:"طوس",who:"الإمام الرضا",d:"توفي الإمام الرضا في طوس سنة 203 هـ، وهي قرب مشهد اليوم.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"jawad",p:"baghdad",y:"220 هـ",t:"الإمام الشاب",who:"الإمام الجواد",d:"استُدعي الإمام الجواد إلى بغداد، وتوفي فيها سنة 220 هـ.",src:"محطة الكتاب قيد الإعداد"},
+ {id:"end",p:"samarra",y:"254–260 هـ",t:"الخيط الكامل",who:"الإمام الهادي والإمام العسكري",d:"هنا ينتهي الخيط. يرى الكتاب الأئمة مسيرة واحدة، كأنها حياة إنسان عاش مئتين وخمسين سنة.",src:"«إنسان بعمر 250 سنة» ص 353–368",link:"home.html#end"}
+];
+const REG=[["الحجاز",40.4,26.6],["العراق",42.0,31.2],["الشام",38.2,35.6],["فارس",53.2,30.0],["خراسان",58.6,34.0],["الجبال",48.6,34.0],["نجد",44.6,25.4],["بحر القلزم",37.4,22.4,1],["بحر فارس",51.4,27.0,1],["بحر الخزر",51.2,38.9,1],["بحر الروم",33.4,34.6,1]];
+Object.values(P).forEach(p=>p.uv=uvOf(...p.ll));
+const $=s=>document.querySelector(s);
+
+/* ---------- depth-parallax renderer (WebGL1) ---------- */
+const VS="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}";
+const FS=`precision highp float;varying vec2 v;uniform sampler2D I,D;uniform vec4 R;uniform vec2 O;uniform float A,INV,T,FX;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+void main(){
+ vec2 uv=vec2(mix(R.x,R.z,v.x),mix(R.w,R.y,v.y));
+ float d=texture2D(D,uv).r;d=mix(d,1.-d,INV);
+ vec2 q=uv;for(int i=0;i<3;i++){float dd=texture2D(D,q).r;dd=mix(dd,1.-dd,INV);q=uv+O*(dd-.5)*A*(R.z-R.x);}
+ vec3 c=texture2D(I,q).rgb;
+ if(FX>.5){
+  float sh=smoothstep(.52,.78,fbm(q*vec2(4.,3.)+vec2(T*.012,T*.004)));c*=1.-.16*sh;          /* drifting cloud shadows */
+  float w=1.-smoothstep(.02,.07,d);float s=pow(n(q*vec2(260.,190.)+vec2(T*.6,T*.35)),12.);c+=w*s*.55; /* sea glints */
+ }
+ float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.,1.15)));c*=.78+.22*vg;
+ c+=(h(v*900.+T)-.5)*.018;
+ gl_FragColor=vec4(c,1.);}`;
+function Layer(canvas,fx){
+ const gl=canvas.getContext("webgl",{antialias:false,premultipliedAlpha:false});
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ const U={};["I","D","R","O","A","INV","T","FX"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ gl.uniform1i(U.I,0);gl.uniform1i(U.D,1);gl.uniform1f(U.FX,fx?1:0);
+ const tex=(unit,img)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};
+ return{gl,set(img,dep,inv){tex(0,img);tex(1,dep);gl.uniform1f(U.INV,inv?1:0)},
+  draw(R,O,A,T){const w=canvas.clientWidth*DPR|0,h=canvas.clientHeight*DPR|0;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   gl.viewport(0,0,w,h);gl.uniform4f(U.R,R[0],R[1],R[2],R[3]);gl.uniform2f(U.O,O[0],O[1]);gl.uniform1f(U.A,A);gl.uniform1f(U.T,T);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+}
+const DPR=Math.min(devicePixelRatio||1,2);
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+
+/* ---------- camera over the map (uv space) ---------- */
+const cam={x:.47,y:.42,z:1};let vw=innerWidth,vh=innerHeight;
+function rect(){const ca=vw/vh;let w=1,h=1;if(ca>IMG_A)h=IMG_A/ca;else w=ca/IMG_A;w/=cam.z;h/=cam.z;
+ cam.x=Math.min(1-w/2,Math.max(w/2,cam.x));cam.y=Math.min(1-h/2,Math.max(h/2,cam.y));return[cam.x-w/2,cam.y-h/2,cam.x+w/2,cam.y+h/2]}
+const ZMAX=()=>vw<vh?2.4:2.6;
+let fly=null;
+function flyTo(x,y,z,dur=1300){fly={t0:performance.now(),dur,a:{...cam},b:{x,y,z:Math.min(ZMAX(),Math.max(1,z))}}}
+function stepFly(now){if(!fly)return;const t=Math.min(1,(now-fly.t0)/fly.dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,{a,b}=fly;
+ cam.z=a.z*Math.pow(b.z/a.z,e);cam.x=a.x+(b.x-a.x)*e;cam.y=a.y+(b.y-a.y)*e;if(t>=1)fly=null}
+
+/* ---------- input ---------- */
+const mapC=$("#map"),ptr=new Map();let moved=0,pinch=null,vel=[0,0],tilt=[0,0],tiltT=[0,0];
+mapC.addEventListener("pointerdown",e=>{mapC.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;fly=null;vel=[0,0];mapC.classList.add("drag");hideHint()});
+mapC.addEventListener("pointermove",e=>{
+ if(e.pointerType==="mouse"&&!ptr.size){tiltT=[(e.clientX/vw-.5)*2,(e.clientY/vh-.5)*2];return}
+ if(!ptr.has(e.pointerId))return;const pr=ptr.get(e.pointerId),dx=e.clientX-pr[0],dy=e.clientY-pr[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ const R=rect(),sx=(R[2]-R[0])/vw,sy=(R[3]-R[1])/vh;
+ if(ptr.size===1){moved+=Math.abs(dx)+Math.abs(dy);cam.x-=dx*sx;cam.y-=dy*sy;vel=[dx*sx,dy*sy];tiltT=[-dx*.25,-dy*.25]}
+ else{const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);moved+=9;if(pinch)cam.z=Math.min(ZMAX(),Math.max(1,cam.z*d/pinch));pinch=d}
+});
+const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)mapC.classList.remove("drag")};
+mapC.addEventListener("pointerup",up);mapC.addEventListener("pointercancel",up);
+mapC.addEventListener("wheel",e=>{e.preventDefault();fly=null;const z=Math.min(ZMAX(),Math.max(1,cam.z*Math.exp(-e.deltaY*.0016)));
+ const R=rect(),u=R[0]+(R[2]-R[0])*e.clientX/vw,v=R[1]+(R[3]-R[1])*e.clientY/vh,k=cam.z/z;cam.x=u+(cam.x-u)*k;cam.y=v+(cam.y-v)*k;cam.z=z;hideHint()},{passive:false});
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;tiltT=[Math.max(-1,Math.min(1,e.gamma/25)),Math.max(-1,Math.min(1,(e.beta-45)/25))]});
+$("#zin").onclick=()=>flyTo(cam.x,cam.y,cam.z*1.5,500);
+$("#zout").onclick=()=>flyTo(cam.x,cam.y,cam.z/1.5,500);
+$("#home").onclick=()=>{flyTo(.47,.45,1,1000)};
+$("#modernBtn").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);document.body.classList.toggle("modern",on)};
+let hinted=0;function hideHint(){if(!hinted){hinted=1;$("#hint").classList.add("hide")}}
+
+/* ---------- pins, regions, route ---------- */
+const pinsEl=$("#pins"),PIN=[];
+for(const[k,p]of Object.entries(P)){const sn=S.map((s,i)=>s.p===k?i+1:0).filter(Boolean);
+ const e=document.createElement("button");e.className="pin"+(sn.length?"":" minor");e.setAttribute("aria-label",p.n);
+ e.innerHTML=`<span class="dot"></span><span class="tag gl">${p.n}${sn.length?`<span class="n">${sn.join(" · ")}</span>`:""}<small>${p.m}</small></span>`;
+ e.onclick=()=>{if(moved<8)tapPlace(k)};pinsEl.append(e);PIN.push({e,k,uv:p.uv})}
+REG.forEach(([t,lo,la,sea])=>{const e=document.createElement("div");e.className="reg"+(sea?" sea":"");e.textContent=t;pinsEl.append(e);PIN.push({e,uv:uvOf(lo,la),reg:1})});
+const rp=$("#rp");
+function overlay(R){
+ const W=R[2]-R[0],H=R[3]-R[1],sx=u=>(u-R[0])/W*vw,sy=v=>(v-R[1])/H*vh;
+ for(const o of PIN){const x=sx(o.uv[0]),y=sy(o.uv[1]);const out=x<-80||x>vw+80||y<-80||y>vh+80;o.e.style.display=out?"none":"";if(out)continue;
+  o.e.style.transform=`translate(${x}px,${y}px)`+(o.reg?" translate(-50%,-50%)":"");
+  if(o.reg)o.e.classList.toggle("off",cam.z>1.9);else{const p=P[o.k];o.e.classList.toggle("off",!!(p.lod&&cam.z<p.lod)||(!p.img&&cam.z<1.3))}}
+ let d="";S.forEach((s,i)=>{const a=P[s.p].uv,x=sx(a[0]),y=sy(a[1]);if(!i){d=`M${x} ${y}`;return}
+  const b=P[S[i-1].p].uv,px=sx(b[0]),py=sy(b[1]),L=Math.hypot(x-px,y-py);
+  if(L<2){d+=` C${x+60*cam.z} ${y-70*cam.z} ${x-60*cam.z} ${y-70*cam.z} ${x} ${y}`}else{const k=(i%2?1:-1)*.18;d+=` Q${(x+px)/2-(y-py)*k} ${(y+py)/2+(x-px)*k} ${x} ${y}`}});
+ rp.setAttribute("d",d);
+}
+
+/* ---------- city scenes ---------- */
+const sceneC=$("#scene");let sceneL=null,sceneOn=false,sceneT0=0;const cache={};
+async function showScene(k){
+ const p=P[k];if(!p.img)return;
+ if(!cache[k])cache[k]=Promise.all([loadImg(`media/photo/${p.img}.jpg`),loadImg(`media/photo/${p.img}-d.png`)]);
+ const[img,dep]=await cache[k];
+ if(!sceneL)sceneL=Layer(sceneC,false);sceneL.set(img,dep,true);sceneL.aspect=img.width/img.height;
+ sceneOn=true;sceneT0=performance.now();document.body.classList.add("inscene");sceneC.classList.add("on");
+}
+function hideScene(){sceneOn=false;sceneC.classList.remove("on");document.body.classList.remove("inscene");$("#card").classList.remove("open")}
+$("#toMap").onclick=()=>{hideScene();document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));flyTo(cam.x,cam.y,Math.max(1,cam.z/1.8),1100)};
+function sceneRect(){const a=sceneL.aspect,ca=vw/vh;let w=1,h=1;if(ca>a)h=a/ca;else w=ca/a;
+ const t=Math.min(1,(performance.now()-sceneT0)/16000),m=vw<900,z=(m?1.22:1.04)+.08*t;w/=z;h/=z;const cy=Math.min(1-h/2,Math.max(h/2,m?.62:.52));return[.5-w/2,cy-h/2,.5+w/2,cy+h/2]}
+
+/* ---------- stations ---------- */
+const rail=$("#rail");
+rail.innerHTML=S.map((s,i)=>`<button class="chip gl" data-i="${i}"><span class="n">${i+1}</span><span><b>${s.t}</b><small>${P[s.p].n} · ${s.y}</small></span></button>`).join("");
+rail.onclick=e=>{const c=e.target.closest(".chip");if(c)openStation(+c.dataset.i)};
+let cur=-1,timer=null;
+function go(k,html){
+ hideHint();clearTimeout(timer);const p=P[k],was=sceneOn;
+ if(was){sceneC.classList.remove("on");document.body.classList.remove("inscene");sceneOn=false}
+ $("#card").classList.remove("open");
+ flyTo(p.uv[0],p.uv[1],ZMAX(),was?1200:1500);
+ timer=setTimeout(async()=>{if(p.img)await showScene(k);const c=$("#card");c.innerHTML=html;c.classList.add("open");bindCard()},was?1250:1450);
+}
+function cardHTML(s,p,i){return`<span class="yr">${s?s.y+" · ":""}${p.n}</span><h2>${s?s.t:p.n}</h2>${s?`<div class="who">${s.who}</div>`:`<div class="who" style="color:var(--muted)">${p.m}</div>`}
+ <p>${s?s.d:(p.d||"")}</p>${s?`<div class="src">${s.src}</div>`:""}<div class="act">${s?(s.link?`<a class="btn p" href="${s.link}">اقرأ المحطة</a>`:`<span class="btn dis">القصة قريباً</span>`)+`<button class="btn" id="nx">${i<S.length-1?"المحطة التالية ←":"من البداية"}</button>`:`<button class="btn" id="cl">إغلاق</button>`}</div>`}
+function bindCard(){const n=$("#nx");if(n)n.onclick=()=>openStation((cur+1)%S.length);const c=$("#cl");if(c)c.onclick=()=>{hideScene()}}
+function openStation(i){cur=i;const s=S[i];document.querySelectorAll(".chip").forEach((c,j)=>c.classList.toggle("on",j===i));
+ const c=rail.children[i];rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:"smooth"});go(s.p,cardHTML(s,P[s.p],i))}
+function tapPlace(k){const idx=S.map((s,j)=>s.p===k?j:-1).filter(j=>j>=0);
+ if(idx.length){const nx=idx.find(j=>j>cur);openStation(S[cur]?.p===k&&nx!=null?nx:idx[0]);return}
+ cur=-1;document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+ if(P[k].img)go(k,cardHTML(null,P[k]));else{flyTo(P[k].uv[0],P[k].uv[1],2,1100);const c=$("#card");c.innerHTML=cardHTML(null,P[k]);c.classList.add("open");bindCard()}}
+
+/* ---------- boot ---------- */
+let mapL=null;const bar=$("#bar");
+(async()=>{
+ const small=vw<900;bar.style.width="20%";
+ const[img,dep]=await Promise.all([loadImg(small?"media/photo/map-s.jpg":"media/photo/map.jpg"),loadImg("media/photo/depth.png")]);
+ bar.style.width="100%";mapL=Layer(mapC,true);mapL.set(img,dep,false);
+ cam.z=1;cam.x=.5;cam.y=.5;$("#load").classList.add("done");
+ const st=vw<vh?{x:.36,y:.5,z:1}:{x:.47,y:.45,z:1};setTimeout(()=>flyTo(st.x,st.y,st.z,2200),300);
+ const hs=location.hash.slice(1),hi=S.findIndex(s=>s.id===hs);if(hi>=0)setTimeout(()=>openStation(hi),1400);
+ if(small)loadImg("media/photo/map.jpg").then(i=>{mapL.set(i,dep,false)}).catch(()=>{});
+ requestAnimationFrame(loop);
+})();
+addEventListener("resize",()=>{vw=innerWidth;vh=innerHeight});
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;stepFly(now);
+ if(!ptr.size&&!fly&&(Math.abs(vel[0])+Math.abs(vel[1])>1e-6)){cam.x-=vel[0];cam.y-=vel[1];vel[0]*=.9;vel[1]*=.9}
+ const t=now/1000,auto=[Math.sin(t*.35)*.35,Math.cos(t*.27)*.25];
+ tiltT[0]*=.96;tiltT[1]*=.96;tilt[0]+=(tiltT[0]+auto[0]-tilt[0])*.06;tilt[1]+=(tiltT[1]+auto[1]-tilt[1])*.06;
+ const R=rect();
+ if(!sceneOn||sceneC.style.opacity!=="1"){mapL.draw(R,[tilt[0]*.6,-tilt[1]*.6],.035*cam.z,t);overlay(R)}
+ if(sceneL&&sceneOn)sceneL.draw(sceneRect(),[tilt[0],-tilt[1]],.05,t);
+ requestAnimationFrame(loop);
+}
+</script>

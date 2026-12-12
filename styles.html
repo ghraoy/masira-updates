@@ -1,0 +1,160 @@
+<meta charset="utf-8">
+<title>اتجاهات التصميم</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: one interface shown in three visual directions. The switcher swaps a theme class; the map component is shared. */
+:root{--head:"Alexandria",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+/* A — Museum: ivory gallery, navy ink, turquoise */
+.tA{--bg:#f6f3ec;--surf:#ffffff;--surf2:#eef2f3;--ink:#13233f;--muted:#5d6b80;--line:#dfe3e8;--acc:#0e8f8a;--acc2:#13233f;--accInk:#ffffff;--land:#e9e2d2;--sea:#cfe3e6;--border:#a99e86;--route:#0e8f8a;--rad:18px;--shadow:0 18px 40px rgba(19,35,63,.12);--hfont:"Alexandria",Tahoma,sans-serif;--imgfx:none}
+/* B — Night lapis: deep blue, turquoise, pale gold */
+.tB{--bg:#0b1630;--surf:rgba(255,255,255,.08);--surf2:rgba(255,255,255,.05);--ink:#eef3fb;--muted:#9fb0cc;--line:rgba(255,255,255,.14);--acc:#3ad1c3;--acc2:#e9cf8c;--accInk:#062a28;--land:#16264a;--sea:#0b1630;--border:#5a74a8;--route:#3ad1c3;--rad:20px;--shadow:0 24px 60px rgba(0,0,0,.45);--hfont:"Alexandria",Tahoma,sans-serif;--imgfx:saturate(1.1)}
+/* C — Editorial sand: warm paper, lapis blue, small gold, Kufi headings */
+.tC{--bg:#efe6d6;--surf:#fbf7ef;--surf2:#f3ead9;--ink:#1f1a14;--muted:#6e6254;--line:#dacdb6;--acc:#1f4fa3;--acc2:#b0832b;--accInk:#ffffff;--land:#e3d4b4;--sea:#c8d8e8;--border:#7a6a50;--route:#1f4fa3;--rad:6px;--shadow:0 14px 30px rgba(60,40,10,.12);--hfont:"Reem Kufi","Alexandria",sans-serif;--imgfx:sepia(.15)}
+*{box-sizing:border-box}
+body{margin:0;direction:rtl;background:#f6f3ec;font:400 16px/1.75 var(--body)}
+#root{background:var(--bg);color:var(--ink);min-height:100vh;transition:background .4s,color .4s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.switch{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.switch .w{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:10px}
+.switch b{font:700 1rem var(--head)}
+.seg{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:6px 14px;font:600 .9rem var(--head)}
+.seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.seg small{display:block;font:400 .72rem var(--body);opacity:.75}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch;padding-block:26px}
+.hero .txt{display:grid;align-content:center;gap:12px}
+.kick{font:600 .85rem var(--head);color:var(--acc);letter-spacing:.05em}
+.hero h1{font:800 clamp(2rem,3.6vw,3rem)/1.25 var(--hfont)}
+.tC .hero h1{font-weight:700}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:32em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.b1{background:var(--acc);color:var(--accInk);border-radius:calc(var(--rad) * .7);padding:10px 22px;font:700 1rem var(--head);box-shadow:var(--shadow)}
+.b2{border:1px solid var(--border);border-radius:calc(var(--rad) * .7);padding:9px 20px;font:600 1rem var(--head)}
+.shot{position:relative;border-radius:var(--rad);overflow:hidden;min-height:320px;box-shadow:var(--shadow)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--imgfx)}
+.shot figcaption{position:absolute;bottom:12px;right:12px;left:12px;background:var(--surf);color:var(--ink);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:calc(var(--rad) * .7);padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.shot figcaption b{font:700 1rem var(--hfont)}
+.shot figcaption span{font-size:.85rem;color:var(--muted)}
+.narr{display:flex;align-items:center;gap:10px}
+.narr img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}
+
+/* Map + side card */
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;padding-block:6px 30px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow);backdrop-filter:blur(14px);min-width:0}
+.boxh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 8px}
+.boxh h2{font:800 1.3rem var(--hfont)}
+.tC .boxh h2{font-weight:700}
+.boxh span{font-size:.85rem;color:var(--muted)}
+.mapwrap{position:relative;margin:0 12px 12px;border-radius:calc(var(--rad) * .7);overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+.mapwrap svg{display:block;width:100%;height:auto;aspect-ratio:740/520;touch-action:none;cursor:grab}
+.mapwrap svg:active{cursor:grabbing}
+.land{fill:var(--land);stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
+.route{fill:none;stroke:var(--route);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.route.next{stroke-dasharray:5 7;opacity:.6}
+.pin{transform-box:view-box;transform-origin:0 0;cursor:pointer}
+.pin circle.dot{fill:var(--surf2);stroke:var(--muted);stroke-width:1.5}
+.pin.st circle.dot{fill:var(--acc);stroke:var(--accInk);stroke-width:2.5}
+.pin:hover circle.dot,.pin.sel circle.dot{fill:var(--acc2);stroke:var(--acc)}
+.pin text{font:600 13px var(--head);fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3.5}
+.pin.st text{font-size:15px;font-weight:800}
+.pin.minor{display:none}
+svg[data-z="2"] .pin.minor{display:block}
+.zoom{position:absolute;top:10px;left:10px;display:grid;gap:6px}
+.zoom button{width:34px;height:34px;border-radius:10px;background:var(--surf);border:1px solid var(--line);backdrop-filter:blur(10px);font:700 1.1rem var(--head);color:var(--ink);box-shadow:var(--shadow)}
+.tip{position:absolute;right:10px;bottom:10px;max-width:260px;background:var(--surf);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:calc(var(--rad) * .7);padding:10px 12px;box-shadow:var(--shadow)}
+.tip b{display:block;font:700 1.02rem var(--hfont);color:var(--acc)}
+.tip span{font-size:.86rem;color:var(--muted)}
+.tB .tip,.tB .zoom button{background:rgba(11,22,48,.8)}
+.chal{padding:16px;display:grid;gap:12px}
+.chal h3{font:800 1.4rem var(--hfont)}
+.tC .chal h3{font-weight:700}
+.q{font-weight:600}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:1px solid var(--line);background:var(--surf2);border-radius:calc(var(--rad) * .6);padding:10px 12px;margin-bottom:8px;transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateX(-3px);border-color:var(--acc)}
+.opt i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--surf);border:1px solid var(--line);font:700 .85rem var(--head);font-style:normal}
+.opt.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.opt.right i{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.why{border-inline-start:3px solid var(--acc);padding:6px 12px;color:var(--muted);font-size:.95rem}
+.ref{font-size:.8rem;color:var(--muted)}
+.prog{display:flex;gap:6px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--acc)}
+.note{padding-block:4px 30px;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.hero,.grid{grid-template-columns:1fr}.shot{min-height:240px}}
+</style>
+
+<div class="tA" id="root">
+<div class="switch"><div class="w"><b>اختر الأسلوب</b>
+ <div class="seg" role="group" aria-label="الأسلوب">
+  <button data-t="tA" aria-pressed="true">أ · متحف فاتح<small>عاجي وكحلي وفيروزي</small></button>
+  <button data-t="tB" aria-pressed="false">ب · ليل لازوردي<small>أزرق عميق وفيروزي</small></button>
+  <button data-t="tC" aria-pressed="false">ج · مجلة تراثية<small>رملي ولازوردي وخط كوفي</small></button>
+ </div></div></div>
+
+<main class="w">
+ <section class="hero">
+  <div class="txt">
+   <div class="kick">رحلة في كتاب «إنسان بعمر 250 سنة»</div>
+   <h1>مئتان وخمسون عاماً<br>في خيط واحد</h1>
+   <p>تنقّل بين المدن على الخريطة، واقرأ ما يرويه الكتاب في كل محطة، ثم اختبر فهمك.</p>
+   <div class="row"><button class="b1">ابدأ الرحلة</button><button class="b2">القصة المصورة</button></div>
+   <div class="narr"><img src="media/narrator/narrator.jpg" alt=""><div><b style="font-family:var(--head)">الراوي</b><div class="ref">شخصية تمثيلية</div></div></div>
+  </div>
+  <figure class="shot" style="margin:0"><img src="media/bg/road.jpg" alt="طريق طويل نحو جبال خراسان"><figcaption><b>ولاية العهد</b><span>مرو · 201 هـ</span></figcaption></figure>
+ </section>
+
+ <section class="grid">
+  <div class="box">
+   <div class="boxh"><h2>خريطة الرحلة</h2><span>اسحب، وكبّر بالعجلة أو بالأزرار، واضغط على أي مدينة</span></div>
+   <div class="mapwrap"><svg id="map" role="img" aria-label="خريطة تفاعلية"></svg>
+    <div class="zoom"><button id="zi" aria-label="تكبير">+</button><button id="zo" aria-label="تصغير">−</button><button id="za" aria-label="عرض الكل" style="font-size:.7rem">الكل</button></div>
+    <div class="tip" id="tip"><b>المدينة</b><span>محطة الرحلة الأولى · سنة 11 هـ</span></div>
+   </div>
+  </div>
+  <div class="box chal">
+   <div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+   <div class="kick">مرو · 201 هـ</div>
+   <h3>ولاية العهد</h3>
+   <p class="q">ما الشرط الذي ذكره الكتاب لقبول ولاية العهد؟</p>
+   <div id="opts"></div>
+   <p class="why" id="why" hidden>قبل الإمام تحت الضغط، واشترط ألا يتدخل في الحكم.</p>
+   <p class="ref">إنسان بعمر 250 سنة، ص 343–344</p>
+  </div>
+ </section>
+ <p class="note">هذه لوحة مقارنة فقط. الخريطة والبطاقة تعملان: جرّب السحب والتكبير والضغط على المدن، واختر جواباً.</p>
+</main>
+</div>
+
+<script src="land.js"></script>
+<script>
+const KX=1000/40,KY=KX/Math.cos(Math.PI/6),P=(lon,lat)=>[(lon-28)*KX,(43-lat)*KY],$=s=>document.querySelector(s);
+const C=[["المدينة",39.6,24.47,"st","محطة الرحلة الأولى · سنة 11 هـ"],["الكوفة",44.4,32.03,"st","صلح الإمام الحسن · سنة 41 هـ"],["مرو",61.83,37.66,"st","ولاية العهد · سنة 201 هـ"],["سامراء",43.87,34.2,"st","نهاية الخيط · سنة 260 هـ"],
+ ["مكة",39.83,21.42,"","في الحجاز"],["دمشق",36.29,33.51,"","عاصمة الأمويين"],["بغداد",44.4,33.34,"","عاصمة العباسيين"],["البصرة",47.8,30.5,"minor","في العراق"],["الري",51.43,35.59,"","قرب طهران اليوم"],["قم",50.88,34.64,"","في إقليم الجبال"],["أصفهان",51.67,32.65,"minor","في إيران اليوم"],["نيسابور",58.8,36.21,"minor","في خراسان"],["طوس",59.6,36.3,"","قرب مشهد اليوم"],["همدان",48.51,34.8,"minor","في إقليم الجبال"],["بخارى",64.42,39.77,"minor","فيما وراء النهر"]];
+const FULL={x:200,y:70,w:740},R=520/740;let v={...FULL};
+function draw(){const pts=C.slice(0,4).map(c=>P(c[1],c[2]));let r="";[[0,1],[1,3],[3,2]].forEach(([a,b],i)=>{const A=pts[a],B=pts[b];r+=`<path class="route ${i>1?"next":""}" d="M${A} Q${(A[0]+B[0])/2} ${Math.min(A[1],B[1])-50} ${B}"/>`});
+ const pins=C.map((c,i)=>{const p=P(c[1],c[2]);return`<g class="pin ${c[3]}" data-i="${i}" style="transform:translate(${p[0]}px,${p[1]}px) scale(var(--s))" tabindex="0" role="button" aria-label="${c[0]}"><circle r="14" fill="transparent"/><circle class="dot" r="${c[3]==="st"?7:4}"/><text y="-12" text-anchor="middle">${c[0]}</text></g>`}).join("");
+ $("#map").innerHTML=`<path class="land" d="${LAND.d}"/>${r}${pins}`;paint();
+ $("#map").querySelectorAll(".pin").forEach(g=>{const f=()=>pick(+g.dataset.i);g.addEventListener("click",f);g.onkeydown=e=>{if(e.key==="Enter")f()};g.onmouseenter=()=>tip(+g.dataset.i)})}
+function paint(){const m=$("#map");m.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.w*R}`);m.style.setProperty("--s",v.w/740);m.dataset.z=v.w<500?2:1}
+function clamp(n){const w=Math.min(1000,Math.max(140,n.w));return{w,x:Math.min(1000-w,Math.max(0,n.x)),y:Math.min(LAND.h-w*R,Math.max(0,n.y))}}
+let anim;function fly(t,ms=500){t=clamp(t);cancelAnimationFrame(anim);const a={...v},t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,3);v={x:a.x+(t.x-a.x)*e,y:a.y+(t.y-a.y)*e,w:a.w+(t.w-a.w)*e};paint();if(p<1)anim=requestAnimationFrame(f)})(t0)}
+function tip(i){const c=C[i];$("#tip").innerHTML=`<b>${c[0]}</b><span>${c[4]}</span>`}
+function pick(i){tip(i);document.querySelectorAll(".pin").forEach(g=>g.classList.toggle("sel",+g.dataset.i===i));const p=P(C[i][1],C[i][2]),w=Math.min(v.w,420);fly({x:p[0]-w/2,y:p[1]-w*R/2,w})}
+(function(){const m=$("#map");let d=null,moved=0;
+ m.addEventListener("wheel",e=>{e.preventDefault();const b=m.getBoundingClientRect(),f=e.deltaY>0?1.15:.87,px=v.x+(e.clientX-b.left)/b.width*v.w,py=v.y+(e.clientY-b.top)/b.height*v.w*R,w=Math.min(1000,Math.max(140,v.w*f));v=clamp({w,x:px-(e.clientX-b.left)/b.width*w,y:py-(e.clientY-b.top)/b.height*w*R});paint()},{passive:false});
+ m.addEventListener("pointerdown",e=>{if(e.target.closest(".pin"))return;d={x:e.clientX,y:e.clientY};moved=0;m.setPointerCapture(e.pointerId)});
+ m.addEventListener("pointermove",e=>{if(!d)return;const b=m.getBoundingClientRect(),dx=e.clientX-d.x,dy=e.clientY-d.y;moved+=Math.abs(dx)+Math.abs(dy);v=clamp({w:v.w,x:v.x-dx/b.width*v.w,y:v.y-dy/b.height*v.w*R});d={x:e.clientX,y:e.clientY};paint()});
+ m.addEventListener("pointerup",()=>d=null);
+ $("#zi").onclick=()=>fly({x:v.x+v.w*.18,y:v.y+v.w*R*.18,w:v.w*.64});$("#zo").onclick=()=>fly({x:v.x-v.w*.25,y:v.y-v.w*R*.25,w:v.w*1.5});$("#za").onclick=()=>fly(FULL)})();
+const O=["قيادة الجيش","عدم التدخل في شؤون الحكم","تولي الخلافة فوراً"];
+$("#opts").innerHTML=O.map((o,k)=>`<button class="opt" data-k="${k}"><i>${["أ","ب","ج"][k]}</i>${o}</button>`).join("");
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("right",+x.dataset.k===1));$("#why").hidden=false});
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{$("#root").className=b.dataset.t;document.body.style.background=getComputedStyle($("#root")).getPropertyValue("--bg");document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+document.body.style.background="";draw();
+</script>

@@ -1,0 +1,119 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدن المسير</title>
+<link rel="stylesheet" href="_ext/f-222fa4d3f1.css">
+<style>
+:root{color-scheme:dark;--muted:rgba(255,255,255,.7);--teal:#38d3c2;--gold:#ffb062;
+ --head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#17120d}
+body{direction:rtl;color:#fff;font:400 15px/1.75 var(--body)}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.gl{background:rgba(25,20,15,.45);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 40px rgba(0,0,0,.3)}
+/* ambient background = current scene, blurred */
+.amb{position:fixed;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) saturate(1.2) brightness(.55);transition:opacity .8s;opacity:0}
+.amb.on{opacity:1}
+/* slides */
+.track{position:fixed;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:center;display:grid;grid-template-rows:1fr auto;padding:calc(76px + env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));gap:14px}
+.pic{position:relative;min-height:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1),opacity .6s}
+.slide.on .pic img{transform:scale(1.02)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,6,2,.55))}
+.pic .num{position:absolute;top:14px;right:14px;z-index:1;padding:4px 12px;border-radius:99px;font:700 .78rem var(--head)}
+.pic .city{position:absolute;bottom:14px;right:18px;z-index:1;font:800 clamp(1.6rem,7vw,2.6rem)/1.1 var(--head);text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.pic .city small{display:block;font:500 .8rem var(--head);color:var(--muted);margin-top:4px}
+.info{border-radius:24px;padding:16px 18px;opacity:0;transform:translateY(16px);transition:opacity .6s .15s,transform .6s .15s}
+.slide.on .info{opacity:1;transform:none}
+.info .yr{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(56,211,194,.2);color:#8ff0e4;font:700 .74rem var(--head)}
+.info h2{font:800 1.3rem/1.35 var(--head);margin-top:6px}
+.info .who{color:var(--gold);font:600 .84rem var(--head)}
+.info p{margin-top:8px;color:rgba(255,255,255,.88);font-size:.95rem}
+.info .row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.info .src{color:var(--muted);font-size:.74rem;flex:1;min-width:140px}
+.btn{padding:9px 16px;border-radius:14px;font:700 .84rem var(--head);background:var(--teal);color:#05221f}
+.btn.dis{background:rgba(255,255,255,.14);color:var(--muted)}
+/* top bar with the small fixed map */
+header{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:20px;z-index:5}
+header .back{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:19px}
+header .tt{flex:1;min-width:0}
+header b{display:block;font:800 1rem/1.3 var(--head)}
+header small{color:var(--muted);font:500 .72rem var(--head)}
+.mini{position:relative;width:92px;height:62px;border-radius:12px;overflow:hidden;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.mini img{position:absolute;width:100%;left:0;top:50%;transform:translateY(-50%)}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.mini .dot{transition:cx .8s cubic-bezier(.3,.8,.3,1),cy .8s cubic-bezier(.3,.8,.3,1)}
+/* bottom: progress + arrows */
+.foot{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;z-index:5}
+.dots{display:flex;gap:6px;padding:9px 12px;border-radius:99px}
+.dots button{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .35s,background .35s}
+.dots button.on{width:26px;background:var(--gold)}
+.arr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.arr:disabled{opacity:.35}
+.note{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom));font:500 .64rem var(--head);color:rgba(255,255,255,.5);z-index:4;pointer-events:none}
+@media (min-width:900px){
+ .slide{grid-template-rows:none;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);align-items:center;padding:96px 6vw 90px;gap:4vw}
+ .pic{height:100%;max-height:78vh}
+ .info{padding:26px 28px}
+ .info h2{font-size:2rem}
+ header{left:24px;right:24px;max-width:760px;margin-inline:auto}
+ .mini{width:120px;height:80px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="amb" id="ambA"></div><div class="amb" id="ambB"></div>
+<header class="gl">
+ <a class="back" target="_top" href="/site/home.html" aria-label="الرئيسية">→</a>
+ <div class="tt"><b>مدن المسير</b><small id="sub">المحطة 1 من 9</small></div>
+ <div class="mini" aria-hidden="true"><img src="media/photo/map-s.jpg" alt=""><svg id="msvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+</header>
+<main class="track" id="track" aria-label="محطات المسير"></main>
+<div class="foot"><button class="arr gl" id="next" aria-label="التالي">→</button><div class="dots gl" id="dots"></div><button class="arr gl" id="prev" aria-label="السابق">←</button></div>
+<div class="note">المجسّمات تصوير فنّي تقريبي</div>
+
+<script>
+const P={medina:{n:"المدينة",m:"الحجاز",ll:[39.61,24.47]},kufa:{n:"الكوفة",m:"العراق",ll:[44.4,32.03]},camp:{n:"كربلاء",m:"العراق",ll:[44.02,32.62]},
+ baghdad:{n:"بغداد",m:"العراق",ll:[44.36,33.31]},merv:{n:"مرو",m:"خراسان",ll:[61.83,37.6]},tus:{n:"طوس",m:"خراسان",ll:[59.6,36.3]},samarra:{n:"سامراء",m:"العراق",ll:[43.88,34.2]}};
+const S=[
+ {p:"medina",y:"11 هـ",t:"بداية المسيرة",who:"الإمام علي",d:"يقرأ الكتاب السنوات الأولى بعد رحيل النبي مرحلةً يسميها السكوت والتعاون، امتدت خمساً وعشرين سنة.",src:"«إنسان بعمر 250 سنة» ص 68–69",link:"home.html#ali"},
+ {p:"kufa",y:"41 هـ",t:"أعظم هدنة",who:"الإمام الحسن",d:"يرى الكتاب أن الصلح كان مفروضاً، وأنه حفظ بقاء أهل البيت وأصحابهم للمراحل اللاحقة.",src:"«إنسان بعمر 250 سنة» ص 127–137",link:"home.html#hasan"},
+ {p:"camp",y:"61 هـ",t:"النهضة",who:"الإمام الحسين",d:"سنة 61 هـ، واقعة كربلاء واستشهاد الإمام الحسين وأصحابه.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"medina",y:"61–148 هـ",t:"زمن البناء",who:"الإمام السجاد · الباقر · الصادق",d:"عاش الأئمة الثلاثة في المدينة، وفيها تكوّنت مدرسة علمية واسعة.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"baghdad",y:"183 هـ",t:"السجن الطويل",who:"الإمام الكاظم",d:"سُجن الإمام الكاظم في بغداد زمن هارون، وتوفي في سجنه سنة 183 هـ.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"merv",y:"201 هـ",t:"ولاية العهد",who:"الإمام الرضا",d:"يرى الكتاب أن شرط عدم التدخل أفشل خطة المأمون، وأتاح للإمام منبراً لنشر فكر الإمامة.",src:"«إنسان بعمر 250 سنة» ص 335–345",link:"rida.html"},
+ {p:"tus",y:"203 هـ",t:"طوس",who:"الإمام الرضا",d:"توفي الإمام الرضا في طوس سنة 203 هـ، وهي قرب مشهد اليوم.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"baghdad",y:"220 هـ",t:"الإمام الشاب",who:"الإمام الجواد",d:"استُدعي الإمام الجواد إلى بغداد، وتوفي فيها سنة 220 هـ.",src:"محطة الكتاب قيد الإعداد"},
+ {p:"samarra",y:"254–260 هـ",t:"الخيط الكامل",who:"الإمام الهادي والإمام العسكري",d:"هنا ينتهي الخيط. يرى الكتاب الأئمة مسيرة واحدة، كأنها حياة إنسان عاش مئتين وخمسين سنة.",src:"«إنسان بعمر 250 سنة» ص 353–368",link:"home.html#end"}];
+const $=s=>document.querySelector(s),track=$("#track");
+track.innerHTML=S.map((s,i)=>{const p=P[s.p];return`<section class="slide" data-i="${i}" aria-label="${s.t}">
+ <div class="pic"><img src="media/photo/${s.p}.jpg" alt="مجسّم ${p.n}" loading="${i<2?"eager":"lazy"}"><span class="num gl">${i+1} / ${S.length}</span><div class="city">${p.n}<small>${p.m}</small></div></div>
+ <div class="info gl"><span class="yr">${s.y}</span><h2>${s.t}</h2><div class="who">${s.who}</div><p>${s.d}</p>
+ <div class="row"><span class="src">${s.src}</span>${s.link?`<a class="btn" href="${s.link}">اقرأ المحطة</a>`:`<span class="btn dis">القصة قريباً</span>`}</div></div></section>`}).join("");
+$("#dots").innerHTML=S.map((s,i)=>`<button aria-label="المحطة ${i+1}"></button>`).join("");
+/* mini map: the small image shows a crop; convert lon/lat to that crop */
+const uvOf=(lon,lat)=>[((lon-28)*25-125)/750,((43-lat)*25/0.8660254-105)/562];
+function mm(ll){const u=uvOf(...ll),box=document.querySelector(".mini"),W=box.clientWidth,H=box.clientHeight,ih=W/(3200/2389);
+ return[u[0]*100,(u[1]*ih+(H-ih)/2)/H*100]}
+function drawMini(i){const pts=S.map(s=>mm(P[s.p].ll)).map(p=>p.map(v=>v.toFixed(1)));
+ $("#msvg").innerHTML=`<polyline points="${pts.slice(0,i+1).map(p=>p.join(",")).join(" ")}" fill="none" stroke="#ffb062" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+ ${[...new Set(S.map(s=>s.p))].map(k=>{const q=mm(P[k].ll);return`<circle cx="${q[0]}" cy="${q[1]}" r="1.8" fill="#fff" opacity=".8"/>`}).join("")}
+ <circle class="dot" cx="${pts[i][0]}" cy="${pts[i][1]}" r="4.2" fill="#ffb062" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`}
+let cur=-1,flip=0;addEventListener("scroll",()=>{if(scrollX||scrollY)scrollTo(0,0)});
+function setActive(i){if(i===cur)return;cur=i;
+ document.querySelectorAll(".slide").forEach((s,j)=>s.classList.toggle("on",j===i));
+ document.querySelectorAll("#dots button").forEach((b,j)=>b.classList.toggle("on",j===i));
+ $("#sub").textContent=`المحطة ${i+1} من ${S.length} · ${S[i].y}`;
+ const a=flip?$("#ambA"):$("#ambB"),b=flip?$("#ambB"):$("#ambA");flip^=1;a.style.backgroundImage=`url(media/photo/${S[i].p}.jpg)`;a.classList.add("on");b.classList.remove("on");
+ $("#prev").disabled=i===S.length-1;$("#next").disabled=i===0;drawMini(i)}
+function go(i){i=Math.max(0,Math.min(S.length-1,i));track.children[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setActive(+e.target.dataset.i)}),{root:track,threshold:[.6]});
+document.querySelectorAll(".slide").forEach(s=>io.observe(s));
+/* RTL: the first slide sits on the right; "next" moves left */
+$("#prev").onclick=()=>go(cur+1);$("#next").onclick=()=>go(cur-1);
+$("#dots").onclick=e=>{const b=e.target.closest("button");if(b)go([...b.parentNode.children].indexOf(b))};
+addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(cur+1);if(e.key==="ArrowRight")go(cur-1)});
+setActive(0);addEventListener("resize",()=>drawMini(cur));
+</script>

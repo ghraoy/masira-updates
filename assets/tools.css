@@ -1,0 +1,60 @@
+/* «أدوات المؤمن»: shared look of the tools pages (adhan, qibla, tasbih, duas) and their cards on the home page */
+html.tl-page{--head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif;--serif:"Amiri",serif;
+ --gold:#E0A85A;--teal:#1FA2A6;--acc:#13868a;--acc2:#22b5b9;--warn:#f0b36a;--onTeal:#06202a;
+ color-scheme:dark;--bg:radial-gradient(60% 50% at 12% 8%,rgba(31,162,166,.42),transparent 70%),radial-gradient(50% 45% at 92% 22%,rgba(224,168,90,.20),transparent 70%),radial-gradient(70% 55% at 40% 100%,rgba(60,140,170,.30),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231FA2A6' stroke-opacity='.10' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 48h20M76 48h20M48 0v20M48 76v20'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(170deg,#4d6a73 0%,#3f5a63 50%,#36505a 100%);--text:#eef2f6;--muted:rgba(238,242,246,.64);
+ --glass:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 60%,rgba(255,255,255,.06));--edge:rgba(255,255,255,.17);--shadow:0 18px 48px rgba(0,0,0,.45);--chip:rgba(31,162,166,.18);--chipT:#7fe0e0;
+ --accentT:#E0A85A;--cell:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--paper:#3a4757;--hl:rgba(255,255,255,.12);
+ --sheetBg:#2f4050;--sheetT:#eef2f6;--dial:rgba(30,44,58,.72);--toastBg:#24323f}
+/* same studio as the rest of the site: day (light) is the default, night when the reader chose it */
+html.tl-page[data-theme="day"]{color-scheme:light;--bg:radial-gradient(60% 50% at 12% 8%,rgba(31,162,166,.30),transparent 70%),radial-gradient(50% 45% at 92% 22%,rgba(224,168,90,.26),transparent 70%),radial-gradient(70% 55% at 40% 100%,rgba(28,91,122,.22),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231FA2A6' stroke-opacity='.10' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 48h20M76 48h20M48 0v20M48 76v20'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(170deg,#f2f8f8 0%,#e1eeee 50%,#cfe2e3 100%);--text:#1d2a36;--muted:rgba(29,42,54,.62);
+ --glass:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.36) 60%,rgba(255,255,255,.5));--edge:rgba(255,255,255,.85);--shadow:0 18px 50px rgba(40,60,80,.18);--chip:rgba(31,162,166,.13);--chipT:#0f6f73;
+ --accentT:#a8732a;--cell:rgba(255,255,255,.5);--line:rgba(29,42,54,.12);--paper:#f6f8fb;--hl:rgba(255,255,255,.9);
+ --gold:#c48a36;--sheetBg:#fdf9ef;--sheetT:#2c261d;--dial:rgba(255,255,255,.72);--toastBg:#ffffff}
+:where(.tl-page) *{box-sizing:border-box;margin:0;padding:0}
+html.tl-page{background:#3f5a63}html.tl-page[data-theme="day"]{background:#e1eeee}
+.tl-page body{direction:rtl;min-height:100vh;color:var(--text);font:400 15px/1.7 var(--body);
+ background:var(--bg);background-attachment:fixed;
+ padding:0 max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+:where(.tl-page) button,:where(.tl-page) a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+.tl-page :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.tl-page .gl{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+.tl-page .wrap{max-width:720px;margin:0 auto}
+.tl-page header{position:sticky;top:0;z-index:5;margin-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border-radius:20px}
+.tl-page header .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--chip);color:var(--chipT);font-size:18px;flex:none}
+.tl-page header button.ic{border:0;cursor:pointer;padding:0}
+.tl-page header .tt{flex:1;min-width:0}
+.tl-page header b{display:block;font:800 1rem/1.3 var(--head)}
+.tl-page header small{display:block;color:var(--muted);font:500 .72rem var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-page h2{font:800 1.02rem/1.4 var(--head);margin:22px 4px 8px}
+.tl-page .toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;padding:10px 16px;border-radius:14px;background:var(--toastBg);border:1px solid var(--edge);font:600 .82rem var(--head);max-width:92vw}
+
+/* the four tool cards (home strip, home tab, tools page) */
+.tcards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tcards.big{grid-template-columns:repeat(2,1fr);gap:12px}
+.tcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:132px;padding:12px;border-radius:22px;overflow:hidden;isolation:isolate;color:#fff;text-align:start;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px rgba(0,8,14,.35);transition:transform .25s,box-shadow .25s}
+.tcards.big .tcard{min-height:190px;padding:16px;border-radius:26px}
+.tcard>i{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,20,28,.05),rgba(6,20,28,.35) 45%,rgba(6,20,28,.92))}
+.tcard:hover>i,.tcard:focus-visible>i{transform:scale(1.12)}
+.tcard:active{transform:scale(.97)}
+.tcard .tg{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;border-radius:12px;font-size:18px;background:rgba(10,30,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
+.tcards.big .tcard .tg{width:42px;height:42px;font-size:22px;top:14px;right:14px}
+.tcard b{font:800 1rem/1.3 var(--head);text-shadow:0 1px 10px rgba(0,20,24,.7)}
+.tcards.big .tcard b{font-size:1.25rem}
+.tcard .lv{font:700 .76rem/1.5 var(--head);color:#ffe2b0;text-shadow:0 1px 8px rgba(0,0,0,.7);min-height:1.1em}
+.tcards.big .tcard .lv{font-size:.9rem}
+.tcard .ds{display:none;font:500 .76rem/1.6 var(--head);color:rgba(255,255,255,.85)}
+.tcards.big .tcard .ds{display:block}
+.tcard .soon{position:absolute;top:12px;left:12px;padding:3px 9px;border-radius:99px;font:700 .64rem var(--head);background:rgba(224,168,90,.9);color:#2a1a05}
+@media (max-width:560px){.tcards{grid-template-columns:repeat(2,1fr)}.tcard{min-height:112px}.tcards.big{grid-template-columns:1fr}.tcards.big .tcard{min-height:150px;padding-left:40%}.tcards.big .tcard>i{transform-origin:left center}.tcards.big .tcard .tg{right:auto;left:14px}.tcards.big .tcard .soon{left:auto;right:14px}}
+@media (prefers-reduced-motion:reduce){.tcard,.tcard>i{transition:none}}
+
+/* the strip that joins the four tools (every tool page, under the header) */
+.tnav{display:flex;gap:8px;margin:10px 0 4px;padding:2px;overflow-x:auto;scrollbar-width:none}
+.tnav::-webkit-scrollbar{display:none}
+.tnav a{flex:1 0 auto;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:16px;background:var(--cell);border:1px solid var(--edge);font:700 .82rem var(--head);color:var(--muted);white-space:nowrap;transition:background .25s,color .25s}
+.tnav a i{width:34px;height:34px;border-radius:11px;background:center/cover;flex:none;filter:saturate(.75);opacity:.85;transition:filter .25s,opacity .25s}
+.tnav a.on{color:var(--text);background:linear-gradient(90deg,rgba(224,168,90,.24),rgba(224,168,90,.08));border-color:rgba(224,168,90,.6)}
+.tnav a.on i{filter:none;opacity:1;box-shadow:0 0 0 2px var(--gold)}
+.tnav a.all{flex:0 0 auto;padding:5px 12px}
+.tnav a.all svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}

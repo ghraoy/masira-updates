@@ -1,0 +1,138 @@
+<!doctype html><html lang="ar"><head><script src="assets/i18n.js?v=1797064817"></script>
+<meta charset="utf-8">
+<title>قصة ولاية العهد</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="_ext/f-67a473f44a.css">
+<style>
+/* Layout: one event told three ways. A full-bleed story with a progress thread, a three-beat digest, and a comic strip. */
+:root{color-scheme:dark;--ink:#0a0c11;--glass:rgba(12,15,22,.72);--edge:rgba(255,255,255,.16);--sand:#f6efe2;--muted:#c1bcb1;--amber:#f2ab3c;--right:#49c78a;--wrong:#ee7f6b;
+ --display:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;--letter:"Changa","Alexandria",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;direction:rtl;background:var(--ink);color:var(--sand);font:400 17px/1.8 var(--body);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.film{position:fixed;inset:0;background:var(--ink)}
+.film div{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s;animation:drift 24s ease-in-out infinite alternate}
+.film div.on{opacity:1}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,17,.25),rgba(10,12,17,.86) 72%),linear-gradient(0deg,rgba(10,12,17,.76),transparent 45%)}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.app{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-rows:auto 1fr;gap:12px;padding-block:max(12px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.logo{font:800 1.6rem var(--display);color:var(--amber)}
+.path{color:var(--muted);font-size:.9rem}
+.tabs{margin-inline-start:auto;display:flex;background:var(--glass);border:1px solid var(--edge);border-radius:99px;padding:3px}
+.tabs button{padding:4px 16px;border-radius:99px;font-size:.92rem}
+.tabs button[aria-pressed="true"]{background:var(--amber);color:var(--ink);font-weight:600}
+.view{align-self:center;width:100%;max-width:1120px;margin-inline:auto}
+.story{max-width:560px;display:grid;gap:14px}
+.steps{display:flex;gap:6px}
+.steps i{height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.2)}
+.steps i.on{background:var(--amber)}
+.when{color:var(--amber);font:500 1rem var(--display)}
+.story h1{font:800 clamp(2.1rem,5.2vw,3.5rem)/1.22 var(--display);text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.text{font-size:1.18rem;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.more{background:var(--glass);border:1px solid var(--edge);border-radius:12px;padding:11px 14px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.main{background:var(--amber);color:var(--ink);border-radius:99px;padding:8px 24px;font-weight:600}
+.soft{border:1px solid var(--edge);background:var(--glass);border-radius:99px;padding:6px 16px}
+.card{background:var(--glass);backdrop-filter:blur(13px);border:1px solid var(--edge);border-radius:14px;padding:16px;display:grid;gap:10px}
+.ask{font:500 1.22rem/1.65 var(--display)}
+.opt{display:block;width:100%;text-align:start;border:1px solid var(--edge);border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.05);margin-bottom:7px}
+.opt:hover:not([disabled]){border-color:var(--amber)}
+.opt.right{background:var(--right);border-color:var(--right);color:#07170f;font-weight:600}
+.opt.bad{border-color:var(--wrong);color:var(--wrong)}
+.why b{color:var(--amber)}
+.note{color:var(--muted);font-size:.84rem}
+.digest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.beat{background:var(--glass);backdrop-filter:blur(13px);border:1px solid var(--edge);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.beat small{color:var(--amber);font:500 .95rem var(--display)}
+.beat strong{font:800 1.8rem/1.3 var(--display)}
+.heading{font:800 clamp(1.9rem,4.5vw,3rem)/1.3 var(--display);margin-bottom:16px}
+.book{background:#e9dfc8;color:#1b160e;padding:clamp(12px,2.4vw,26px);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.cover{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;border-bottom:3px solid #1b160e;padding-bottom:10px;margin-bottom:12px}
+.cover h2{font:800 clamp(2rem,5vw,3.3rem)/1.1 var(--letter)}
+.cover small{font:500 .9rem var(--display);color:#5a4a33}
+.page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(6px,1.1vw,12px)}
+.panel{position:relative;margin:0;overflow:hidden;background:#1b160e;border:3px solid #1b160e;min-width:0;cursor:zoom-in}
+.panel img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.panel:hover img{transform:scale(1.05)}
+.wide{grid-column:span 12}.w4{grid-column:span 7}.w3{grid-column:span 5}
+.wide img{aspect-ratio:21/9}.w4 img{aspect-ratio:4/3}.w3 img{height:100%;min-height:100%}
+.cap{position:absolute;top:8px;right:8px;max-width:min(78%,420px);background:#f3e7c9;color:#1b160e;border:2px solid #1b160e;box-shadow:3px 3px 0 #1b160e;font:600 clamp(.8rem,1.4vw,.98rem)/1.6 var(--letter);padding:5px 10px}
+.num{position:absolute;bottom:6px;left:8px;font:700 .8rem var(--display);color:#f3e7c9;text-shadow:0 1px 4px #000}
+.read{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read .note{color:#5a4a33}
+.reader{position:fixed;inset:0;z-index:20;background:#07080b;display:grid;grid-template-rows:1fr auto}
+.reader .shot{position:relative;overflow:hidden}
+.reader img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:push 7s ease-out both}
+@keyframes push{from{transform:scale(1.06)}to{transform:scale(1)}}
+.reader .cap{top:auto;bottom:18px;right:50%;transform:translateX(50%);font-size:clamp(1rem,2.4vw,1.35rem);max-width:min(92%,720px);animation:rise .6s .3s ease both}
+@keyframes rise{from{opacity:0;transform:translate(50%,12px)}to{opacity:1;transform:translateX(50%)}}
+.reader .bar{display:flex;align-items:center;gap:10px;padding:12px max(16px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px))}
+.dots{display:flex;gap:6px;margin-inline:auto}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.on{background:var(--amber)}
+@media (max-width:760px){.tabs{width:100%;margin:0}.tabs button{flex:1;padding-inline:6px}.digest{grid-template-columns:1fr}.w4,.w3{grid-column:span 12}.w3 img{aspect-ratio:4/5;height:auto}.film::after{background:linear-gradient(0deg,rgba(10,12,17,.92),rgba(10,12,17,.42))}}
+@media (prefers-reduced-motion:reduce){.film div{animation:none}}
+</style>
+</head><body>
+<div class="film" id="film" aria-hidden="true"></div>
+<div class="app">
+  <div class="top">
+    <a class="logo" href="index.html" style="text-decoration:none" aria-label="العودة إلى اللعبة">250</a><a class="soft" href="index.html" style="text-decoration:none;font-size:.88rem">اللعبة</a><a class="soft" href="map.html#rida" style="text-decoration:none;font-size:.88rem">الخريطة</a>
+    <div class="path">الإمام الرضا · ولاية العهد · العصر العباسي</div>
+    <div class="tabs" role="group" aria-label="طريقة العرض">
+      <button data-v="story" aria-pressed="true">القصة</button>
+      <button data-v="digest" aria-pressed="false">الخلاصة</button>
+      <button data-v="comic" aria-pressed="false">قصة مصورة</button>
+    </div>
+  </div>
+  <main class="view" id="view" aria-live="polite"></main>
+</div>
+<script>
+const S=[
+ {bg:"baghdad",w:"198 هـ",t:"خليفة يبحث عن حل",x:"بعد الحرب الداخلية، صار المأمون خليفة بلا منازع. ويرى الكتاب أن من أول ما شغله مسألة العلويين وأتباعهم.",m:"يقول الكتاب إن تجربة الخلفاء السابقين أظهرت له أن القمع لم يوقف هذا التيار.",p:"ص 335–336"},
+ {bg:"medina",w:"المدينة",t:"رحلة بلا رغبة",x:"دعا المأمون الإمام الرضا إلى خراسان. ويذكر الكتاب أن الإمام أظهر كراهيته لهذه الرحلة عند وداع المدينة وأهله.",m:"بهذا الموقف، بحسب الكتاب، عرف الناس أن السفر لم يكن باختياره.",p:"ص 342"},
+ {bg:"merv",w:"مرو",t:"عرض ولاية العهد",x:"في مرو، عُرضت ولاية العهد على الإمام، فرفضها صراحة. ويذكر الكتاب أنه لم يقبل إلا بعد التهديد.",m:"انتشر خبر الرفض بين الناس، وهذا ما أضعف الصورة التي أرادها المأمون.",p:"ص 342–343"},
+ {bg:"road",w:"الشرط",t:"حاضر دون أن يكون جزءاً من الحكم",x:"قبل الإمام بشرط عدم التدخل في شؤون الحكم. ويرى الكتاب أن هذا الشرط جعل خطة المأمون كمن يكتب على الماء.",m:"فلم يأمر ولم ينهَ ولم يتحمل مسؤولية أعمال الدولة، بحسب الكتاب.",p:"ص 343–344"},
+ {bg:"hero",w:"الأثر",t:"منبر غير متوقع",x:"يرى الكتاب أن ولاية العهد أتاحت للإمام أن يعلن فكر الإمامة على نطاق واسع، عبر المناظرات والكلام مع العلماء.",m:"وهكذا تحولت خطوة المأمون، في قراءة الكتاب، إلى نتيجة لم يكن يريدها.",p:"ص 345"}
+];
+const Q=[
+ {q:"ما الشرط الذي ذكره الكتاب لقبول ولاية العهد؟",o:["قيادة الجيش","عدم التدخل في شؤون الحكم","تولي الخلافة فوراً"],a:1,w:"قبل الإمام تحت الضغط، واشترط ألا يتدخل في الحكم، حتى لا يصبح مدافعاً عن أعماله.",p:"ص 343–344"},
+ {q:"كيف أظهر الإمام موقفه من السفر إلى خراسان؟",o:["بكراهيته الظاهرة عند الوداع","برسالة شكر للمأمون","بالبقاء في المدينة"],a:0,w:"يذكر الكتاب أن وداعه للمدينة وأهله أوضح للناس أنه لا يريد هذا السفر.",p:"ص 342"},
+ {q:"ماذا فعل المأمون في حادثة صلاة العيد؟",o:["رافق الإمام حتى النهاية","ألغى العيد","أرجع الإمام من منتصف الطريق"],a:2,w:"يذكر الكتاب أن المأمون ندم بعد خروج الإمام وأثره في الناس، فأعاده قبل الصلاة.",p:"ص 345"}
+];
+const C=[
+ ["p1","wide","سنة 198 هـ. تنتهي الحرب الداخلية، ويصبح المأمون خليفة بلا منازع."],
+ ["p2","w4","يُدعى الإمام الرضا من المدينة إلى خراسان."],
+ ["p3","w3","عند الوداع، يُظهر الإمام كراهيته للرحلة، فيفهم الناس أنها ليست باختياره."],
+ ["p4","wide","طريق طويل نحو مرو، حيث يقيم المأمون."],
+ ["p5","w4","يُعرض المنصب، فيرفضه الإمام صراحة، ولا يقبله إلا تحت التهديد وبشرط ألا يتدخل في الحكم."],
+ ["p6","w3","يوم العيد، يخرج الإمام إلى الصلاة على طريقة النبي. يخشى المأمون أثره في الناس، فيعيده من الطريق."],
+ ["p7","wide","ومن موقع لم يختره، يعرض الإمام فكر الإمامة في المناظرات، بحسب قراءة الكتاب."]];
+const $=s=>document.querySelector(s),im={};
+let view="story",i=0,more=false,qi=0,pick=null,score=0;
+function film(n){const f=$("#film");if(!im[n]){const d=document.createElement("div");d.style.backgroundImage=`url(media/bg/${n}.jpg)`;f.append(d);im[n]=d}Object.values(im).forEach(d=>d.classList.toggle("on",d===im[n]))}
+function story(){
+ if(i<S.length){const s=S[i];film(s.bg);$("#view").innerHTML=`<section class="story"><div class="steps">${S.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><div class="when">${s.w}</div><h1>${s.t}</h1><p class="text">${s.x}</p>${more?`<p class="more">${s.m}<br><span class="note">إنسان بعمر 250 سنة، ${s.p}</span></p>`:""}<div class="row"><button class="main" id="n">${i<S.length-1?"التالي":"انتقل إلى الأسئلة"}</button>${more?"":'<button class="soft" id="m">ماذا يقول الكتاب؟</button>'}${i?'<button class="soft" id="b">السابق</button>':""}</div></section>`;
+  $("#n").onclick=()=>{i++;more=false;story()};if($("#m"))$("#m").onclick=()=>{more=true;story()};if($("#b"))$("#b").onclick=()=>{i--;more=false;story()};return}
+ film("road");const x=Q[qi];
+ if(!x){$("#view").innerHTML=`<section class="story"><h1>${score} من ${Q.length}</h1><p class="text">أنهيت قصة ولاية العهد. يمكنك قراءة الخلاصة أو مشاهدة القصة المصورة.</p><div class="row"><button class="main" id="r">أعد القصة</button></div></section>`;$("#r").onclick=()=>{i=0;qi=0;score=0;pick=null;story()};return}
+ const a=pick!==null;$("#view").innerHTML=`<section class="story"><div class="when">السؤال ${qi+1} من ${Q.length}</div><div class="card"><p class="ask">${x.q}</p><div>${x.o.map((o,k)=>`<button class="opt ${a&&k===x.a?"right":""} ${a&&k===pick&&k!==x.a?"bad":""}" data-k="${k}" ${a?"disabled":""}>${o}</button>`).join("")}</div>${a?`<p class="why"><b>${pick===x.a?"صحيح. ":"الجواب الصحيح: "+x.o[x.a]+". "}</b>${x.w}</p><p class="note">إنسان بعمر 250 سنة، ${x.p}</p><button class="main" id="n">${qi<Q.length-1?"السؤال التالي":"اعرض النتيجة"}</button>`:""}</div></section>`;
+ if(!a)document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.k;if(pick===x.a)score++;story()});else $("#n").onclick=()=>{qi++;pick=null;story()}}
+function digest(){film("merv");$("#view").innerHTML=`<h2 class="heading">ولاية العهد في دقيقة</h2><div class="digest"><article class="beat"><small>قبل</small><strong>خطة المأمون</strong><p>يرى الكتاب أن المأمون أراد إدخال الإمام إلى جهاز الدولة، وتخفيف قوة المعارضة العلوية.</p></article><article class="beat"><small>القرار</small><strong>قبول بشرط</strong><p>رفض الإمام أولاً، ثم قبل تحت التهديد بشرط عدم التدخل في الحكم.</p></article><article class="beat"><small>الأثر</small><strong>منبر جديد</strong><p>يرى الكتاب أن المنصب أتاح إعلان فكر الإمامة، وأضعف ما أراده المأمون.</p></article></div><p class="note" style="margin-top:12px">ملخص من إنسان بعمر 250 سنة، ص 335–345.</p>`}
+function comic(){film("hero");$("#view").innerHTML=`<div class="book"><div class="cover"><h2>ولاية العهد</h2><small>الفصل الثاني عشر · إنسان بعمر 250 سنة · ص 335–345</small></div><div class="page">${C.map((c,k)=>`<figure class="panel ${c[1]}" data-k="${k}" tabindex="0" role="button" aria-label="افتح اللوحة ${k+1}"><img src="media/comic2/${c[0]}.jpg" alt=""><figcaption class="cap">${c[2]}</figcaption><span class="num">${k+1}</span></figure>`).join("")}</div><div class="read"><span class="note">لوحات تعبيرية مولدة، بلا تصوير للإمام.</span><button class="main" id="reader">اقرأ لوحة لوحة</button></div></div>`;
+ document.querySelectorAll(".panel").forEach(p=>{p.onclick=()=>reader(+p.dataset.k);p.onkeydown=e=>{if(e.key==="Enter")reader(+p.dataset.k)}});$("#reader").onclick=()=>reader(0)}
+function reader(k){let r=$(".reader");if(!r){r=document.createElement("div");r.className="reader";r.setAttribute("role","dialog");r.setAttribute("aria-label","قراءة القصة المصورة");document.body.append(r)}
+ const c=C[k];r.innerHTML=`<div class="shot"><img src="media/comic2/${c[0]}.jpg" alt=""><p class="cap">${c[2]}</p></div><div class="bar"><button class="soft" id="rx">إغلاق</button><div class="dots">${C.map((_,i)=>`<i class="${i===k?"on":""}"></i>`).join("")}</div>${k?'<button class="soft" id="rp">السابقة</button>':""}${k<C.length-1?'<button class="main" id="rn">التالية</button>':'<button class="main" id="rq">إلى الأسئلة</button>'}</div>`;
+ const close=()=>{r.remove();document.onkeydown=null};$("#rx").onclick=close;if($("#rp"))$("#rp").onclick=()=>reader(k-1);if($("#rn"))$("#rn").onclick=()=>reader(k+1);if($("#rq"))$("#rq").onclick=()=>{close();i=S.length;qi=0;pick=null;set("story")};
+ document.onkeydown=e=>{if(e.key==="Escape")close();if(e.key==="ArrowLeft"&&k<C.length-1)reader(k+1);if(e.key==="ArrowRight"&&k)reader(k-1)};
+ let sx=null;r.ontouchstart=e=>sx=e.touches[0].clientX;r.ontouchend=e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(d<-50&&k<C.length-1)reader(k+1);if(d>50&&k)reader(k-1);sx=null}}
+function set(v){view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));({story,digest,comic})[v]();scrollTo({top:0})}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>set(b.dataset.v));
+story();
+</script>
+</body></html>
